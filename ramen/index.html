@@ -8,7 +8,13 @@
 <meta property="og:title" content="中華そば あかり｜ゆうきのWebサイト制作サンプル">
 <meta property="og:description" content="ゆうきの店舗Webサイト制作サンプル（ラーメン屋編）。店名・住所・メニュー・クチコミはすべて架空です。">
 <meta property="og:type" content="website">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://hone88.github.io/web-works/ramen/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10151E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C8341F'/%3E%3Cellipse cx='32' cy='33' rx='20' ry='23' fill='%23FFF6E5'/%3E%3Ctext x='32' y='43' font-size='26' font-weight='900' fill='%23C8341F' text-anchor='middle' font-family='sans-serif'%3E%E7%81%AF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
@@ -369,6 +375,49 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 .contact__copy{min-height:40px;padding:0 14px;border-radius:4px;border:0;background:#17202D;color:#FFFFFF;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none}
 .contact__msg{font-size:13px;min-height:1.2em;margin-top:-4px}
 
+
+
+/* 営業カレンダー */
+.cal{max-width:560px;margin-top:28px}
+.cal__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.cal__bar p{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.cal__bar button{min-width:48px;min-height:48px;border:2px solid var(--fg);border-radius:4px;background:none;color:var(--fg);font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+.cal__bar button:disabled{opacity:.3;cursor:default}
+.cal__grid{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal__grid th{font-size:12px;font-weight:700;color:var(--muted);padding:6px 0}
+.cal__grid th:first-child{color:var(--shu)}
+.cal__grid td{padding:2px}
+.cal__d{width:100%;min-height:56px;display:grid;align-content:center;justify-items:center;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:var(--fg);font:inherit;font-weight:700;font-size:15px;line-height:1.25;cursor:pointer;padding:4px 0;font-variant-numeric:tabular-nums}
+.cal__d small{font-size:12px;font-weight:700;min-height:1.25em}
+.cal__d[data-k="off"]{background:var(--grey);color:var(--muted)}
+.cal__d[data-k="ltd"]{border-color:var(--red)}
+.cal__d[data-k="ltd"] small{color:var(--shu)}
+.cal__d[data-k="early"] small{color:var(--closed)}
+.cal__d[data-past]{opacity:.45}
+.cal__d[data-today]{box-shadow:inset 0 0 0 2px var(--fg)}
+.cal__d[aria-pressed="true"]{background:var(--fg);color:var(--paper);border-color:var(--fg);opacity:1}
+.cal__d[aria-pressed="true"] small{color:inherit}
+.cal__legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.cal__legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line);background:var(--paper)}
+.cal__legend .k-off{background:var(--grey)}
+.cal__legend .k-ltd{border-color:var(--red)}
+.cal__legend .k-early{border-color:var(--closed)}
+.cal__detail{margin-top:16px;padding:14px 16px;border-left:4px solid var(--red);background:var(--grey);font-size:15px;line-height:1.8}
+/* ===== Ver.4：キットのルール（文字12px以上・押せる場所44px以上） ===== */
+.pf-toggle,.pf-link,.logo,.today__menu,.today a,.notice a,.news__filter button,.contact__copy,.lang button,.reset,.seg span{min-height:44px}
+.news__cat,.sample em,.best__body h3 small,.logo__name small,.drawer a small,.hero__side,.en h3 span,.flow li::before,.bar__now{font-size:12px}
+@media (max-width:899px){ .hero__art figcaption{font-size:12px} }
+/* 料金のめやす */
+.price-box{display:grid;border:1px solid #2A3445;border-radius:8px;overflow:hidden}
+.price-box>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:14px 18px;background:#10151E}
+.price-box>div+div{border-top:1px solid #2A3445}
+.price-box span{font-size:14px;color:#A7B1BF}
+.price-box b{font-size:1.3rem;color:#FFFFFF;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.price-box .free b{color:#E5B232}
+.price-note{font-size:14px;color:#A7B1BF;margin-top:10px;line-height:1.8}
+/* 日付入力（iPhoneで枠からはみ出さないように） */
+.fld input[type=date],.fld select{display:block;box-sizing:border-box;-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;min-height:48px;line-height:1.4}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 </style>
 </head>
 <body>
@@ -394,7 +443,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 </header>
 <div class="drawer" id="drawer" hidden>
   <div class="wrap drawer__in">
-    <nav aria-label="ページ内"><ul><li><a href="#concept"><small>BOWL</small>一杯の中身</a></li><li><a href="#kenbaiki"><small>TICKETS</small>券売機メニュー</a></li><li><a href="#vote"><small>VOTE</small>トッピング総選挙</a></li><li><a href="#owner"><small>OWNER</small>店主から</a></li><li><a href="#crowd"><small>CROWD</small>混む時間</a></li><li><a href="#first"><small>FIRST VISIT</small>はじめての方へ</a></li><li><a href="#news"><small>NEWS</small>お知らせ</a></li><li><a href="#access"><small>ACCESS</small>店舗情報</a></li><li><a href="#works"><small>ABOUT</small>このサイトの制作</a></li></ul></nav>
+    <nav aria-label="ページ内"><ul><li><a href="#concept"><small>BOWL</small>一杯の中身</a></li><li><a href="#kenbaiki"><small>TICKETS</small>券売機メニュー</a></li><li><a href="#vote"><small>VOTE</small>トッピング総選挙</a></li><li><a href="#owner"><small>OWNER</small>店主から</a></li><li><a href="#crowd"><small>CROWD</small>混む時間</a></li><li><a href="#first"><small>FIRST VISIT</small>はじめての方へ</a></li><li><a href="#cal"><small>CALENDAR</small>営業カレンダー</a></li><li><a href="#news"><small>NEWS</small>お知らせ</a></li><li><a href="#access"><small>ACCESS</small>店舗情報</a></li><li><a href="#works"><small>ABOUT</small>このサイトの制作</a></li></ul></nav>
     <p class="drawer__info">昼 11:00〜14:30　夜 18:00〜24:00　火曜定休　予約不要</p>
   </div>
 </div>
@@ -418,7 +467,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
       <a href="#kenbaiki">券売機メニュー →</a>
     </div></div>
   </section>
-  <div class="notice" role="note"><div class="wrap notice__in"><b>お知らせ</b><p>今週の土曜はスープが切れしだい終了します（22時ごろの予定）。</p><a href="#news">一覧へ</a></div></div>
+  <div class="notice" role="note"><div class="wrap notice__in"><b id="noticeLabel">お知らせ</b><p id="noticeText">冬季限定の辛味噌つけ麺は毎週水曜（20食）。土曜はスープが切れしだい終了します。</p><a href="#news">一覧へ</a></div></div>
   <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜ファーストビュー</p><p>最初の画面は「提灯の赤」一色と、巨大な「夜0時まで、」だけ。情報を並べるより先に、深夜まで開いている店だと一瞬で覚えてもらうためです。丼はゆっくり回り、湯気の代わりに「できたて」の動きを出しています（動きを減らす設定の人には止まります）。営業中の表示はすぐ下の黒い帯に。</p><p class="memo__ref">お手本：ホープ軒本舗（ブランド色一色と巨大な文字、提灯のマーク）／SOBAHOUSE 金色不如帰（ブランド色の統一）</p></aside></div>
 
   <section class="section" id="concept" aria-labelledby="concept-title">
@@ -552,14 +601,29 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     </div>
   </section>
 
+  <section class="section" id="cal" aria-labelledby="cal-title">
+    <div class="wrap">
+      <p class="kicker">CALENDAR</p><h2 class="h2" id="cal-title">開いてる日、ひと目で。</h2>
+      <p class="lead">定休日・年末年始・限定麺の日をまとめました。日にちを押すと、その日の営業時間が出ます。</p>
+      <div class="cal">
+        <div class="cal__bar"><button type="button" id="calPrev" aria-label="前の月へ">←</button><p id="calTitle" aria-live="polite"></p><button type="button" id="calNext" aria-label="次の月へ">→</button></div>
+        <table class="cal__grid"><caption class="vh">営業カレンダー</caption><thead><tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr></thead><tbody id="calBody"></tbody></table>
+        <ul class="cal__legend"><li><i class="k-off"></i>休み</li><li><i class="k-ltd"></i>限定麺の日</li><li><i class="k-early"></i>早めに終わる日</li></ul>
+        <p class="cal__detail" id="calDetail" aria-live="polite"></p>
+      </div>
+      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜営業カレンダー</p><p>ワンオペや小さなお店ほど、「今日開いてる？」「限定はいつ？」がInstagramの投稿に埋もれがちです。休み・限定・早じまいを1枚のカレンダーにまとめ、今日の日付から開くようにしました。年末年始のような特別な日も、ここと一番上の帯に同時に出ます。</p><p class="memo__ref">お手本：ラーメン一心（お知らせのこまめな更新）／個人店の「今月の営業日」投稿を、Webで見やすくしたもの</p></aside>
+    </div>
+  </section>
+
   <section class="section" id="news" aria-labelledby="news-title">
     <div class="wrap nf">
       <div>
         <p class="kicker">NEWS</p><h2 class="h2" id="news-title">お知らせ</h2>
         <div class="news__filter" role="group" aria-label="お知らせの種類"><button type="button" id="nf-all" data-cat="all" aria-pressed="true">すべて</button><button type="button" id="nf-eigyo" data-cat="営業" aria-pressed="false">営業</button><button type="button" id="nf-menu" data-cat="メニュー" aria-pressed="false">メニュー</button></div>
         <ul class="news__list">
+          <li data-cat="営業"><time datetime="2026-12-01">12.01</time><span class="news__cat">営業</span><p>年末年始の営業（12/30は20時まで、12/31〜1/3はお休み）</p></li>
           <li data-cat="営業"><time datetime="2026-11-07">11.07</time><span class="news__cat">営業</span><p>土曜はスープが切れしだい終了します（22時ごろの予定）</p></li>
-          <li data-cat="メニュー"><time datetime="2026-11-01">11.01</time><span class="news__cat">メニュー</span><p>冬季限定「辛味噌つけ麺」はじめました</p></li>
+          <li data-cat="メニュー"><time datetime="2026-11-01">11.01</time><span class="news__cat">メニュー</span><p>冬季限定「辛味噌つけ麺」はじめました（毎週水曜・20食）</p></li>
           <li data-cat="メニュー"><time datetime="2026-10-20">10.20</time><span class="news__cat">メニュー</span><p>トッピング総選挙の結果、味玉を大きくします</p></li>
           <li data-cat="営業"><time datetime="2026-10-01">10.01</time><span class="news__cat">営業</span><p>券売機が交通系ICに対応しました</p></li>
         </ul>
@@ -613,7 +677,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <a class="sample" href="https://hone88.github.io/web-works/ramen/" aria-current="page"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" fill="#C8341F"/><rect x="36" y="14" width="24" height="6" fill="#141010"/><rect x="36" y="74" width="24" height="6" fill="#141010"/><ellipse cx="48" cy="47" rx="24" ry="28" fill="#FFF6E5"/><text x="48" y="57" font-size="26" font-weight="900" fill="#C8341F" text-anchor="middle" font-family="sans-serif">灯</text></svg><span><b>ラーメン屋編<em>このページ</em></b>提灯の赤と巨大な文字。英語にも切り替わる券売機メニュー。</span></a>
       </div>
       <h3 class="works__h3">このサンプルに入っている仕組み</h3>
-      <ul class="feats"><li><b>券売機メニュー</b><span>押すと丼の具・食券・合計が変わる。英語表示に切り替え可能</span></li><li><b>営業中を自動表示</b><span>曜日と時刻で「営業中／準備中／定休日」を切り替え</span></li><li><b>混雑時間のグラフ</b><span>今の時間帯に「いま」の印が付く</span></li><li><b>丼の断面図</b><span>番号で図と説明をつなぎ、スマホでも読める</span></li><li><b>トッピング総選挙</b><span>お客さん参加の企画で、常連さんが見に来る理由に</span></li><li><b>夜でも読みやすい</b><span>ダークモード・読み上げ・動きを減らす設定に対応</span></li></ul>
+      <ul class="feats"><li><b>券売機メニュー</b><span>押すと丼の具・食券・合計が変わる。英語表示に切り替え可能</span></li><li><b>営業中を自動表示</b><span>曜日と時刻で「営業中／準備中／定休日」を切り替え</span></li><li><b>営業カレンダー</b><span>定休日・年末年始・限定麺の日がひと目で。日にちを押すと営業時間</span></li><li><b>年末年始の自動切替</b><span>期間中だけお知らせと営業表示が変わり、過ぎたら元に戻る</span></li><li><b>混雑時間のグラフ</b><span>今の時間帯に「いま」の印が付く</span></li><li><b>丼の断面図</b><span>番号で図と説明をつなぎ、スマホでも読める</span></li><li><b>トッピング総選挙</b><span>お客さん参加の企画で、常連さんが見に来る理由に</span></li><li><b>夜でも読みやすい</b><span>ダークモード・読み上げ・動きを減らす設定に対応</span></li></ul>
       <h3 class="works__h3">つくり方</h3>
       <ol class="flow">
         <li><b>話を聞く・クチコミを読む</b><span>お店の歴史、自慢、よく聞かれる質問。クチコミは全件読みます。</span></li>
@@ -621,6 +685,13 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <li><b>つくって、確かめる</b><span>スマホ・PC・夜の表示で確認し、直してからお渡しします。</span></li>
         <li><b>公開して育てる</b><span>メニューや季節の更新もご相談ください。</span></li>
       </ol>
+      <h3 class="works__h3">料金のめやす</h3>
+      <div class="price-box">
+        <div class="free"><span>まずはお試し版</span><b>無料</b></div>
+        <div><span>サイトの制作</span><b>30,000円</b></div>
+        <div><span>公開後の更新・修正サポート</span><b>月 5,000円</b></div>
+      </div>
+      <p class="price-note">お試し版を見てから決めてもらえます。合わなければ、そこで終わりで大丈夫です。</p>
       <div class="works__cta">
         <p class="works__cta-title">あなたのお店なら、どんなサイトになるか。<br>まずは話を聞かせてください。</p>
         <div class="contact">
@@ -663,7 +734,8 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     var p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',weekday:'short',hour:'2-digit',minute:'2-digit',month:'numeric',hour12:false}).formatToParts(new Date());
     var o={};p.forEach(function(x){o[x.type]=x.value});
     var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};var h=parseInt(o.hour,10)%24;
-    return {day:days[o.weekday],hour:h,min:h*60+parseInt(o.minute,10),month:parseInt(o.month,10)};
+    var ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    return {day:days[o.weekday],hour:h,min:h*60+parseInt(o.minute,10),month:parseInt(o.month,10),ymd:ymd};
   }
   function filterNews(){
     var nb=[].slice.call(document.querySelectorAll('.news__filter button'));
@@ -681,14 +753,46 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
   drawer();filterNews();
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t=tokyoNow(),el=document.getElementById('status'),tx=document.getElementById('statusText');
-  var close=t.day===0?1320:1440,state='closed',msg;
+  var close=t.day===0?1320:(t.ymd==='2026-12-30'?1200:1440),state='closed',msg;
   if(t.day===2){msg='本日は定休日（火曜日）';}
   else if(t.min<660){msg='本日は11:00から営業';}
   else if(t.min<870){state='open';msg='営業中　昼の部は14:30まで';}
   else if(t.min<1080){msg='準備中　夜の部は18:00から';}
-  else if(t.min<close){state='open';msg='営業中　今夜は'+(close===1440?'24:00':'22:00')+'まで';}
+  else if(t.min<close){state='open';msg='営業中　今夜は'+(close/60)+':00まで';}
   else{msg='本日の営業は終了しました';}
   el.setAttribute('data-state',state);tx.textContent=msg;
+
+  // 年末年始
+  var YE={from:'2026-12-01',to:'2027-01-03',closed:['2026-12-31','2027-01-01','2027-01-02','2027-01-03']};
+  if(t.ymd>=YE.from&&t.ymd<=YE.to){document.getElementById('noticeLabel').textContent='年末年始';document.getElementById('noticeText').textContent='12月30日（水）は20時まで。12月31日（木）〜1月3日（日）はお休みで、1月4日（月）から通常営業です。';}
+  if(YE.closed.indexOf(t.ymd)>-1){el.setAttribute('data-state','closed');tx.textContent='本日は年末年始のお休み（1月4日から営業）';}
+
+  // 営業カレンダー
+  (function(){
+    var WD='日月火水木金土',body=document.getElementById('calBody'),title=document.getElementById('calTitle'),det=document.getElementById('calDetail'),prev=document.getElementById('calPrev'),next=document.getElementById('calNext');
+    var ty=+t.ymd.slice(0,4),tm=+t.ymd.slice(5,7),off=0,sel=t.ymd,SP={'2026-12-30':'年内最後の営業日。20:00で閉店します'};
+    function pad(n){return ('0'+n).slice(-2)}
+    function info(y,m,d){var key=y+'-'+pad(m)+'-'+pad(d),w=new Date(Date.UTC(y,m-1,d)).getUTCDay(),hrs='11:00〜14:30／18:00〜'+(w===0?'22:00':'24:00'),f={key:key,w:w,k:'',mark:'',lbl:'営業',txt:hrs};
+      if(YE.closed.indexOf(key)>-1){f.k='off';f.mark='休';f.lbl='休み';f.txt='年末年始のお休み（1月4日から営業）';}
+      else if(w===2){f.k='off';f.mark='休';f.lbl='定休日';f.txt='定休日（火曜日）';}
+      else if(SP[key]){f.k='early';f.mark='早め';f.lbl='早めに終わる日';f.txt='11:00〜14:30／18:00〜20:00　'+SP[key];}
+      else if(w===3&&(m>=11||m<=2)){f.k='ltd';f.mark='限定';f.lbl='限定麺の日';f.txt=hrs+'　冬季限定「辛味噌つけ麺」の日（20食・なくなりしだい終了）';}
+      else if(w===6){f.k='early';f.mark='早め';f.lbl='早めに終わる日';f.txt=hrs+'　スープが切れしだい終了（22時ごろの予定）';}
+      return f;}
+    function show(){var q=sel.split('-').map(Number),f=info(q[0],q[1],q[2]);det.innerHTML='';var b=document.createElement('b');b.textContent=q[1]+'月'+q[2]+'日（'+WD[f.w]+'）'+(sel===t.ymd?'　今日':'');det.appendChild(b);det.appendChild(document.createElement('br'));det.appendChild(document.createTextNode(f.txt));}
+    function draw(){var d0=new Date(Date.UTC(ty,tm-1+off,1)),y=d0.getUTCFullYear(),m=d0.getUTCMonth()+1,first=d0.getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate(),h='',row='<tr>',c=0;
+      title.textContent=y+'年'+m+'月';prev.disabled=off<=0;next.disabled=off>=2;
+      for(var i=0;i<first;i++){row+='<td></td>';c++;}
+      for(var d=1;d<=n;d++){var f=info(y,m,d);
+        row+='<td><button type="button" class="cal__d" data-key="'+f.key+'"'+(f.k?' data-k="'+f.k+'"':'')+(f.key<t.ymd?' data-past':'')+(f.key===t.ymd?' data-today aria-current="date"':'')+' aria-pressed="'+(f.key===sel)+'" aria-label="'+m+'月'+d+'日（'+WD[f.w]+'） '+f.lbl+'">'+d+'<small aria-hidden="true">'+f.mark+'</small></button></td>';
+        c++;if(c%7===0){h+=row+'</tr>';row='<tr>';}}
+      if(c%7){while(c%7){row+='<td></td>';c++;}h+=row+'</tr>';}
+      body.innerHTML=h;}
+    body.addEventListener('click',function(e){var b=e.target.closest('.cal__d');if(!b)return;sel=b.getAttribute('data-key');draw();show();var nb=body.querySelector('[data-key="'+sel+'"]');if(nb)nb.focus();});
+    prev.addEventListener('click',function(){if(off>0){off--;draw();}});
+    next.addEventListener('click',function(){if(off<2){off++;draw();}});
+    draw();show();
+  })();
   var today=document.querySelector('#hours [data-day="'+t.day+'"]');if(today){today.setAttribute('data-today','');today.insertAdjacentHTML('beforeend','<span class="vh">（今日）</span>');}
 
   var ITEMS=[
