@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C0392B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='900' fill='white' text-anchor='middle' font-family='serif'%3E%E6%B8%AF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
 <style>
 
 /* Layout: のれんをくぐる順番に読む一本道。藍（のれん）×白（壁と紙）×朱（印）の3色。縦書きを主役に、箱は使わず余白と罫線で区切る */
@@ -376,6 +376,35 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 .rsv__checks li[data-k="info"]{border-left-color:var(--ai)}
 .rsv__checks button{font:inherit;font-size:13.5px;font-weight:700;min-height:44px;padding:0 14px;border:1.5px solid var(--fg);border-radius:2px;background:var(--surface);color:var(--fg);cursor:pointer}
 .rsv__draft{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--gothic);font-size:15px;line-height:1.9;padding:16px 18px;background:var(--paper);border:1px solid var(--line)}
+
+/* ===== Ver.5：PDCA 2周目 ===== */
+h1,h2,h3{word-break:auto-phrase}
+/* 設計メモは見出しだけ出して、押すと開く */
+:root[data-memo] details.memo{display:block}
+details.memo{padding:0 0 0 16px}
+details.memo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+details.memo>summary::-webkit-details-marker{display:none}
+details.memo>summary::after{content:"＋ 理由を読む";margin-left:4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+details.memo[open]>summary::after{content:"－ 閉じる"}
+.memo__body{display:grid;gap:4px;padding-bottom:6px}
+/* 見どころ */
+.pf-bar{position:relative;z-index:50}
+.pf-tour{position:static}
+.pf-tour>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:#E5B232;color:#10151E;font-size:12.5px;font-weight:900;letter-spacing:.04em}
+.pf-tour>summary::-webkit-details-marker{display:none}
+.pf-tour>summary::after{content:"▾";font-size:12px}
+.pf-tour[open]>summary::after{content:"▴"}
+.pf-tour__panel{position:absolute;left:0;right:0;top:100%;background:#10151E;border-top:1px solid #2A3445;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pf-tour__in{max-width:1180px;margin-inline:auto;padding:16px max(20px,env(safe-area-inset-left,0px)) 20px;display:grid;gap:12px}
+.pf-tour__lead{font-size:13px;color:#A7B1BF}
+.pf-tour ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:t}
+@media (min-width:760px){ .pf-tour ol{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.pf-tour ol a{counter-increment:t;display:grid;gap:2px;min-height:44px;padding:12px 14px;border:1px solid #2A3445;border-radius:6px;color:#E9EDF3;text-decoration:none}
+.pf-tour ol a::before{content:"見どころ " counter(t);font-size:12px;font-weight:700;color:#E5B232;letter-spacing:.08em}
+.pf-tour ol b{font-size:15px}
+.pf-tour ol span{font-size:13px;color:#A7B1BF;line-height:1.6}
+.pf-tour__foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:#A7B1BF}
+.pf-tour__foot a{color:#E5B232;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 /* ===== Ver.4：キットのルール（文字12px以上・押せる場所44px以上） ===== */
 .pf-toggle,.pf-link,.logo,.today__menu,.today a,.notice a,.news__filter button,.contact__copy,.lang button,.reset,.seg span{min-height:44px}
 .news__cat,.sample em,.best__body h3 small,.logo__name small,.drawer a small,.hero__side,.en h3 span,.flow li::before,.bar__now{font-size:12px}
@@ -401,7 +430,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     <div class="pf-bar__actions">
       <button class="pf-toggle" type="button" id="memoToggle" aria-pressed="true"><span class="pf-toggle__knob" aria-hidden="true"></span><span>設計メモを表示中</span></button>
       <a class="pf-link" href="https://hone88.github.io/web-works/ramen/">ラーメン屋編</a>
-      <a class="pf-link" href="#works">制作の相談</a>
+      <details class="pf-tour" id="tour"><summary>見どころ</summary><div class="pf-tour__panel"><div class="pf-tour__in"><p class="pf-tour__lead">忙しい方は、この3つだけ見てもらえれば十分です。</p><ol><li><a href="#reserve"><b>予約の文面づくり</b><span>日にち・人数・席を選ぶと、お店に送る文面ができる</span></a></li><li><a href="#menu"><b>縦書きの品書き</b><span>店の壁の品書きを、そのままWebに</span></a></li><li><a href="#top"><b>今日の営業を自動表示</b><span>営業中・予約締切・年末年始の休みを時刻で切り替え</span></a></li></ol><p class="pf-tour__foot">お試し版は無料、制作は30,000円です。<a href="#works">料金・相談のしかた →</a></p></div></div></details>
     </div>
   </div>
 </div>
@@ -436,7 +465,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     </div></div>
   </section>
   <div class="notice" role="note"><div class="wrap notice__in"><b id="noticeLabel">お知らせ</b><p id="noticeText">日替わり定食は、その朝の水揚げで決まります。今日の魚はお店の黒板で。</p><a href="#news">一覧へ</a></div></div>
-  <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜ファーストビュー</p><p>最初の画面は情報を詰め込まず、「看板料理の絵」と「縦書きのひと言」だけにしました。営業中かどうか、今日まだ予約できるかは、そのすぐ下の白い帯に自動で表示します。色はのれんの藍・壁の白・印の朱の3色だけです。</p><p class="memo__ref">お手本：商工クラブ（全面のビジュアルに縦書きの大見出し）／元祖くし丸（予約締切の表示）</p></aside></div>
+  <div class="wrap"><details class="memo" open><summary class="memo__label">設計メモ｜ファーストビュー</summary><div class="memo__body"><p>最初の画面は情報を詰め込まず、「看板料理の絵」と「縦書きのひと言」だけにしました。営業中かどうか、今日まだ予約できるかは、そのすぐ下の白い帯に自動で表示します。色はのれんの藍・壁の白・印の朱の3色だけです。</p><p class="memo__ref">お手本：商工クラブ（全面のビジュアルに縦書きの大見出し）／元祖くし丸（予約締切の表示）</p></div></details></div>
 
   <section class="section" id="concept" aria-labelledby="concept-title">
     <div class="wrap concept">
@@ -451,18 +480,18 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </div>
       </div>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜港から、店へ</p><p>「新鮮」「こだわり」という言葉は使わず、時刻と数字だけで鮮度を伝えています。数字は箱で囲まず、細い罫線で区切って静かに見せました。</p><p class="memo__ref">お手本：鳥歐（生産者とのつながりを短い文章で）／ラーメン一心（こだわりを言い切る）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜港から、店へ</summary><div class="memo__body"><p>「新鮮」「こだわり」という言葉は使わず、時刻と数字だけで鮮度を伝えています。数字は箱で囲まず、細い罫線で区切って静かに見せました。</p><p class="memo__ref">お手本：鳥歐（生産者とのつながりを短い文章で）／ラーメン一心（こだわりを言い切る）</p></div></details></div>
   </section>
 
   <section class="section" id="best" aria-labelledby="best-title" style="padding-top:0">
     <div class="wrap">
-      <div class="best__head"><p class="kicker">RECOMMEND</p><h2 class="h2" id="best-title">はじめてなら、まずこの三品</h2></div>
+      <div class="best__head"><p class="kicker">RECOMMEND</p><h2 class="h2" id="best-title"><span class="nb">はじめてなら、</span><span class="nb">まずこの三品</span></h2></div>
       <ol class="best">
         <li><figure><span class="best__no" aria-hidden="true">壱</span><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="日替わり定食。焼き魚、刺身、ご飯、味噌汁、小鉢"><use href="#il-teishoku"/></svg></figure><div class="best__body"><h3>日替わり定食</h3><p>刺身と、その日の魚料理を選べる定食。お昼の注文の半分以上がこれです。</p><p class="best__price">1,100<small>円</small></p></div></li>
         <li><figure><span class="best__no" aria-hidden="true">弐</span><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="港の海鮮丼。七種のネタがのった丼"><use href="#il-don"/></svg></figure><div class="best__body"><h3>港の海鮮丼</h3><p>その朝のネタを七種。端までのせるので、ご飯が見えません。酢飯にもできます。</p><p class="best__price">1,980<small>円</small></p></div></li>
         <li><figure><span class="best__no" aria-hidden="true">参</span><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="天ぷら盛り合わせ"><use href="#il-tempura"/></svg></figure><div class="best__body"><h3>汐見御膳<small>昼限定</small></h3><p>小さな海鮮丼に、天ぷら、茶碗蒸し、あら汁。少しずつ全部食べたい方に。</p><p class="best__price">1,880<small>円</small></p></div></li>
       </ol>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜まずは三品</p><p>はじめての人が一番迷う「何を頼めばいいか」に、三品だけで答えます。写真と文章を左右交互に置き、雑誌のページをめくるように読めるようにしました。順位は架空で、実案件ではレジの売上で決めます。</p><p class="memo__ref">お手本：ペンギン（人気ベスト3をトップに）／bistrot13区（看板料理を大きく）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜まずは三品</summary><div class="memo__body"><p>はじめての人が一番迷う「何を頼めばいいか」に、三品だけで答えます。写真と文章を左右交互に置き、雑誌のページをめくるように読めるようにしました。順位は架空で、実案件ではレジの売上で決めます。</p><p class="memo__ref">お手本：ペンギン（人気ベスト3をトップに）／bistrot13区（看板料理を大きく）</p></div></details>
     </div>
   </section>
 
@@ -484,7 +513,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
       </div>
       <figure><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="お盆にのった日替わり定食"><use href="#il-teishoku"/></svg></figure>
     </div>
-    <div class="wrap"><aside class="memo memo--light" aria-label="設計メモ"><p class="memo__label">設計メモ｜日替わり定食</p><p>価格を縦書きの漢数字にして、店の品書きと同じ読み方でサイトを見てもらいます。Ver.1から残した部分です。</p><p class="memo__ref">お手本：ゆかり（一番人気の中身と価格を明快に）</p></aside></div>
+    <div class="wrap"><details class="memo memo--light"><summary class="memo__label">設計メモ｜日替わり定食</summary><div class="memo__body"><p>価格を縦書きの漢数字にして、店の品書きと同じ読み方でサイトを見てもらいます。Ver.1から残した部分です。</p><p class="memo__ref">お手本：ゆかり（一番人気の中身と価格を明快に）</p></div></details></div>
   </section>
 
   <section class="section" id="menu" aria-labelledby="menu-title">
@@ -497,7 +526,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 <template id="tpl-tsukuri"><p class="board__note">その朝の水揚げで切ります。</p><ul class="board__list"><li><span class="bd__name">盛り合わせ 三種</span><span class="bd__price" aria-label="1,320円">千三百二十円</span></li><li><span class="bd__name">盛り合わせ 五種</span><span class="bd__price" aria-label="1,980円">千九百八十円</span></li><li><span class="bd__name">鯛の姿造り</span><span class="bd__desc">要予約</span><span class="bd__price" aria-label="4,400円">四千四百円</span></li><li><span class="bd__name">地だこ</span><span class="bd__price" aria-label="990円">九百九十円</span></li><li><span class="bd__name">〆鯖</span><span class="bd__price" aria-label="880円">八百八十円</span></li><li><span class="bd__name">あじのなめろう</span><span class="bd__price" aria-label="880円">八百八十円</span></li></ul></template>
 <template id="tpl-yaki"><p class="board__note"></p><ul class="board__list"><li><span class="bd__name">鯛のかぶと煮</span><span class="bd__price" aria-label="1,540円">千五百四十円</span></li><li><span class="bd__name">あら炊き</span><span class="bd__price" aria-label="880円">八百八十円</span></li><li><span class="bd__name">太刀魚の塩焼き</span><span class="bd__price" aria-label="1,100円">千百円</span></li><li><span class="bd__name">鰆の西京焼き</span><span class="bd__price" aria-label="1,210円">千二百十円</span></li><li><span class="bd__name">天ぷら盛り合わせ</span><span class="bd__price" aria-label="1,430円">千四百三十円</span></li><li><span class="bd__name">小いわしの唐揚げ</span><span class="bd__price" aria-label="660円">六百六十円</span></li></ul></template>
 <template id="tpl-sake"><p class="board__note">日本酒は一合の価格です。</p><ul class="board__list"><li><span class="bd__name">生ビール</span><span class="bd__price" aria-label="660円">六百六十円</span></li><li><span class="bd__name">広島の地酒 辛口純米</span><span class="bd__price" aria-label="660円">六百六十円</span></li><li><span class="bd__name">広島の地酒 純米吟醸</span><span class="bd__price" aria-label="880円">八百八十円</span></li><li><span class="bd__name">季節のにごり</span><span class="bd__desc">冬季</span><span class="bd__price" aria-label="880円">八百八十円</span></li><li><span class="bd__name">ハイボール</span><span class="bd__price" aria-label="550円">五百五十円</span></li><li><span class="bd__name">ソフトドリンク</span><span class="bd__price" aria-label="330円">三百三十円</span></li></ul></template>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜お品書き</p><p>店の壁に貼ってある品書きを、そのままWebに持ってきました。右から左に読む縦書きで、スマホでは横にスクロールします。値段は漢数字ですが、読み上げソフトには「1,650円」と数字で伝わるようにしています。</p><p class="memo__ref">お手本：唐苑（縦書きで伝統を統一）／商工クラブ（店の世界観をサイト全体に）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜お品書き</summary><div class="memo__body"><p>店の壁に貼ってある品書きを、そのままWebに持ってきました。右から左に読む縦書きで、スマホでは横にスクロールします。値段は漢数字ですが、読み上げソフトには「1,650円」と数字で伝わるようにしています。</p><p class="memo__ref">お手本：唐苑（縦書きで伝統を統一）／商工クラブ（店の世界観をサイト全体に）</p></div></details>
     </div>
   </section>
 
@@ -518,7 +547,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </ul>
       </div>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜大将</p><p>個人店の一番の強みは「人」。大将の口ぐせを方言のまま縦書きの見出しにしました。実案件では、聞き取りで出てきた言葉と店主の写真を使います。</p><p class="memo__ref">お手本：かふぅ（スタッフ紹介）／ラーメン二郎 相模大野店（店主のメッセージ）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜大将</summary><div class="memo__body"><p>個人店の一番の強みは「人」。大将の口ぐせを方言のまま縦書きの見出しにしました。実案件では、聞き取りで出てきた言葉と店主の写真を使います。</p><p class="memo__ref">お手本：かふぅ（スタッフ紹介）／ラーメン二郎 相模大野店（店主のメッセージ）</p></div></details></div>
   </section>
 
   <section class="section" id="season" aria-labelledby="season-title">
@@ -528,7 +557,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <article data-season="summer"><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="地魚のにぎり寿司"><use href="#il-nigiri"/></svg><h3>春〜夏<span class="hanko season__now" hidden>いま</span></h3><ul><li><span>鰆のたたき</span><span class="price">1,320円</span></li><li><span>鱧の湯引き</span><span class="price">1,540円</span></li><li><span>小鰯の天ぷら</span><span class="price">880円</span></li></ul></article>
         <article data-season="winter"><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="カキフライとレモン"><use href="#il-kaki"/></svg><h3>秋〜冬<span class="hanko season__now" hidden>いま</span></h3><ul><li><span>カキフライ定食（昼）</span><span class="price">1,320円</span></li><li><span>焼き牡蠣・牡蠣酢</span><span class="price">各990円</span></li><li><span>牡蠣の土手鍋</span><span class="price">2,640円</span></li></ul></article>
       </div>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜季節の魚</p><p>見ている月に合わせて、今の季節に朱色の「いま」の印が付きます。季節ごとにサイトを書き換えなくても旬が伝わります。</p><p class="memo__ref">お手本：鳥歐（少ない情報を広い余白で）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜季節の魚</summary><div class="memo__body"><p>見ている月に合わせて、今の季節に朱色の「いま」の印が付きます。季節ごとにサイトを書き換えなくても旬が伝わります。</p><p class="memo__ref">お手本：鳥歐（少ない情報を広い余白で）</p></div></details>
     </div>
   </section>
 
@@ -586,8 +615,8 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
           </div>
         </div>
       </div>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜予約の文面づくり</p><p>電話予約で毎回聞き取る「日にち・時間・人数・席」を、お客さんが先に選んで文面にできます。月曜や年末年始の休み、当日の予約締切、人数に合わない席は、その場で教えます。実際のお店では、LINEや予約フォームにそのまま送れる形にします。</p><p class="memo__ref">お手本：電話でよく聞かれることから設計（お店に聞き取りして決めます）</p></aside>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜席と宴会</p><p>電話でよく聞かれる「何人入れますか」「子連れで座れる席は」に、見取り図で先に答えます。席を押すと、図のその場所が朱色に光ります。線画にして、店の図面のような見た目にしました。</p><p class="memo__ref">お手本：GRILL DINING &amp; WINE 金山テラス（フロアマップ）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜予約の文面づくり</summary><div class="memo__body"><p>電話予約で毎回聞き取る「日にち・時間・人数・席」を、お客さんが先に選んで文面にできます。月曜や年末年始の休み、当日の予約締切、人数に合わない席は、その場で教えます。実際のお店では、LINEや予約フォームにそのまま送れる形にします。</p><p class="memo__ref">お手本：電話でよく聞かれることから設計（お店に聞き取りして決めます）</p></div></details>
+      <details class="memo"><summary class="memo__label">設計メモ｜席と宴会</summary><div class="memo__body"><p>電話でよく聞かれる「何人入れますか」「子連れで座れる席は」に、見取り図で先に答えます。席を押すと、図のその場所が朱色に光ります。線画にして、店の図面のような見た目にしました。</p><p class="memo__ref">お手本：GRILL DINING &amp; WINE 金山テラス（フロアマップ）</p></div></details>
     </div>
   </section>
 
@@ -616,14 +645,14 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </div>
       </div>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜お知らせ・よくある質問</p><p>お知らせは「営業・メニュー・イベント」で絞り込めます。臨時休業は一番上の朱色の帯にも出すので、見落としません。年末年始のような期間限定のお知らせは、期間中だけ帯と「営業中」の表示が切り替わり、終わると自動で元に戻ります。</p><p class="memo__ref">お手本：馬喰一代（お知らせの分類）／wanna manna（臨時休業の告知）／ジャンヌダルク（不安を先に消すFAQ）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜お知らせ・よくある質問</summary><div class="memo__body"><p>お知らせは「営業・メニュー・イベント」で絞り込めます。臨時休業は一番上の朱色の帯にも出すので、見落としません。年末年始のような期間限定のお知らせは、期間中だけ帯と「営業中」の表示が切り替わり、終わると自動で元に戻ります。</p><p class="memo__ref">お手本：馬喰一代（お知らせの分類）／wanna manna（臨時休業の告知）／ジャンヌダルク（不安を先に消すFAQ）</p></div></details></div>
   </section>
 
   <section class="section access" id="access" aria-labelledby="access-title">
     <div class="wrap access__grid">
       <figure><svg class="illus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="しおなぎの外観。白い建物に藍ののれんと黄色の縦看板"><use href="#il-store"/></svg><figcaption>白い建物に、藍ののれんが目印です。</figcaption></figure>
       <div>
-        <p class="kicker">ACCESS</p><h2 class="h2" id="access-title">漁港の入口、信号のすぐ横</h2>
+        <p class="kicker">ACCESS</p><h2 class="h2" id="access-title"><span class="nb">漁港の入口、</span><span class="nb">信号のすぐ横</span></h2>
         <table class="info">
           <tr><th scope="row">店名</th><td>港の食堂 しおなぎ</td></tr>
           <tr><th scope="row">住所</th><td>広島県 汐見町 港1-8（架空）</td></tr>
@@ -709,6 +738,12 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
       try{navigator.clipboard.writeText(txt).then(function(){m.textContent=ok},f);}catch(e){f();}
     });
   }
+
+  // 見どころ：選んだら閉じる・外を押したら閉じる
+  var tour=document.getElementById('tour');
+  if(tour){tour.addEventListener('click',function(e){if(e.target.closest('a'))tour.open=false;});
+    document.addEventListener('click',function(e){if(tour.open&&!tour.contains(e.target))tour.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tour.open){tour.open=false;tour.querySelector('summary').focus();}});}
   copyText('copyMaker','makerTel','copyMakerMsg','電話番号をコピーしました','番号を選択しました。コピーしてお使いください');
   var mt=document.getElementById('memoToggle'),root=document.documentElement;
   function setMemo(on){root.toggleAttribute('data-memo',on);mt.setAttribute('aria-pressed',String(on));mt.lastChild.textContent=on?'設計メモを表示中':'設計メモを表示';try{localStorage.setItem('memo',on?'1':'0')}catch(e){}}

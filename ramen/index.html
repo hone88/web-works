@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C8341F'/%3E%3Cellipse cx='32' cy='33' rx='20' ry='23' fill='%23FFF6E5'/%3E%3Ctext x='32' y='43' font-size='26' font-weight='900' fill='%23C8341F' text-anchor='middle' font-family='sans-serif'%3E%E7%81%AF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 
 /* Layout: 提灯の赤で店の顔をつくり、黒（券売機・夜）と白（丼の器）で章を切り替える。巨大な文字が主役、箱は券売機と食券だけ */
@@ -403,6 +403,38 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 .cal__legend .k-ltd{border-color:var(--red)}
 .cal__legend .k-early{border-color:var(--closed)}
 .cal__detail{margin-top:16px;padding:14px 16px;border-left:4px solid var(--red);background:var(--grey);font-size:15px;line-height:1.8}
+
+/* ===== Ver.5：PDCA 2周目 ===== */
+h1,h2,h3{word-break:auto-phrase}
+/* 設計メモは見出しだけ出して、押すと開く */
+:root[data-memo] details.memo{display:block}
+details.memo{padding:0 0 0 16px}
+details.memo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px}
+details.memo>summary::-webkit-details-marker{display:none}
+details.memo>summary::after{content:"＋ 理由を読む";margin-left:4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+details.memo[open]>summary::after{content:"－ 閉じる"}
+.memo__body{display:grid;gap:4px;padding-bottom:6px}
+/* 見どころ */
+.pf-bar{position:relative;z-index:50}
+.pf-tour{position:static}
+.pf-tour>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:#E5B232;color:#10151E;font-size:12.5px;font-weight:900;letter-spacing:.04em}
+.pf-tour>summary::-webkit-details-marker{display:none}
+.pf-tour>summary::after{content:"▾";font-size:12px}
+.pf-tour[open]>summary::after{content:"▴"}
+.pf-tour__panel{position:absolute;left:0;right:0;top:100%;background:#10151E;border-top:1px solid #2A3445;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pf-tour__in{max-width:1180px;margin-inline:auto;padding:16px max(20px,env(safe-area-inset-left,0px)) 20px;display:grid;gap:12px}
+.pf-tour__lead{font-size:13px;color:#A7B1BF}
+.pf-tour ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:t}
+@media (min-width:760px){ .pf-tour ol{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.pf-tour ol a{counter-increment:t;display:grid;gap:2px;min-height:44px;padding:12px 14px;border:1px solid #2A3445;border-radius:6px;color:#E9EDF3;text-decoration:none}
+.pf-tour ol a::before{content:"見どころ " counter(t);font-size:12px;font-weight:700;color:#E5B232;letter-spacing:.08em}
+.pf-tour ol b{font-size:15px}
+.pf-tour ol span{font-size:13px;color:#A7B1BF;line-height:1.6}
+.pf-tour__foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:#A7B1BF}
+.pf-tour__foot a{color:#E5B232;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+.hero h1 .s{display:block;white-space:nowrap}
+@media (min-width:900px){ #cal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-rows:auto 1fr;gap:24px 64px;align-items:start} #cal .cal{margin-top:0;grid-row:span 2} #cal .memo{grid-column:1} }
 /* ===== Ver.4：キットのルール（文字12px以上・押せる場所44px以上） ===== */
 .pf-toggle,.pf-link,.logo,.today__menu,.today a,.notice a,.news__filter button,.contact__copy,.lang button,.reset,.seg span{min-height:44px}
 .news__cat,.sample em,.best__body h3 small,.logo__name small,.drawer a small,.hero__side,.en h3 span,.flow li::before,.bar__now{font-size:12px}
@@ -428,7 +460,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     <div class="pf-bar__actions">
       <button class="pf-toggle" type="button" id="memoToggle" aria-pressed="true"><span class="pf-toggle__knob" aria-hidden="true"></span><span>設計メモを表示中</span></button>
       <a class="pf-link" href="https://hone88.github.io/web-works/">海鮮食堂編</a>
-      <a class="pf-link" href="#works">制作の相談</a>
+      <details class="pf-tour" id="tour"><summary>見どころ</summary><div class="pf-tour__panel"><div class="pf-tour__in"><p class="pf-tour__lead">忙しい方は、この3つだけ見てもらえれば十分です。</p><ol><li><a href="#kenbaiki"><b>券売機メニュー</b><span>押すと丼と食券が変わる。英語にも切り替え</span></a></li><li><a href="#cal"><b>営業カレンダー</b><span>定休日・年末年始・限定麺の日がひと目で</span></a></li><li><a href="#crowd"><b>混雑グラフ</b><span>今の時間帯に「いま」の印。並ばずに入れる時間が分かる</span></a></li></ol><p class="pf-tour__foot">お試し版は無料、制作は30,000円です。<a href="#works">料金・相談のしかた →</a></p></div></div></details>
     </div>
   </div>
 </div>
@@ -468,13 +500,13 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
     </div></div>
   </section>
   <div class="notice" role="note"><div class="wrap notice__in"><b id="noticeLabel">お知らせ</b><p id="noticeText">冬季限定の辛味噌つけ麺は毎週水曜（20食）。土曜はスープが切れしだい終了します。</p><a href="#news">一覧へ</a></div></div>
-  <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜ファーストビュー</p><p>最初の画面は「提灯の赤」一色と、巨大な「夜0時まで、」だけ。情報を並べるより先に、深夜まで開いている店だと一瞬で覚えてもらうためです。丼はゆっくり回り、湯気の代わりに「できたて」の動きを出しています（動きを減らす設定の人には止まります）。営業中の表示はすぐ下の黒い帯に。</p><p class="memo__ref">お手本：ホープ軒本舗（ブランド色一色と巨大な文字、提灯のマーク）／SOBAHOUSE 金色不如帰（ブランド色の統一）</p></aside></div>
+  <div class="wrap"><details class="memo" open><summary class="memo__label">設計メモ｜ファーストビュー</summary><div class="memo__body"><p>最初の画面は「提灯の赤」一色と、巨大な「夜0時まで、」だけ。情報を並べるより先に、深夜まで開いている店だと一瞬で覚えてもらうためです。丼はゆっくり回り、湯気の代わりに「できたて」の動きを出しています（動きを減らす設定の人には止まります）。営業中の表示はすぐ下の黒い帯に。</p><p class="memo__ref">お手本：ホープ軒本舗（ブランド色一色と巨大な文字、提灯のマーク）／SOBAHOUSE 金色不如帰（ブランド色の統一）</p></div></details></div>
 
   <section class="section" id="concept" aria-labelledby="concept-title">
     <div class="wrap concept">
       <div class="concept__body">
         <p class="kicker">CONCEPT</p>
-        <h2 id="concept-title">仕事帰りの、<br><em>一杯</em>のために。</h2>
+        <h2 id="concept-title"><span class="nb">仕事帰りの、</span><span class="nb"><em>一杯</em>のために。</span></h2>
         <ul class="for" aria-label="こんな方に"><li>おひとりさま</li><li>仕事帰り・飲んだあと</li><li>はじめての方</li></ul>
         <p>濃い色のスープですが、後味は軽め。広島のラーメンらしく、もやしとねぎをたっぷりのせます。</p>
         <ol class="parts">
@@ -500,12 +532,12 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </svg>
       </figure>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜一杯の中身</p><p>「こだわりのスープ」と書く代わりに、丼の断面図で中身を見せます。来てほしいお客さん（おひとりさま・仕事帰り）は、ここで丸い枠で言い切っています。</p><p class="memo__ref">お手本：麪家ひばり（ターゲットを言い切る）／ラーメン一心（こだわりを短く）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜一杯の中身</summary><div class="memo__body"><p>「こだわりのスープ」と書く代わりに、丼の断面図で中身を見せます。来てほしいお客さん（おひとりさま・仕事帰り）は、ここで丸い枠で言い切っています。</p><p class="memo__ref">お手本：麪家ひばり（ターゲットを言い切る）／ラーメン一心（こだわりを短く）</p></div></details></div>
   </section>
 
   <section class="section dark" id="kenbaiki" aria-labelledby="ken-title">
     <div class="wrap">
-      <div class="head"><p class="kicker">TICKETS</p><h2 class="h2" id="ken-title">券売機の押し方を、<br>ここで練習。</h2><p class="lead">お店の券売機と同じ並びです。押すと丼と食券が変わります。English にも切り替えられます。</p></div>
+      <div class="head"><p class="kicker">TICKETS</p><h2 class="h2" id="ken-title"><span class="nb">券売機の押し方を、</span><span class="nb">ここで練習。</span></h2><p class="lead">お店の券売機と同じ並びです。押すと丼と食券が変わります。English にも切り替えられます。</p></div>
       <div class="kenbaiki">
         <div class="machine" role="group" aria-label="券売機（デモ）">
           <div class="machine__top"><span class="machine__name" id="mName">食券販売機</span><span class="machine__right"><span class="lang" role="group" aria-label="表示言語"><button type="button" id="lang-ja" aria-pressed="true">日本語</button><button type="button" id="lang-en" aria-pressed="false">English</button></span><span class="lcd" id="lcd" aria-hidden="true">¥0</span></span></div>
@@ -530,7 +562,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </div>
         <p class="toast" id="toast" role="status" hidden><span id="toastText"></span><a href="#tray-title">食券を見る</a></p>
       </div>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜券売機メニュー</p><p>はじめてのラーメン店で一番緊張するのが券売機の前。実機と同じ色分けで並べ、押すと丼の具と食券が変わります。「麺のかたさの言い方」まで先に分かり、観光客向けに英語表示にも切り替わります。Ver.1から残した、このサイトの看板の仕組みです。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（注文ガイド）／一蘭（多言語対応）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜券売機メニュー</summary><div class="memo__body"><p>はじめてのラーメン店で一番緊張するのが券売機の前。実機と同じ色分けで並べ、押すと丼の具と食券が変わります。「麺のかたさの言い方」まで先に分かり、観光客向けに英語表示にも切り替わります。Ver.1から残した、このサイトの看板の仕組みです。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（注文ガイド）／一蘭（多言語対応）</p></div></details>
     </div>
   </section>
 
@@ -548,7 +580,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
 
   <section class="section redb" id="vote" aria-labelledby="vote-title">
     <div class="wrap vote">
-      <div class="head" style="margin-bottom:0"><p class="kicker">VOTE</p><h2 class="h2" id="vote-title">トッピング総選挙、<br>1位は味玉。</h2><p class="lead">券売機の横の投票箱で、好きなトッピングを聞きました。1位の味玉は、来月から少し大きくします。※結果は架空です。</p></div>
+      <div class="head" style="margin-bottom:0"><p class="kicker">VOTE</p><h2 class="h2" id="vote-title"><span class="nb">トッピング総選挙、</span><span class="nb">1位は味玉。</span></h2><p class="lead">券売機の横の投票箱で、好きなトッピングを聞きました。1位の味玉は、来月から少し大きくします。※結果は架空です。</p></div>
       <ol class="vote__list" aria-label="投票結果">
         <li><span class="vote__rank">1位</span><span class="vote__name">味玉</span><span class="vote__pct">38%</span><span class="vote__bar"><i style="--v:38%"></i></span></li>
         <li><span class="vote__rank">2位</span><span class="vote__name">ねぎ増し</span><span class="vote__pct">24%</span><span class="vote__bar"><i style="--v:24%"></i></span></li>
@@ -557,7 +589,7 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <li><span class="vote__rank">5位</span><span class="vote__name">にんにく</span><span class="vote__pct">8%</span><span class="vote__bar"><i style="--v:8%"></i></span></li>
       </ol>
     </div>
-    <div class="wrap"><aside class="memo memo--light" aria-label="設計メモ"><p class="memo__label">設計メモ｜トッピング総選挙</p><p>お客さんを巻き込む企画は、常連さんがサイトを見に来る理由になります。結果をメニューに反映すると「声を聞いてくれる店」として覚えてもらえます。提灯の赤一色の章にして、ページの中の山場にしました。</p><p class="memo__ref">お手本：喜多方ラーメン 坂内（お客さま投票のメニュー総選挙）</p></aside></div>
+    <div class="wrap"><details class="memo memo--light"><summary class="memo__label">設計メモ｜トッピング総選挙</summary><div class="memo__body"><p>お客さんを巻き込む企画は、常連さんがサイトを見に来る理由になります。結果をメニューに反映すると「声を聞いてくれる店」として覚えてもらえます。提灯の赤一色の章にして、ページの中の山場にしました。</p><p class="memo__ref">お手本：喜多方ラーメン 坂内（お客さま投票のメニュー総選挙）</p></div></details></div>
   </section>
 
   <section class="section" id="owner" aria-labelledby="owner-title">
@@ -570,12 +602,12 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <p>会社員だったころ、残業帰りに開いているのは牛丼屋かコンビニだけでした。広島の中華そばを夜遅くでも食べられる店をつくりたくて、この店を始めました。麺のかたさや味の濃さは、遠慮なく言ってください。</p>
       </div>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜店主から</p><p>「深夜営業」を、店主自身の体験から始まった理由として語ると、ただの営業時間が「この店を選ぶ理由」になります。方言のまま、大きな文字で載せました。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（店主のメッセージ）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜店主から</summary><div class="memo__body"><p>「深夜営業」を、店主自身の体験から始まった理由として語ると、ただの営業時間が「この店を選ぶ理由」になります。方言のまま、大きな文字で載せました。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（店主のメッセージ）</p></div></details></div>
   </section>
 
   <section class="section section--grey" id="crowd" aria-labelledby="crowd-title">
     <div class="wrap crowd">
-      <div class="head" style="margin-bottom:0"><p class="kicker">CROWD</p><h2 class="h2" id="crowd-title">並ばずに入るなら、11時台か14時前。</h2><p class="lead">昼は12時台、夜は22時台が混みます。</p></div>
+      <div class="head" style="margin-bottom:0"><p class="kicker">CROWD</p><h2 class="h2" id="crowd-title"><span class="nb">並ばずに入るなら、</span><span class="nb">11時台か14時前。</span></h2><p class="lead">昼は12時台、夜は22時台が混みます。</p></div>
       <figure class="chart" style="margin:0">
         <figcaption class="chart__title">時間帯（時）ごとの混みやすさ<span>※仮のデータです</span></figcaption>
         <div class="bars" id="bars" role="img" aria-label="混みやすさのグラフ。11時は空いていて、12時がいちばん混む。14時は空いている。夜は18時が空いていて、22時がいちばん混む。"></div>
@@ -583,12 +615,12 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         <p class="legend" aria-hidden="true"><span><i style="background:var(--amber)"></i>ふつう</span><span><i style="background:var(--red)"></i>いちばん混む時間</span></p>
       </figure>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜混む時間</p><p>「並ぶのが嫌で行かない」を減らすためのグラフ。営業中は、今の時間帯の棒に「いま」の印が付きます。</p><p class="memo__ref">お手本：SOBAHOUSE 金色不如帰（来店前に知りたい情報を先に）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜混む時間</summary><div class="memo__body"><p>「並ぶのが嫌で行かない」を減らすためのグラフ。営業中は、今の時間帯の棒に「いま」の印が付きます。</p><p class="memo__ref">お手本：SOBAHOUSE 金色不如帰（来店前に知りたい情報を先に）</p></div></details></div>
   </section>
 
   <section class="section dark" id="first" aria-labelledby="first-title">
     <div class="wrap">
-      <div class="head"><p class="kicker">FIRST VISIT</p><h2 class="h2" id="first-title">入ってから食べるまで、この4つだけ。</h2></div>
+      <div class="head"><p class="kicker">FIRST VISIT</p><h2 class="h2" id="first-title"><span class="nb">入ってから食べるまで、</span><span class="nb">この4つだけ。</span></h2></div>
       <ol class="steps">
         <li><b>入口の券売機で食券を買う</b><span>ラーメンを1枚、トッピングやサイドは追加で。現金と交通系ICが使えます。</span></li>
         <li><b>空いている席に座る</b><span>一人ならカウンター、2名以上ならテーブルへ。</span></li>
@@ -597,21 +629,21 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
       </ol>
       <div class="en" lang="en"><h3>For first-time visitors <span>English</span></h3><ol><li>Buy a meal ticket at the machine by the door (cash or IC card).</li><li>Take any free seat. Counter for one, tables for groups.</li><li>Hand the ticket to the staff. Tell us your noodle firmness: <b>katame</b> (firm), <b>futsu</b> (regular), <b>yawame</b> (soft).</li><li>Enjoy. Leave the bowl on the counter when you're done.</li></ol></div>
       <div class="guide"><div><b>お子さま連れ</b><p>テーブル席2卓。取り分け用のお椀と子ども用フォークがあります。</p></div><div><b>駐車場</b><p>店の隣に3台。満車のときは近くのコインパーキングへ。</p></div><div><b>替え玉</b><p>替え玉はありません。多めに食べたい方は「大盛」の食券を。</p></div></div>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜はじめての方へ</p><p>来店の流れそのものなので、大きな数字の手順にしました。同じ流れを英語でも載せています。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（はじめての方へ）／SOBAHOUSE 金色不如帰（英語のお知らせ）</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜はじめての方へ</summary><div class="memo__body"><p>来店の流れそのものなので、大きな数字の手順にしました。同じ流れを英語でも載せています。</p><p class="memo__ref">お手本：ラーメン二郎 相模大野店（はじめての方へ）／SOBAHOUSE 金色不如帰（英語のお知らせ）</p></div></details>
     </div>
   </section>
 
   <section class="section" id="cal" aria-labelledby="cal-title">
     <div class="wrap">
-      <p class="kicker">CALENDAR</p><h2 class="h2" id="cal-title">開いてる日、ひと目で。</h2>
-      <p class="lead">定休日・年末年始・限定麺の日をまとめました。日にちを押すと、その日の営業時間が出ます。</p>
+      <div class="cal__head"><p class="kicker">CALENDAR</p><h2 class="h2" id="cal-title"><span class="nb">開いてる日、</span><span class="nb">ひと目で。</span></h2>
+      <p class="lead">定休日・年末年始・限定麺の日をまとめました。日にちを押すと、その日の営業時間が出ます。</p></div>
       <div class="cal">
         <div class="cal__bar"><button type="button" id="calPrev" aria-label="前の月へ">←</button><p id="calTitle" aria-live="polite"></p><button type="button" id="calNext" aria-label="次の月へ">→</button></div>
         <table class="cal__grid"><caption class="vh">営業カレンダー</caption><thead><tr><th scope="col">日</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th></tr></thead><tbody id="calBody"></tbody></table>
         <ul class="cal__legend"><li><i class="k-off"></i>休み</li><li><i class="k-ltd"></i>限定麺の日</li><li><i class="k-early"></i>早めに終わる日</li></ul>
         <p class="cal__detail" id="calDetail" aria-live="polite"></p>
       </div>
-      <aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜営業カレンダー</p><p>ワンオペや小さなお店ほど、「今日開いてる？」「限定はいつ？」がInstagramの投稿に埋もれがちです。休み・限定・早じまいを1枚のカレンダーにまとめ、今日の日付から開くようにしました。年末年始のような特別な日も、ここと一番上の帯に同時に出ます。</p><p class="memo__ref">お手本：ラーメン一心（お知らせのこまめな更新）／個人店の「今月の営業日」投稿を、Webで見やすくしたもの</p></aside>
+      <details class="memo"><summary class="memo__label">設計メモ｜営業カレンダー</summary><div class="memo__body"><p>ワンオペや小さなお店ほど、「今日開いてる？」「限定はいつ？」がInstagramの投稿に埋もれがちです。休み・限定・早じまいを1枚のカレンダーにまとめ、今日の日付から開くようにしました。年末年始のような特別な日も、ここと一番上の帯に同時に出ます。</p><p class="memo__ref">お手本：ラーメン一心（お知らせのこまめな更新）／個人店の「今月の営業日」投稿を、Webで見やすくしたもの</p></div></details>
     </div>
   </section>
 
@@ -637,14 +669,14 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
         </div>
       </div>
     </div>
-    <div class="wrap"><aside class="memo" aria-label="設計メモ"><p class="memo__label">設計メモ｜お知らせ</p><p>「スープ切れで早じまい」のような急なお知らせは、上の黄色い帯と一覧の両方に出します。種類で絞り込めます。</p><p class="memo__ref">お手本：ラーメン一心（お知らせのこまめな更新）／馬喰一代（お知らせの分類）</p></aside></div>
+    <div class="wrap"><details class="memo"><summary class="memo__label">設計メモ｜お知らせ</summary><div class="memo__body"><p>「スープ切れで早じまい」のような急なお知らせは、上の黄色い帯と一覧の両方に出します。種類で絞り込めます。</p><p class="memo__ref">お手本：ラーメン一心（お知らせのこまめな更新）／馬喰一代（お知らせの分類）</p></div></details></div>
   </section>
 
   <section class="section section--grey" id="access" aria-labelledby="access-title">
     <div class="wrap access">
       <figure><svg class="illus" viewBox="0 0 400 400" role="img" aria-label="夜の店構え。木の外壁に黒いのれん「中華そば」、入口横に赤提灯"><use href="#rm-store"/></svg><figcaption>黒いのれんと、入口横の赤提灯が目印です。</figcaption></figure>
       <div>
-        <p class="kicker">ACCESS</p><h2 class="h2" id="access-title">灯町の電停から、歩いて3分。</h2>
+        <p class="kicker">ACCESS</p><h2 class="h2" id="access-title"><span class="nb">灯町の電停から、</span><span class="nb">歩いて3分。</span></h2>
         <table class="info">
           <tr><th scope="row">住所</th><td>広島県 灯町 2-14（架空）</td></tr>
           <tr><th scope="row">営業</th><td class="hours" id="hours">
@@ -724,6 +756,12 @@ a.contact__item:hover{background:rgba(23,32,45,.14)}
       try{navigator.clipboard.writeText(txt).then(function(){m.textContent=ok},f);}catch(e){f();}
     });
   }
+
+  // 見どころ：選んだら閉じる・外を押したら閉じる
+  var tour=document.getElementById('tour');
+  if(tour){tour.addEventListener('click',function(e){if(e.target.closest('a'))tour.open=false;});
+    document.addEventListener('click',function(e){if(tour.open&&!tour.contains(e.target))tour.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tour.open){tour.open=false;tour.querySelector('summary').focus();}});}
   copyText('copyMaker','makerTel','copyMakerMsg','電話番号をコピーしました','番号を選択しました。コピーしてお使いください');
   var mt=document.getElementById('memoToggle'),root=document.documentElement;
   function setMemo(on){root.toggleAttribute('data-memo',on);mt.setAttribute('aria-pressed',String(on));mt.lastChild.textContent=on?'設計メモを表示中':'設計メモを表示';try{localStorage.setItem('memo',on?'1':'0')}catch(e){}}
