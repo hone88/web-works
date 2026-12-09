@@ -524,14 +524,16 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
   function span(){return run.offsetHeight-innerHeight}
   // そのクレープの位置までスクロールする（切り替えはスクロールに任せる）
   function navTo(i){i=Math.max(0,Math.min(ITEMS.length-1,i));var y=run.offsetTop+span()*(i+0.5)/ITEMS.length;scrollTo({top:y,behavior:RM?'auto':'smooth'})}
+  // 矢印は端まで行ったら反対側へ（05→01、01→05）
+  function step(d){navTo((cur+d+ITEMS.length)%ITEMS.length)}
   function onHeroScroll(){var p=(scrollY-run.offsetTop)/span();p=Math.max(0,Math.min(1,p));$('progBar').style.transform='scaleX('+p+')';
     var i=Math.min(ITEMS.length-1,Math.floor(p*ITEMS.length));if(i!==cur){want=i;if(!busy)go(i)}}
   addEventListener('scroll',onHeroScroll,{passive:true});addEventListener('resize',onHeroScroll);
-  $('prevC').addEventListener('click',function(){navTo(cur-1)});
-  $('nextC').addEventListener('click',function(){navTo(cur+1)});
-  $('prevC2').addEventListener('click',function(){navTo(cur-1)});
-  $('nextC2').addEventListener('click',function(){navTo(cur+1)});
-  addEventListener('keydown',function(e){var r=run.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;if(e.target.closest&&e.target.closest('input,textarea,[role=tab]'))return;if(e.key==='ArrowRight'){e.preventDefault();navTo(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();navTo(cur-1)}});
+  $('prevC').addEventListener('click',function(){step(-1)});
+  $('nextC').addEventListener('click',function(){step(1)});
+  $('prevC2').addEventListener('click',function(){step(-1)});
+  $('nextC2').addEventListener('click',function(){step(1)});
+  addEventListener('keydown',function(e){var r=run.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;if(e.target.closest&&e.target.closest('input,textarea,[role=tab]'))return;if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
   var busy=false;
   function go(i,ev){
     if(i===cur||busy)return;
@@ -558,7 +560,7 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
   // 写真を指で左右にスライド
   var sx=null,sy=null, arch=$('arch');
   arch.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
-  window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){navTo(dx<0?cur+1:cur-1)}});
+  window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){step(dx<0?1:-1)}});
   setVars(hero,ITEMS[0]);setWord(ITEMS[0].word);setInfo(ITEMS[0],0);mark();ppLabel();schedule();
 
   /* ---------- スクロールで出てくる ---------- */
