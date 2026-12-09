@@ -265,8 +265,38 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
 @media (min-width:900px){.dock{display:none}}
 
 /* PCではクレープを画面の高さいっぱいに */
-@media (min-width:900px){.arch{height:min(calc(100svh - 170px),900px)}.hero .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr)}}
+@media (min-width:900px){.arch{height:min(calc(100svh - 170px),900px)}.hero .wrap{grid-template-columns:minmax(380px,1fr) auto minmax(300px,.9fr)}}
 @media (max-width:899px){.arch{height:min(46svh,480px)}}
+
+/* --- 12/9 改善：読みやすさと主役の見せ方 --- */
+/* 大きな英字は、縁取りをやめて背景に溶ける「面」に。文字の後ろでうるさくならない */
+.word{top:auto;bottom:-2%;transform:translateX(-50%);color:color-mix(in srgb,var(--tink) 9%,transparent);-webkit-text-stroke:0;font-size:clamp(6rem,24vw,26rem);line-height:.78}
+/* 左右の文字は、半透明の板の上に */
+.hero__copy,.hero__info .card-g{position:relative}
+@media (min-width:900px){
+  .hero__info{justify-items:stretch;text-align:left}
+  .hero__info .card-g{display:grid;gap:8px;padding:22px 24px;border-radius:22px;background:color-mix(in srgb,var(--t2) 28%,transparent);border:1px solid color-mix(in srgb,var(--tink) 22%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:340px;justify-self:end;width:100%}
+  .arrow{display:none}
+}
+.hero__info .card-g{display:grid;gap:6px}
+.no{display:flex;align-items:baseline;gap:6px;opacity:1}
+.no b{font-family:var(--serif);font-size:2.6rem;line-height:.9;font-weight:700}
+.no span{font-family:var(--serif);font-size:15px;opacity:.7;letter-spacing:.1em}
+.inote{max-width:none;line-height:1.75}
+.hint{font-size:12px;opacity:.75;letter-spacing:.06em;margin:0}
+/* 「手作り」の丸は、いちごにかからない左下へ */
+.badge{right:auto;top:auto;left:max(2%,calc(50% - 250px));bottom:16%;width:104px;height:104px}
+@media (max-width:899px){.badge{width:84px;height:84px;font-size:11px;left:4%;bottom:6%}.badge b{font-size:22px}}
+/* PCの前後ボタンは下のタブの右に */
+.navbtns{display:none}
+@media (min-width:900px){
+  .navbtns{display:flex;gap:8px;position:absolute;right:max(20px,calc((100% - 1160px)/2 + 20px));bottom:22px;z-index:3}
+  .navbtns button{width:48px;height:48px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--tink) 55%,transparent);background:transparent;color:var(--tink);font-size:18px;cursor:pointer;transition:background .25s,color .25s}
+  .navbtns button:hover{background:var(--tink);color:var(--t2)}
+  .tabs .wrap{padding-right:140px}
+}
+/* クレープが入れ替わるときに、少し影が揺れる */
+.arch::after{transition:transform .8s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -309,15 +339,17 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
         <div class="badge" aria-hidden="true"><span><b>手作り</b>1つずつ<br>4〜5分</span></div>
       </div>
       <div class="hero__info">
-        <p class="no swap" id="ino">01 / 05</p>
-        <h2 class="iname swap" id="iname">ブリュレ</h2>
-        <p class="iprice swap" id="iprice"></p>
-        <p class="inote swap" id="inote"></p>
-        <p class="swipe-hint" aria-hidden="true">スクロール・← → で次のクレープへ</p>
-        <p style="margin:0;font-size:12px;opacity:.75">※クレープの写真はイメージです</p>
+        <div class="card-g">
+          <p class="no swap" id="ino"><b>01</b><span>/ 05</span></p>
+          <h2 class="iname swap" id="iname">オートクチュール</h2>
+          <p class="iprice swap" id="iprice"></p>
+          <p class="inote swap" id="inote"></p>
+          <p class="hint">スクロール・← → で次のクレープへ<br>※クレープの写真はイメージです</p>
+        </div>
       </div>
     </div>
     <div class="tabs"><div class="wrap" role="tablist" aria-label="クレープを選ぶ" id="tabs"></div></div>
+    <div class="navbtns"><button type="button" id="prevC2" aria-label="前のクレープ">←</button><button type="button" id="nextC2" aria-label="次のクレープ">→</button></div>
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   </section>
   </div>
@@ -472,7 +504,7 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
   function setWord(w){word.innerHTML=w.split('').map(function(ch,i){return '<span style="transition-delay:'+(i*40)+'ms">'+(ch===' '?'&nbsp;':ch)+'</span>'}).join('');}
   function setVars(el,it){el.style.setProperty('--t1',it.c1);el.style.setProperty('--t2',it.c2);el.style.setProperty('--tink',it.ink);}
   function setInfo(it,i){
-    $('ino').textContent=String(i+1).padStart(2,'0')+' / '+String(ITEMS.length).padStart(2,'0');
+    $('ino').innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span>/ '+String(ITEMS.length).padStart(2,'0')+'</span>';
     $('iname').textContent=it.name;
     $('iprice').innerHTML=it.price?it.price+'<small>税込</small>':'<small style="margin:0">価格は店頭で</small>';
     $('inote').textContent=it.note;
@@ -497,6 +529,8 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
   addEventListener('scroll',onHeroScroll,{passive:true});addEventListener('resize',onHeroScroll);
   $('prevC').addEventListener('click',function(){navTo(cur-1)});
   $('nextC').addEventListener('click',function(){navTo(cur+1)});
+  $('prevC2').addEventListener('click',function(){navTo(cur-1)});
+  $('nextC2').addEventListener('click',function(){navTo(cur+1)});
   addEventListener('keydown',function(e){var r=run.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;if(e.target.closest&&e.target.closest('input,textarea,[role=tab]'))return;if(e.key==='ArrowRight'){e.preventDefault();navTo(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();navTo(cur-1)}});
   var busy=false;
   function go(i,ev){
