@@ -270,7 +270,8 @@ section.sec{padding-block:clamp(72px,10vw,128px)}
 
 /* --- 12/9 改善：読みやすさと主役の見せ方 --- */
 /* 大きな英字は、縁取りをやめて背景に溶ける「面」に。文字の後ろでうるさくならない */
-.word{top:auto;bottom:-2%;transform:translateX(-50%);color:color-mix(in srgb,var(--tink) 9%,transparent);-webkit-text-stroke:0;font-size:clamp(6rem,24vw,26rem);line-height:.78}
+.word{top:50%;bottom:auto;transform:translate(-50%,-56%);color:color-mix(in srgb,var(--tink) 16%,transparent);-webkit-text-stroke:0;font-size:clamp(7rem,30vw,34rem);line-height:.78;letter-spacing:-.04em}
+@media (max-width:899px){.word{top:34%;font-size:clamp(6rem,34vw,12rem)}}
 /* 左右の文字は、半透明の板の上に */
 .hero__copy,.hero__info .card-g{position:relative}
 @media (min-width:900px){
