@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>CAFE hachi hachi｜試作（制作サンプル）</title>
+<meta name="description" content="団地の中の、和室カフェ。季節の野菜の御膳ランチ（完全予約制）。広島市佐伯区八幡が丘。">
+<meta property="og:title" content="CAFE hachi hachi｜ホームページの試作">
+<meta property="og:description" content="季節の野菜の御膳ランチ。営業日カレンダーと、予約メッセージをつくる機能つき。">
+<meta property="og:image" content="https://hone88.github.io/web-works/p/hachi/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2B2420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F5EFE4; --paper2:#ECE3D3; --ink:#2B2420; --sub:#5C5048; --wood:#8A4B2A; --wood2:#B5733F;
+  --moss:#5E6B3F; --line:rgba(43,36,32,.14); --ease:cubic-bezier(.22,1,.36,1);
+  --min:"Zen Old Mincho",serif; --go:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--go);font-size:17px;line-height:1.9;letter-spacing:.03em;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.min{font-family:var(--min)}
+.en{font-family:var(--min);letter-spacing:.22em;font-size:13px;color:var(--wood);text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 制作サンプルの帯 */
+.sample{background:#111;color:#E8E2D2;font-size:12px;letter-spacing:.06em;padding:8px 16px;text-align:center;line-height:1.6;margin:0}
+.sample b{color:#E9B872;margin-right:8px}
+
+/* header */
+.hd{position:fixed;left:0;right:0;top:0;z-index:50;transform:translateY(-100%);transition:transform .45s var(--ease);background:rgba(245,239,228,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd.show{transform:none}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-style:normal;font-family:var(--min);font-weight:900;font-size:15px}
+.logo span{font-family:var(--min);font-weight:700;font-size:17px;letter-spacing:.08em;line-height:1.2}
+.logo small{display:block;font-family:var(--go);font-size:12px;color:var(--sub);letter-spacing:.1em}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px}
+.nav a:hover{background:var(--paper2)}
+.nav a.cta{background:var(--ink);color:var(--paper);padding-inline:18px}
+@media (max-width:899px){.nav a:not(.cta){display:none}.logo small{display:none}}
+
+/* ヒーロー：スクロールで「入口→店内→御膳」 */
+.hero-run{position:relative;height:calc(100svh + 2*90svh)}
+.hero{position:sticky;top:0;height:100svh;overflow:hidden;background:#1d1815;color:#fff}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.scene.on{opacity:1}
+.scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s linear}
+.scene.on img{transform:scale(1.02)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,15,12,.74),rgba(20,15,12,.45) 38%,rgba(20,15,12,.08) 65%,rgba(20,15,12,.3))}
+.cap{position:absolute;inset:0;display:flex;align-items:center;z-index:2;pointer-events:none}
+.cap .wrap{display:flex;gap:clamp(20px,4vw,56px);align-items:center}
+.tate{writing-mode:vertical-rl;font-family:var(--min);font-weight:700;font-size:min(clamp(2.4rem,1.2rem + 4vw,5.4rem),6.6svh);line-height:1.45;letter-spacing:.14em;margin:0;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.35);max-height:78svh}
+.tate span{display:block;opacity:0;transform:translateY(-18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.scene-cap.on .tate span{opacity:1;transform:none}
+.scene-cap.on .tate span:nth-child(2){transition-delay:.15s}
+.scene-cap{position:absolute;inset:0;display:none}
+.scene-cap.on{display:block}
+.lead{max-width:22em;font-size:clamp(1rem,.9rem + .4vw,1.2rem);line-height:2;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.lead b{display:block;font-family:var(--min);font-size:clamp(1.4rem,1rem + 1.2vw,2rem);letter-spacing:.1em;margin-bottom:.4em}
+.hero .dots{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);z-index:3;display:flex;gap:6px;align-items:center;font-family:var(--min);font-size:14px}
+.hero .dots i{width:28px;height:2px;background:rgba(255,255,255,.35);display:block;transition:background .4s,width .4s}
+.hero .dots i.on{background:#fff;width:48px}
+.hero .scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.3em;opacity:.85}
+.hero .scroll::after{content:"";display:block;width:1px;height:36px;background:#fff;margin:8px auto 0;animation:sc 2s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.badge-b{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);z-index:3;background:rgba(245,239,228,.94);color:var(--ink);border-radius:14px;padding:10px 16px;font-size:14px;line-height:1.6;max-width:calc(100% - 32px)}
+.badge-b b{font-family:var(--min);font-size:16px}
+@media (max-width:899px){
+  .cap .wrap{flex-direction:column;align-items:flex-start;gap:18px;padding-top:12svh}
+  .tate{font-size:min(8.6vw,4.4svh)}
+  .lead{background:rgba(20,15,12,.45);border-radius:14px;padding:12px 14px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .scene::after{background:linear-gradient(180deg,rgba(20,15,12,.6),rgba(20,15,12,.3) 50%,rgba(20,15,12,.75))}
+  .hero .scroll{display:none}
+  .badge-b{bottom:64px}
+  .hero .dots{bottom:22px;left:16px;right:auto}
+}
+
+/* 次の営業日バー */
+.next{background:var(--ink);color:var(--paper)}
+.next .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:18px 0}
+.next .dot{width:10px;height:10px;border-radius:50%;background:#E9B872;box-shadow:0 0 0 6px rgba(233,184,114,.18)}
+.next b{font-family:var(--min);font-size:clamp(1.15rem,1rem + .5vw,1.5rem);letter-spacing:.06em}
+.next span{font-size:15px;opacity:.85}
+.next a{margin-left:auto;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:99px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px}
+
+/* section */
+section{scroll-margin-top:64px;padding:clamp(72px,10vw,140px) 0}
+.h2{font-family:var(--min);font-weight:700;font-size:clamp(2rem,1.2rem + 2.6vw,3.6rem);line-height:1.4;letter-spacing:.08em;margin:.3em 0 .6em}
+.p{color:var(--sub);max-width:34em}
+.note{font-size:13px;color:var(--sub)}
+.tbd{display:inline-block;font-size:12px;background:#F3E1C7;color:#7A4A12;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* 御膳 */
+.gozen{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.gozen figure{margin:0;position:relative}
+.gozen figure img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 60px -30px rgba(43,36,32,.5)}
+.gozen figcaption{font-size:13px;color:var(--sub);margin-top:8px}
+.parts{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.parts li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 4px;text-align:center;font-family:var(--min);font-weight:700;font-size:16px;line-height:1.4}
+.parts li small{display:block;font-family:var(--go);font-weight:400;font-size:12px;color:var(--sub)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.price b{font-family:var(--min);font-size:clamp(1.6rem,1.2rem + 1vw,2.2rem)}
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,6vw,72px)}
+.wk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;position:relative}
+.wk .d{font-size:14px;color:var(--sub)}
+.wk h3{font-family:var(--min);font-size:clamp(1.4rem,1.1rem + .8vw,1.9rem);margin:.2em 0 0;letter-spacing:.06em;line-height:1.4}
+.wk.now{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wk.now .d{color:#E9D9BF}
+.wk.past{opacity:.55}
+.wk .flag{position:absolute;top:-12px;right:16px;background:#E9B872;color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.strip img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:899px){.gozen,.weeks{grid-template-columns:1fr}.parts{grid-template-columns:repeat(3,1fr)}.strip{grid-template-columns:1fr 1fr}.strip img:nth-child(3){display:none}}
+
+/* 和室・子ども */
+.washitsu{background:var(--paper2)}
+.wa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.wa .pic{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.wa .pic img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.pts li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:14px;padding:14px 16px}
+.pts li b{font-family:var(--min);font-size:18px;display:block}
+.pts li em{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;background:var(--moss);color:#fff;display:grid;place-items:center;font-family:var(--min);font-weight:700}
+@media (max-width:899px){.wa{grid-template-columns:1fr}}
+
+/* デザート */
+.sweet{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sw{position:relative;border-radius:20px;overflow:hidden;min-height:360px;color:#fff;display:flex;align-items:flex-end}
+.sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sw:hover img{transform:scale(1.05)}
+.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,15,12,.75))}
+.sw div{position:relative;z-index:1;padding:24px}
+.sw h3{font-family:var(--min);font-size:clamp(1.5rem,1.1rem + 1vw,2.1rem);margin:0;letter-spacing:.06em;line-height:1.4}
+.sw p{margin:.3em 0 0;font-size:15px}
+.sw .plus{display:inline-block;background:#E9B872;color:var(--ink);border-radius:99px;padding:2px 14px;font-weight:700;font-size:15px;margin-bottom:8px}
+@media (max-width:899px){.sweet{grid-template-columns:1fr}.sw{min-height:300px}}
+
+/* カレンダー */
+.cal-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.cal h3{font-family:var(--min);margin:0 0 12px;font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.cal h3 small{font-family:var(--go);font-size:13px;color:var(--sub);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .w{font-size:12px;color:var(--sub);padding:4px 0}
+.grid .c{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-family:var(--min);font-size:16px;color:#B3A89C;line-height:1.1}
+.grid .c.open{background:var(--moss);color:#fff;font-weight:700}
+.grid .c.open small{font-family:var(--go);font-size:12px;font-weight:400;opacity:.9}
+.grid .c.today{outline:2px solid var(--wood2);outline-offset:-2px;color:var(--ink)}
+.grid .c.open.today{color:#fff}
+.grid .c.end{background:var(--wood)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+@media (max-width:899px){.cal-wrap{grid-template-columns:1fr}}
+
+/* 予約メッセージ */
+.rsv{background:var(--ink);color:var(--paper)}
+.rsv .h2{color:var(--paper)}
+.rsv .p{color:#D8CCBB}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin-top:28px}
+.fld{margin-bottom:22px}
+.fld>b{display:block;font-size:15px;margin-bottom:8px;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;min-width:72px;padding:6px 14px;border-radius:12px;border:1px solid rgba(245,239,228,.3);background:transparent;color:var(--paper);font:inherit;font-size:15px;cursor:pointer;line-height:1.3;text-align:center}
+.chip small{display:block;font-size:12px;opacity:.8}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:700}
+.stp{display:flex;align-items:center;gap:12px}
+.stp button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,239,228,.35);background:transparent;color:var(--paper);font-size:22px;cursor:pointer}
+.stp output{font-family:var(--min);font-size:26px;min-width:3.2em;text-align:center}
+.stp+.stp{margin-top:10px}
+.stp span{min-width:4.6em;font-size:15px}
+.tg{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-size:15px}
+.tg input{width:24px;height:24px;accent-color:#E9B872}
+.msg{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;position:relative}
+.msg pre{white-space:pre-wrap;font-family:var(--go);font-size:15px;line-height:1.9;margin:0 0 16px;min-height:12em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(245,239,228,.5)}
+.copied{position:absolute;top:-14px;right:16px;background:#E9B872;color:var(--ink);font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px;opacity:0;transition:opacity .3s}
+.copied.on{opacity:1}
+@media (max-width:899px){.box{grid-template-columns:1fr}}
+
+/* お料理教室 */
+.cook{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.cook figure{margin:0;position:relative;border-radius:18px;overflow:hidden}
+.cook img{aspect-ratio:1;object-fit:cover;width:100%}
+.cook figcaption{position:absolute;left:12px;bottom:12px;background:rgba(245,239,228,.94);border-radius:99px;padding:2px 14px;font-size:14px;font-weight:700}
+.info{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-size:15px}
+.info b{font-family:var(--min);margin-right:8px}
+@media (max-width:899px){.cook{grid-template-columns:1fr 1fr}.cook figure:nth-child(3){grid-column:1/-1}.cook figure:nth-child(3) img{aspect-ratio:16/9}}
+
+/* お節 */
+.osechi{background:var(--paper2)}
+.os{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.os img{border-radius:20px;aspect-ratio:1;object-fit:cover;width:100%}
+@media (max-width:899px){.os{grid-template-columns:1fr}}
+
+/* アクセス */
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.dl{margin:0;display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line)}
+.dl dt,.dl dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.dl dt{font-weight:700;font-size:15px}
+.map{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
+.map iframe{width:100%;height:100%;border:0}
+.mark{display:flex;gap:16px;align-items:center;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+.mark img{width:120px;height:120px;object-fit:cover;border-radius:12px;flex:none}
+.mark b{font-family:var(--min);font-size:18px;display:block}
+@media (max-width:899px){.acc{grid-template-columns:1fr}.dl{grid-template-columns:6em 1fr}}
+
+/* final */
+.final{position:relative;color:#fff;text-align:center;padding:clamp(110px,16vw,200px) 0;overflow:hidden}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:rgba(20,15,12,.6)}
+.final .wrap{position:relative;z-index:1}
+.final .h2{color:#fff}
+.final .acts{justify-content:center;margin-top:24px}
+footer{background:#1d1815;color:#C9BEAF;font-size:13px;padding:32px 0 48px;text-align:center;line-height:1.9}
+
+
+/* 店名のこと */
+.story{background:#2B2420;color:var(--paper)}
+.story .h2{color:var(--paper)}.story .p{color:#D8CCBB}.story .en{color:#E9B872}
+.story__in{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.kome{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);font-family:var(--min);font-weight:900;line-height:1}
+.kome span:first-child{font-size:clamp(7rem,4rem + 10vw,15rem);color:#E9B872}
+.kome i{font-style:normal;font-size:clamp(2rem,1rem + 2vw,3rem);opacity:.6}
+.kome span:last-child{writing-mode:vertical-rl;font-size:clamp(3rem,2rem + 3vw,5.4rem);letter-spacing:.1em}
+@media (max-width:899px){.story__in{grid-template-columns:1fr}}
+.osdl{margin:18px 0 8px;display:grid;border-top:1px solid var(--line)}
+.osdl div{display:grid;grid-template-columns:7em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.osdl dt{font-weight:700}.osdl dd{margin:0}
+.osdl b{font-family:var(--min);font-size:18px;color:var(--wood)}
+#osLeft{margin-left:8px;font-size:13px;background:#F3E1C7;color:#7A4A12;border-radius:6px;padding:1px 8px}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .scene img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="CAFE hachi hachi トップへ"><i>88</i><span>CAFE hachi hachi<small>団地の中の、和室カフェ</small></span></a>
+    <nav class="nav" aria-label="ページ内">
+      <a href="#gozen">御膳</a><a href="#osechi">お節</a><a href="#cal">営業日</a><a href="#cook">お料理教室</a><a href="#access">アクセス</a>
+      <a class="cta" href="#rsv">予約する</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero-run" id="heroRun">
+  <div class="hero" id="hero">
+    <div class="scene on" data-i="0"><img src="img/entrance.webp" alt="暖簾のかかった店の入口" fetchpriority="high"></div>
+    <div class="scene" data-i="1"><img src="img/interior.webp" alt="一枚板の木のテーブル"></div>
+    <div class="scene" data-i="2"><img src="img/gozen2.webp" alt="季節の野菜のハチハチ御膳"></div>
+    <div class="cap">
+      <div class="wrap" style="position:relative;height:100%">
+        <div class="scene-cap on" data-i="0"><div class="wrap" style="display:flex;height:100%;align-items:center;gap:clamp(20px,4vw,56px)">
+          <h1 class="tate"><span>団地の中の、</span><span>和室カフェ。</span></h1>
+          <p class="lead"><b>CAFE hachi hachi</b>広島市佐伯区・八幡が丘。<br>完全予約制の、ランチだけのお店です。</p>
+        </div></div>
+        <div class="scene-cap" data-i="1"><div class="wrap" style="display:flex;height:100%;align-items:center;gap:clamp(20px,4vw,56px)">
+          <p class="tate"><span>お庭を眺めながら、</span><span>ゆっくりと。</span></p>
+          <p class="lead">畳の和室なので、小さなお子さま連れでも過ごしやすい。<br>自宅の古民家を改装したお店です。</p>
+        </div></div>
+        <div class="scene-cap" data-i="2"><div class="wrap" style="display:flex;height:100%;align-items:center;gap:clamp(20px,4vw,56px)">
+          <p class="tate"><span>季節の野菜の、</span><span>ハチハチ御膳。</span></p>
+          <p class="lead">広島県産の野菜が中心。<br>できる限り有機・無農薬のものを使っています。</p>
+        </div></div>
+      </div>
+    </div>
+    <div class="badge-b" id="heroNext" hidden></div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="scroll" aria-hidden="true">SCROLL</div>
+  </div>
+</div>
+
+<div class="next" id="next">
+  <div class="wrap">
+    <i class="dot" aria-hidden="true"></i>
+    <b id="nextTxt">次の営業日を確認中…</b>
+    <span id="nextSub"></span>
+    <a href="#rsv">この日で予約する</a>
+  </div>
+</div>
+
+<section id="gozen">
+  <div class="wrap">
+    <div class="gozen">
+      <figure class="rv"><img src="img/gozen1.webp" alt="ハチハチ御膳" loading="lazy" width="1438" height="1057"><figcaption>過去の御膳より。中身は週ごとに変わります。</figcaption></figure>
+      <div class="rv">
+        <p class="en">Weekly Gozen</p>
+        <h2 class="h2">週替わりの、<br>ハチハチ御膳。</h2>
+        <p class="p">メインは週ごとに替わります。小鉢を何品かと、サラダ、スープ、ごはんがついた御膳です。野菜は、店主のご実家・神石高原町の農家さんの有機野菜を中心に。</p>
+        <ul class="parts">
+          <li>メイン<small>週替わり</small></li><li>小鉢<small>数品</small></li><li>サラダ<small>季節の野菜</small></li><li>スープ<small>&nbsp;</small></li><li>ごはん<small>&nbsp;</small></li>
+        </ul>
+        <div class="price"><span>ハチハチ御膳</span><b>確認中</b><span class="tbd">※仮</span></div>
+        <p class="note">お値段はお店に確認してから載せます。</p>
+      </div>
+    </div>
+
+    <h3 class="min rv" style="font-size:clamp(1.4rem,1.1rem + 1vw,2rem);margin:clamp(56px,8vw,96px) 0 0;letter-spacing:.08em">12月のメイン</h3>
+    <div class="weeks" id="weeks"></div>
+    <div class="strip rv">
+      <img src="img/gozen-side.webp" alt="御膳を斜めから。スープと小鉢" loading="lazy" width="640" height="640">
+      <img src="img/garden-gozen.webp" alt="お庭が見える席に並んだ料理" loading="lazy" width="640" height="640">
+      <img src="img/gozen3.webp" alt="ハチハチ御膳（過去の週）" loading="lazy" width="1440" height="1080">
+    </div>
+  </div>
+</section>
+
+<section class="washitsu" id="room">
+  <div class="wrap wa">
+    <div class="pic rv"><img id="paraImg" src="img/garden-room.webp" alt="大きな窓からお庭の緑が見える店内の席" loading="lazy" width="640" height="640"></div>
+    <div class="rv">
+      <p class="en">Tatami Room</p>
+      <h2 class="h2">子どもと一緒でも、<br>のんびり。</h2>
+      <ul class="pts">
+        <li><em>畳</em><div><b>和室なので、ハイハイも安心</b>靴を脱いで上がる畳のお部屋です。</div></li>
+        <li><em>子</em><div><b>キッズメニューあり</b>大人と同じ内容を、おにぎりと小さなおかずのワンプレートに。絵本やおもちゃの貸し出し、ミルク用のお湯もあります<span class="tbd">※仮</span></div></li>
+        <li><em>庭</em><div><b>お庭を眺めながら</b>大きな窓から、お庭の緑が見えます。友だちの家に来たような、静かなお店です。</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story__in">
+    <div class="kome rv" aria-hidden="true"><span>米</span><i>＝</i><span>八十八</span></div>
+    <div class="rv">
+      <p class="en">Our Name</p>
+      <h2 class="h2">「米」をほどくと、<br>八十八。</h2>
+      <p class="p">「米」という字は、分けると八・十・八になります。お米ができるまでには八十八の手間がかかる、という話から。手間ひまをかけた料理を出したい、という想いで名前をつけました。</p>
+      <p class="p">2018年10月24日、ご主人のご実家の一室からはじまったお店です。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sweets">
+  <div class="wrap">
+    <p class="en rv">Sweets</p>
+    <h2 class="h2 rv">食後に、米粉のおやつ。</h2>
+    <div class="sweet">
+      <div class="sw rv"><img src="img/dessert.webp" alt="デザート2品の盛り合わせ" loading="lazy" width="1100" height="1100"><div><span class="plus">ランチに＋350円</span><h3>デザート2品の盛り合わせ</h3><p>苺ミルクジェラート、広島レモンのベイクドチーズケーキなど。季節で替わります。</p></div></div>
+      <div class="sw rv"><img src="img/drink-sweets.webp" alt="自家製ドリンクと米粉のスイーツ" loading="lazy" width="507" height="506"><div><h3>米粉スイーツと、自家製ドリンク</h3><p>やさしい甘さの米粉のおやつ。ドリンクのメニューは確認中です<span class="tbd">※仮</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cal" style="background:var(--paper2)">
+  <div class="wrap cal-wrap">
+    <div class="rv">
+      <p class="en">Calendar</p>
+      <h2 class="h2">12月の営業日</h2>
+      <p class="p">営業日は月ごとに変わります。緑の日がランチの営業日です。<b style="color:var(--ink)">今年の営業は12/18（金）まで</b>。年明けの営業日はInstagramでお知らせします。</p>
+      <p class="note">定休日：土・日・祝（平日もお休みの日があります）</p>
+    </div>
+    <div class="cal rv" id="calBox"></div>
+  </div>
+</section>
+
+<section class="rsv" id="rsv">
+  <div class="wrap">
+    <p class="en" style="color:#E9B872">Reservation</p>
+    <h2 class="h2">予約メッセージを、<br>ここでつくる。</h2>
+    <p class="p">完全予約制です。日にちと人数を選ぶと、お店に送る文章ができます。コピーしてInstagramのDMで送るか、電話でどうぞ。</p>
+    <div class="box">
+      <div>
+        <div class="fld"><b>日にち</b><div class="chips" id="days"></div><p class="note" id="noDays" hidden style="color:#D8CCBB">今年の営業は終わりました。年明けの営業日はInstagramでお知らせします。</p></div>
+        <div class="fld"><b>来店の時間</b><div class="chips" id="times"><button type="button" class="chip" data-t="12:00ごろ" aria-pressed="true">12:00ごろ</button><button type="button" class="chip" data-t="13:00ごろ" aria-pressed="false">13:00ごろ</button></div></div>
+        <div class="fld"><b>人数</b>
+          <div class="stp"><span>おとな</span><button type="button" data-k="a" data-d="-1" aria-label="おとなを減らす">−</button><output id="oa">2名</output><button type="button" data-k="a" data-d="1" aria-label="おとなを増やす">＋</button></div>
+          <div class="stp"><span>こども</span><button type="button" data-k="k" data-d="-1" aria-label="こどもを減らす">−</button><output id="ok">0名</output><button type="button" data-k="k" data-d="1" aria-label="こどもを増やす">＋</button></div>
+        </div>
+        <div class="fld"><b>オプション</b>
+          <label class="tg"><input type="checkbox" id="kidm" disabled> キッズメニューをお願いしたい</label>
+          <label class="tg"><input type="checkbox" id="dsrt"> デザート盛り合わせ（＋350円）もつけたい</label>
+        </div>
+      </div>
+      <div>
+        <div class="msg"><span class="copied" id="copied">コピーしました</span><pre id="msg"></pre>
+          <div class="acts">
+            <button type="button" class="btn dark" id="copy">文章をコピー</button>
+            <a class="btn line" href="https://ig.me/m/cafehachi1024" target="_blank" rel="noopener">InstagramでDM</a>
+            <a class="btn line" href="tel:0825762730">電話する</a>
+          </div>
+        </div>
+        <p class="note" style="color:#D8CCBB;margin-top:12px">電話：082-576-2730　/　Instagram：@cafehachi1024</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cook">
+  <div class="wrap">
+    <p class="en rv">Cooking Class</p>
+    <h2 class="h2 rv">月に一度の、お料理教室。</h2>
+    <p class="p rv">毎回テーマが変わります。韓国ごはん、タイ料理、メキシコ料理、フレンチごはん、11月はインド料理のビリヤニも。みんなで作って、そのまま食卓を囲みます。</p>
+    <div class="cook">
+      <figure class="rv"><img src="img/cook-french.webp" alt="フレンチごはんの回の食卓" loading="lazy" width="1000" height="1000"><figcaption>フレンチごはん</figcaption></figure>
+      <figure class="rv"><img src="img/cook-mexico.webp" alt="メキシコ料理の回の食卓" loading="lazy" width="1000" height="1000"><figcaption>メキシコ料理</figcaption></figure>
+      <figure class="rv"><img src="img/cook-seiro.webp" alt="蒸籠蒸し料理の回の食卓" loading="lazy" width="1000" height="1000"><figcaption>蒸籠蒸し料理</figcaption></figure>
+    </div>
+    <div class="info rv"><span><b>時間</b>11:30〜14:30</span><span><b>頻度</b>月1回ほど</span><span><b>参加費</b>3,500円（ワンドリンクつきの回が多め）</span><span><b>親子の回</b>子ども2,000円・大人2,500円</span><span><b>申し込み</b>電話・DM（3日前からキャンセル料）</span><span><b>次回</b>Instagramでお知らせ</span></div>
+  </div>
+</section>
+
+<section class="osechi" id="osechi">
+  <div class="wrap os">
+    <img class="rv" src="img/osechi.webp" alt="ハチハチのお節" loading="lazy" width="1100" height="1100">
+    <div class="rv">
+      <p class="en">Osechi</p>
+      <h2 class="h2">お節の予約も、<br>受けつけています。</h2>
+      <p class="p">和洋折衷の2段重。米粉のシフォンケーキつきです。</p>
+      <dl class="osdl">
+        <div><dt>量</dt><dd>2〜4名分</dd></div>
+        <div><dt>お値段</dt><dd>26,000円</dd></div>
+        <div><dt>予約しめきり</dt><dd><b>12月15日（火）</b><span id="osLeft"></span></dd></div>
+        <div><dt>受け取り</dt><dd>12月31日（木）13:00〜15:00 お店で</dd></div>
+        <div><dt>お支払い</dt><dd>現金のみ</dd></div>
+      </dl>
+      <p class="note">ご予約後のキャンセルはできません。</p>
+      <div class="acts" style="margin-top:20px"><a class="btn dark" href="https://ig.me/m/cafehachi1024" target="_blank" rel="noopener">DMで問い合わせ</a><a class="btn line" href="tel:0825762730">電話する</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap acc">
+    <div class="rv">
+      <p class="en">Access</p>
+      <h2 class="h2">アクセス</h2>
+      <dl class="dl">
+        <dt>住所</dt><dd>〒731-5117<br>広島市佐伯区八幡が丘1-6-7</dd>
+        <dt>営業</dt><dd>完全予約制のランチ<br>12:00〜14:00<br><span class="note">13:00以降に入られた方は14:30まで</span></dd>
+        <dt>定休日</dt><dd>土・日・祝（臨時休業あり）</dd>
+        <dt>駐車場</dt><dd>お店の前に3台（入口は駐車場の奥）</dd>
+        <dt>席</dt><dd>畳の和室。テーブル席とお座敷</dd>
+        <dt>予約</dt><dd>お名前・電話番号・人数・時間を、<a href="tel:0825762730" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">082-576-2730</a> または Instagram DM</dd>
+        <dt>お支払い</dt><dd>確認中<span class="tbd">※仮</span></dd>
+      </dl>
+      <div class="mark"><img src="img/entrance.webp" alt="入口の暖簾" loading="lazy"><div><b>この暖簾が目印です</b><span class="note">入口が分かりにくいという声をいただき、2026年6月に暖簾をかけました。</span></div></div>
+    </div>
+    <div class="map rv"><iframe title="CAFE hachi hachi の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%BA%83%E5%B3%B6%E5%B8%82%E4%BD%90%E4%BC%AF%E5%8C%BA%E5%85%AB%E5%B9%A1%E3%81%8C%E4%B8%981-6-7&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="final">
+  <img src="img/gozen3.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <p class="en" style="color:#E9B872">Since 2018.10.24</p>
+    <h2 class="h2">季節の野菜を、<br>和室でゆっくり。</h2>
+    <p>完全予約制です。お気軽にどうぞ。</p>
+    <div class="acts"><a class="btn light" href="#rsv">予約メッセージをつくる</a><a class="btn ghost" href="https://www.instagram.com/cafehachi1024/" target="_blank" rel="noopener">Instagramを見る</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  CAFE hachi hachi（カフェ ハチハチ）／広島市佐伯区八幡が丘1-6-7<br>
+  制作サンプル：CAFE hachi hachi さま向けの試作です（検索には出ません）。写真はお店の公式Instagramより。制作：戸石川悠喜<br>
+  このページは制作サンプルです。「※仮」の項目はお店に確認してから正式に載せます。
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 日本時間の「今日」
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  var Y=2026,M=12, TODAY=(now.getFullYear()===Y&&now.getMonth()+1===M)?now.getDate():(now<new Date(Y,M-1,1)?0:99);
+  var WD=['日','月','火','水','木','金','土'];
+  // 12月の営業日（公式Instagram 11/28 のボードより）と週替わりメイン
+  var OPEN=[2,3,9,10,11,16,17,18], END=18;
+  var WEEKS=[{days:[2,3],main:'餅米シューマイ'},{days:[9,10,11],main:'根菜ハンバーグ'},{days:[16,17,18],main:'フライドチキン'}];
+  var wd=function(d){return WD[new Date(Y,M-1,d).getDay()]};
+  var mainOf=function(d){for(var i=0;i<WEEKS.length;i++)if(WEEKS[i].days.indexOf(d)>=0)return WEEKS[i].main};
+  var upcoming=OPEN.filter(function(d){return d>=TODAY});
+  var next=upcoming[0];
+
+  // 次の営業日バー
+  if(next){
+    $('nextTxt').textContent=(next===TODAY?'本日営業':'次の営業日')+'　12/'+next+'（'+wd(next)+'）';
+    $('nextSub').textContent='この週のメインは「'+mainOf(next)+'」。完全予約制です。';
+    var hb=$('heroNext');hb.hidden=false;hb.innerHTML='次の営業日　<b>12/'+next+'（'+wd(next)+'）</b><br>メイン：'+mainOf(next);
+  }else{
+    $('nextTxt').textContent='今年の営業は終了しました';
+    $('nextSub').textContent='年明けの営業日はInstagramでお知らせします。';
+  }
+
+  // 12月のメイン
+  $('weeks').innerHTML=WEEKS.map(function(w){
+    var a=w.days[0],b=w.days[w.days.length-1];
+    var cls=b<TODAY?'past':(w.days.indexOf(next)>=0?'now':'');
+    return '<div class="wk rv '+cls+'">'+(cls==='now'?'<span class="flag">次の営業週</span>':'')+'<div class="d">12/'+a+'（'+wd(a)+'）〜12/'+b+'（'+wd(b)+'）</div><h3>'+w.main+'</h3></div>';
+  }).join('');
+
+  // カレンダー
+  var first=new Date(Y,M-1,1).getDay(), h='<h3>2026年12月<small>営業 '+OPEN.length+'日</small></h3><div class="grid">';
+  WD.forEach(function(w){h+='<div class="w">'+w+'</div>'});
+  for(var i=0;i<first;i++)h+='<div></div>';
+  for(var d=1;d<=31;d++){
+    var o=OPEN.indexOf(d)>=0, c='c'+(o?' open':'')+(d===END?' end':'')+(d===TODAY?' today':'');
+    h+='<div class="'+c+'" aria-label="12月'+d+'日'+(o?' 営業日':'')+'">'+d+(o?'<small>'+(d===END?'最終':'営業')+'</small>':'')+'</div>';
+  }
+  h+='</div><div class="legend"><span><i style="background:#5E6B3F"></i>営業日</span><span><i style="background:#8A4B2A"></i>年内最終日</span><span><i style="outline:2px solid #B5733F;outline-offset:-2px"></i>今日</span></div>';
+  $('calBox').innerHTML=h;
+
+  // 予約メッセージ
+  var st={day:next||null,a:2,k:0,t:'12:00ごろ'};
+  if(upcoming.length){
+    $('days').innerHTML=upcoming.map(function(d){return '<button type="button" class="chip" data-d="'+d+'" aria-pressed="'+(d===st.day)+'">12/'+d+'（'+wd(d)+'）<small>'+mainOf(d)+'</small></button>'}).join('');
+  }else $('noDays').hidden=false;
+  $('days').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;st.day=+b.dataset.d;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+  document.querySelectorAll('.stp button').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.k;st[k]=Math.max(k==='a'?1:0,Math.min(10,st[k]+ +b.dataset.d));render()})});
+  $('times').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;st.t=b.dataset.t;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+  $('kidm').addEventListener('change',render);$('dsrt').addEventListener('change',render);
+  function render(){
+    $('oa').textContent=st.a+'名';$('ok').textContent=st.k+'名';
+    var km=$('kidm');km.disabled=!st.k;if(!st.k)km.checked=false;
+    var L=['CAFE hachi hachi さま','','ランチの予約をお願いしたいです。',''];
+    L.push('日にち：'+(st.day?'12/'+st.day+'（'+wd(st.day)+'）':'（ご相談させてください）'));
+    L.push('時間：'+st.t);
+    L.push('人数：おとな'+st.a+'名'+(st.k?'・こども'+st.k+'名':''));
+    if(km.checked)L.push('キッズメニュー：'+st.k+'名分お願いしたいです');
+    if($('dsrt').checked)L.push('デザート盛り合わせ（＋350円）もお願いしたいです');
+    L.push('','お名前：','電話番号：','','空いているか教えていただけると助かります。よろしくお願いします。');
+    $('msg').textContent=L.join('\n');
+  }
+  render();
+  $('copy').addEventListener('click',function(){
+    var t=$('msg').textContent,ok=function(){var c=$('copied');c.classList.add('on');setTimeout(function(){c.classList.remove('on')},1600)};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+  });
+
+  // お節の予約しめきり（12/15）までの日数
+  var osd=(now.getFullYear()===2026&&now.getMonth()===11)?15-now.getDate():-1, ol=$('osLeft');
+  if(osd>0)ol.textContent='あと'+osd+'日';else if(osd===0)ol.textContent='今日まで';else ol.remove();
+
+  // ヒーロー：スクロール位置で場面を切り替える
+  var run=$('heroRun'), scenes=document.querySelectorAll('.scene'), caps=document.querySelectorAll('.scene-cap'), dots=document.querySelectorAll('.dots i'), cur=0;
+  function show(i){if(i===cur)return;cur=i;
+    [scenes,caps,dots].forEach(function(list){[].forEach.call(list,function(el,k){el.classList.toggle('on',k===i)})})}
+  // 店内の写真を少しだけ視差で動かす
+  var para=$('paraImg');
+  function onScroll(){
+    var r=run.getBoundingClientRect(), span=run.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/span));
+    show(Math.min(2,Math.floor(p*3)));
+    if(!RM&&para){var q=para.parentNode.getBoundingClientRect(),t=Math.max(-1,Math.min(1,(q.top+q.height/2-innerHeight/2)/innerHeight));para.style.transform='translateY('+(-8+t*-10)+'%)'}
+  }
+  // ヘッダーはトップの写真を過ぎてから出す
+  var hd=document.querySelector('.hd');
+  function onHd(){hd.classList.toggle('show',run.getBoundingClientRect().bottom<innerHeight*.6)}
+  addEventListener('scroll',onHd,{passive:true});onHd();
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // ふわっと出す
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
