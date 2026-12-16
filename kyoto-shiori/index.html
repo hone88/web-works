@@ -135,6 +135,16 @@ h2{margin:6px 0 0;font:600 30px/1.4 var(--min);letter-spacing:.05em}
 <div class="pills"><a class="pill" href="tel:05033118158">050-3311-8158</a></div></div>
 </div></section>
 
+<section class="pg" aria-label="12月25日 クリスマスディナー"><div class="in">
+<div><p class="k">00 — CHRISTMAS ／ 12.25 FRI</p><h2>旅の前の日は、<br>広島でクリスマス。</h2></div>
+<p class="lead">京都に行く前の日の夜は、広島でクリスマスディナー。</p>
+<div class="sec"><p class="lab">クリスマスディナー</p><p class="big">New York New York 並木店</p>
+<p class="lead"><b style="color:var(--tx);font-weight:500">予約済み</b>（優羽がネット予約）<br>12/25 金　19:00〜<span style="color:#e0827f">（時間はまだ確認中）</span><br>広島市中区袋町7-2</p>
+<p class="box">・単品でも注文できる（お店に確認済み）<br>・クリスマスコースは5,000円くらい<br>・予約の時間は、予約完了メールで確かめておく</p>
+<div class="pills"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=New%20York%20New%20York%20%E4%B8%A6%E6%9C%A8%E5%BA%97%20%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E8%A2%8B%E7%94%BA7-2" target="_blank" rel="noopener">地図を開く</a></div></div>
+<div class="sec"><p class="lab">次の日</p><p class="lead">12/26 土　10:08 広島駅発ののぞみ128号で京都へ。夜ふかししすぎないように。</p></div>
+</div></section>
+
 <section class="pg" aria-label="Day 1"><div class="in">
 <div><p class="k">02 — DAY 1 ／ 12.26 SAT</p><h2>鳥居と和菓子と、<br>タワーの夜景。</h2></div>
 <p class="lead">着いたらすぐ南の伏見へ。15時から和菓子づくり、夕方は清水と祇園を歩いて、夜はディナーと夜景。</p>
@@ -235,7 +245,7 @@ $('ph').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)retu
 function alertBox(m){const p=document.createElement('p');p.className='box';p.setAttribute('role','status');p.textContent=m;$('ph').after(p);setTimeout(()=>p.remove(),4000)}
 
 /* pages */
-const deck=$('deck'),pages=[...deck.children],names=['表紙','予約','Day1','Day2','持ち物','予算','思い出'];
+const deck=$('deck'),pages=[...deck.children],names=['表紙','予約','12/25','Day1','Day2','持ち物','予算','思い出'];
 $('tabs').innerHTML=names.map((n,i)=>`<button class="tab" data-i="${i}" aria-label="${pages[i].getAttribute('aria-label')}"><i></i>${n}</button>`).join('');
 const tabs=[...$('tabs').children];
 let cur=0;
