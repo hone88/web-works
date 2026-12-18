@@ -156,6 +156,38 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </section>
 
 <style>
+.ills{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:transform .35s var(--spring),box-shadow .35s}
+.ill:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
+.ill h3{font-size:1.1rem;margin-bottom:4px}
+.ill p{margin:0;font-size:15px;color:var(--sub)}
+.cost{display:grid;gap:12px;margin-top:22px}
+.cost div{display:grid;grid-template-columns:10.5em minmax(0,1fr) 6em;gap:12px;align-items:center;font-weight:700}
+.rg{position:relative;height:16px;border-radius:99px;background:var(--line)}
+.rg i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--red);left:var(--a);width:0;transition:width 1s var(--ease);transition-delay:var(--k)}
+.cost b{text-align:right;font-variant-numeric:tabular-nums}
+.big2{margin-top:18px;background:var(--soft);border-radius:16px;padding:14px 18px;font-weight:700}
+@media (max-width:720px){.ills{grid-template-columns:1fr}.cost div{grid-template-columns:7.5em minmax(0,1fr) 5em}}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">古いミラジーノで気をつけること</h2>
+    <p class="rv"><strong>走行19.5万kmそのものは、大きな問題ではありません。</strong>大事なのは、ちゃんと整備されてきたかと、錆です。この車によくある故障（持病）を調べました。</p>
+    <div class="ills">
+      <div class="ill rv"><h3>オイル漏れ</h3><p>よくある故障。エンジンの後ろ側からだと、エンジンを下ろすほどの大きな修理になる。</p></div>
+      <div class="ill rv" style="--d:.06s"><h3>電気まわり</h3><p>発電機（オルタネーター）の故障で走れなくなる例や、セルモーターが13万kmくらいで壊れる例がある。</p></div>
+      <div class="ill rv" style="--d:.12s"><h3>アイドリング・警告ランプ</h3><p>部品（OCV）の故障でアイドリングが不安定に。センサーの故障でエンジンランプがつくことも。</p></div>
+      <div class="ill rv" style="--d:.18s"><h3>冷却系（いちばん大事）</h3><p>一度オーバーヒートすると、エンジンが壊れることがある。水まわりの整備が命綱。</p></div>
+      <div class="ill rv" style="--d:.24s"><h3>小さな部品の割れ</h3><p>給油口のワイヤー、パワーウィンドウのスイッチ、エアコンのつまみが割れやすい。</p></div>
+      <div class="ill rv" style="--d:.3s"><h3>屋根の塗装</h3><p>表面のクリアがはがれやすい。塗り直すと10万円くらい。</p></div>
+    </div>
+    <div class="cost rv" id="cost" aria-label="修理代の目安"></div>
+    <p class="big2 rv">「23万円＋しばらくの整備代」を覚悟して、直しながら乗る車。だから試乗では、錆・タイミングベルト・オイル漏れ・冷却系・整備記録簿の5つを一番に確かめます。</p>
+    <p class="note rv">ネットの持ち主の声や整備の情報をまとめた目安です。実際の状態と金額は、試乗の日にお店に聞きます。</p>
+  </div>
+</section>
+
+<style>
 .ask{display:grid;gap:18px}
 .card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card);scroll-margin-top:20px}
 .card h3{font-size:clamp(1.35rem,1.1rem + .8vw,1.7rem);display:flex;gap:12px;align-items:center;margin-bottom:10px}
@@ -342,6 +374,13 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   }, { threshold: .3 });
   mIo.observe($('rows'));
 
+  // 修理代の目安：幅のあるバーが伸びる
+  const C = [['エンジンのマウント交換', 3, 6], ['オイル漏れの修理', 1, 5], ['屋根の塗装', 10, 10], ['気になる所を一気に', 15, 15]];
+  $('cost').innerHTML = C.map((c, i) => `<div><span>${c[0]}</span><span class="rg"><i data-a="${c[1] === c[2] ? 0 : c[1] / 16 * 100}" data-w="${c[2] / 16 * 100 - (c[1] === c[2] ? 0 : c[1] / 16 * 100)}" style="--k:${i * .15}s"></i></span><b>${c[1] === c[2] ? '約' + c[1] + '万円' : c[1] + '〜' + c[2] + '万円'}</b></div>`).join('');
+  $('cost').querySelectorAll('.rg i').forEach(i => i.style.left = i.dataset.a + '%');
+  const cIo = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; cIo.disconnect(); $('cost').querySelectorAll('.rg i').forEach(i => i.style.width = i.dataset.w + '%'); }, { threshold: .3 });
+  cIo.observe($('cost'));
+
   // 保険：AとBの切り替え
   const PLAN = {
     A: { lv: '7等級からスタート', items: ['「セカンドカー割引」で、ふつうの6等級より安く始められる', '条件：お父さんの今の保険が<strong>11等級以上</strong>、同居の家族であること', 'お父さんの車の保険は、今のまま'], me: 35, dad: 85 },
@@ -409,22 +448,26 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   const FLOW = [
     { t: '月曜の電話2本', when: '12/21（月）', who: '自分', d: new Date(2026, 11, 21), hot: 1, items: ['ティガ：総額と内訳の入った見積書・注文書を、先にメールかLINEで送ってもらう', '広島銀行（0120-038-238）：仮審査の結果から正式申込へ進む方法を聞く', '広島銀行：収入証明に何が使えるか（セブンの給与明細がまだ無い場合）', '広島銀行：注文書を後から出せるか', '広島銀行：借りる日（12/28希望）は年明けにずれても大丈夫か'], tip: '正式申込には注文書が要ります。試乗の前に見積書をもらえれば、早く申込を進められます。' },
     { t: '試乗・その場で確認', when: '12/22（火）', who: '自分', d: new Date(2026, 11, 22), hot: 1, items: [
-      '<b>【車を見る・乗る】</b>エンジンがすぐかかるか。変な音・振動はないか',
-      'アクセルを踏んだときの加速、変速のショック（ガクンとならないか）',
-      'エアコン：冷房も暖房もちゃんと効くか',
-      'ブレーキの効き、ハンドルがまっすぐ走るか',
-      'エンジンまわりや車の下のオイル漏れ、サビ',
-      'タイヤの溝と古さ、バッテリーの古さ',
-      '窓・ライト・ワイパー・カギがちゃんと動くか',
-      '<b>【店に聞く：車のこと】</b>修復歴はないか、整備記録簿はあるか',
-      '今回どこを整備したか。次の車検までに交換が要りそうな部品はあるか（だいたいの金額も）',
+      '<b>【最優先で聞く・見る】</b>下回り・フレームの錆（リフトで上げて見せてもらえるか）',
+      'タイミングベルトとウォーターポンプの交換歴（いつ、何kmで）',
+      'オイル漏れがあるか、あるならどこか（エンジンの後ろ側だと修理が大きくなる）',
+      '冷却系の状態と、オーバーヒートしたことがあるか',
+      '整備記録簿はあるか。前のオーナーの使い方（距離・保管場所）',
+      '<b>【乗って確かめる】</b>エンジンがすぐかかるか。アイドリングが安定しているか。変な音・振動はないか',
+      'メーターのエンジン警告ランプが消えているか',
+      '加速と変速のショック、ブレーキの効き、ハンドルがまっすぐ走るか',
+      'エアコン：冷房も暖房も効くか。つまみが割れていないか',
+      'パワーウィンドウのスイッチ、給油口のレバー、ライト・ワイパー・カギ',
+      '屋根の塗装（クリアがはがれていないか）、タイヤの溝と古さ、バッテリー',
+      '<b>【店に聞く：車のこと】</b>修復歴はないか',
+      '今回どこを整備したか。次の車検までに交換が要りそうな部品と、だいたいの金額',
       '保証はあるか、いつまでか',
       '<b>【店に聞く：お金と手続き】</b>総額23万円の内訳（車両・整備・諸費用・税金・自賠責の残り）',
       '車検は2028年3月までか',
       '名義変更・ナンバー取得は店がやるか、自分でやるか。保管場所の届出も頼めるか',
       '納車の方法（自分で運転して帰るか、運んでもらうか。運ぶなら費用）',
       '支払い方法（ローンの実行日に店へ振込でいいか。頭金・手付は要るか）',
-      'ローンの手続き中に、ほかの人に売れてしまわないか（支払いが年明けになっても取っておいてもらえるか）'], tip: 'エンジンやエアコンに不安があったら、その日は決めない。' },
+      'ローンの手続き中に、ほかの人に売れてしまわないか（支払いが年明けになっても取っておいてもらえるか）'], tip: '錆がひどい・オイル漏れが後ろ側・オーバーヒート歴あり・エンジンやエアコンに不安、のどれかなら、その日は決めない。' },
     { t: '契約書類をもらう', when: '試乗の日', who: '自分', items: ['注文書・見積書（総額と内訳入り）', 'ローンの正式申込に、車の情報と金額が必要'] },
     { t: '広島銀行のローン正式申込', when: '月曜〜試乗の日', who: '自分（保証人はお父さん）', hot: 1, items: ['仮審査の結果のURLから正式申込へ（開けなければ電話 0120-038-238）', '本人確認書類', '収入証明（給与明細など）', '注文書', '振込先（ティガ）の情報', '保証人が必要と言われたら、お父さんにお願いする'], tip: '本審査は1〜2週間が目安。借りる日は12/28希望だけど、年明けになっても大丈夫。そのときはティガに支払いが年明けになることを伝えて、車を取っておいてもらう。' },
     { t: 'お父さんと保険を決める', when: '契約したら', who: 'お父さんと', items: ['2台目として入る（A）か、等級をゆずる（B）か', '年齢条件を「20歳でも補償される」形にする', '保険の始まる日＝納車の日', '納車日が決まったら、契約者のお父さんから保険会社へ連絡'] },
