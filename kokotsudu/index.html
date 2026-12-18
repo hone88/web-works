@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ここつづ｜安芸太田町の多世代ランチ</title>
-<meta name="claude:search" content="安芸太田町で多世代ランチと多世代食堂づくりに取り組む学生チーム「ここつづ」のサイト。次の開催予定、はじめての方への案内、活動のあゆみ、ほかの地域で始めたい人向けの手順、協賛と問い合わせの窓口をまとめている。卵色と朱色、手書き風の文字とイラストを使った、あたたかい雰囲気の地域活動サイト。">
+<title>多世代ランチ｜ここつづ</title>
+<meta name="claude:search" content="安芸太田町で多世代ランチと多世代食堂づくりに取り組む学生チーム「ここつづ」のサイト。活動の紹介、大切にしていること、ほかの地域で始めたい人向けの手順、開催予定、参加・見学と問い合わせの窓口をまとめている。白地に大きな写真と明朝体の見出しが続く、読み物のような落ち着いたページ。">
 <meta name="description" content="安芸太田町から始まる多世代ランチ「ここつづ」。子どもから高齢者まで、同じ食卓でごはんを食べる場をつくっています。">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="ここつづ｜安芸太田町の多世代ランチ">
+<meta property="og:title" content="多世代ランチ｜ここつづ">
 <meta property="og:description" content="子どもから高齢者まで、同じ食卓でごはんを。安芸太田町から始まる多世代ランチ・多世代食堂のプロジェクトです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hone88.github.io/web-works/kokotsudu/">
@@ -15,310 +15,258 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6CB57">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8462B'/%3E%3Ctext x='32' y='44' font-size='34' fill='white' text-anchor='middle' font-family='sans-serif'%3E%E3%81%93%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8462B'/%3E%3Ctext x='32' y='44' font-size='34' fill='white' text-anchor='middle' font-family='serif'%3E%E3%81%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#FBF6EC,#1C1814);--surface:light-dark(#FFFFFF,#26201A);--surface-2:light-dark(#F2E9D8,#2E2720);
-  --ink:light-dark(#2A221B,#F3ECE0);--muted:light-dark(#5C5046,#C7BCAD);--line:light-dark(rgba(42,34,27,.14),rgba(243,236,224,.16));
-  --primary:light-dark(#C8462B,#F08A6B);--on-primary:light-dark(#FFFFFF,#1C1814);
-  --accent:light-dark(#F6CB57,#3B2F17);--on-accent:light-dark(#2A221B,#F6E3B0);
+  --bg:light-dark(#FFFFFF,#151413);--surface-2:light-dark(#F6F3EE,#201E1B);
+  --ink:light-dark(#1E1B18,#EEEAE3);--muted:light-dark(#5B554E,#B9B2A8);--line:light-dark(rgba(30,27,24,.14),rgba(238,234,227,.16));
+  --primary:light-dark(#1E1B18,#EEEAE3);--on-primary:light-dark(#FFFFFF,#151413);
+  --accent:light-dark(#C8462B,#EE8A6D);
   --tbd-bg:#F3E1C7;--tbd-ink:#7A4A12;--focus:#E5B232;
-  --f-display:"Klee One","Zen Maru Gothic",serif;
-  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
-  --fs-h2:clamp(2rem,1.2rem + 2.6vw,3.6rem);--fs-h3:clamp(1.25rem,1rem + .8vw,1.9rem);--fs-note:13px;
-  --section:clamp(72px,10vw,140px);--wrap:min(1180px,100% - 40px);
-  --r-md:18px;--r-lg:26px;--r-pill:999px;
-  --dur-fast:160ms;--dur-base:320ms;--ease:cubic-bezier(.22,1,.36,1);--tap:44px;
+  --f-display:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --fs-h1:clamp(1.85rem,.6rem + 3.4vw,4.4rem);--fs-h2:clamp(2rem,1.2rem + 2.6vw,3.2rem);--fs-h3:clamp(1.3rem,1rem + .9vw,1.9rem);
+  --section:clamp(72px,10vw,140px);--wrap:min(1120px,100% - 40px);--narrow:min(720px,100% - 40px);
+  --r-pill:999px;--ease:cubic-bezier(.22,1,.36,1);--tap:44px;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 var(--f-body);letter-spacing:.03em;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 var(--f-body);letter-spacing:.04em;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-a{color:inherit;text-underline-offset:.25em}
-.wrap{width:var(--wrap);margin-inline:auto}
+a{color:inherit;text-underline-offset:.3em}
+.wrap{width:var(--wrap);margin-inline:auto}.narrow{width:var(--narrow);margin-inline:auto}
 section{padding:var(--section) 0}
-h2{font:600 var(--fs-h2)/1.4 var(--f-display);margin:0 0 .5em;word-break:keep-all;overflow-wrap:anywhere}
-h2 .p{display:inline-block}
-.kick{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--primary);margin:0 0 .5em}
-.lead{max-width:34em;color:var(--muted)}
-.note{font-size:var(--fs-note);color:var(--muted)}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:.08em}
+h2{font-size:var(--fs-h2);line-height:1.45;margin:0 0 .8em}
+h3{font-size:var(--fs-h3);line-height:1.55;margin:0 0 .7em}
+.en{display:block;font:500 13px/1 var(--f-body);letter-spacing:.24em;color:var(--accent);margin-bottom:18px}
+.note{font-size:13px;color:var(--muted)}
 .tbd{display:inline-block;font-size:12px;line-height:1.6;background:var(--tbd-bg);color:var(--tbd-ink);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle;font-family:var(--f-body);letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:var(--r-pill);font:700 15px/1.2 var(--f-body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform var(--dur-fast) var(--ease),background var(--dur-base)}
-.btn:active{transform:scale(.94)}
-.btn--primary{background:var(--primary);color:var(--on-primary)}
-.btn--ink{background:var(--ink);color:var(--bg)}
-.btn--line{background:transparent;border-color:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 28px;border-radius:var(--r-pill);font:700 15px/1.2 var(--f-body);text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .16s var(--ease)}
+.btn:active{transform:scale(.95)}
+.btn--fill{background:var(--primary);color:var(--on-primary)}
+.btn--fill:hover{background:var(--accent);border-color:var(--accent)}
+.btn--line:hover{background:var(--ink);color:var(--bg)}
+.btn i{font-style:normal;transition:transform .3s var(--ease)}.btn:hover i{transform:translateX(4px)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
-h2.rv .p{opacity:0;transform:translateY(.5em);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-h2.rv.in .p{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,h2.rv .p,.tate span{opacity:1;transform:none}}
+.ph{overflow:hidden;border-radius:4px;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease)}
+.ph.in{clip-path:inset(0)}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.ph.in img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.ph,.ph img{opacity:1;transform:none;clip-path:none}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:12px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;min-height:var(--tap)}
-.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:600 19px/1 var(--f-display)}
-.logo span{font:600 1.5rem/1 var(--f-display);letter-spacing:.12em}
-nav{display:none;gap:2px}
-nav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 10px;font-size:14px;font-weight:700;text-decoration:none;position:relative}
-nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base) var(--ease)}
-nav a:hover::after{transform:scaleX(1)}
-@media(min-width:900px){nav{display:flex}}
-.hd .btn{min-height:var(--tap);padding:0 18px;font-size:14px}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;min-height:var(--tap)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font:700 17px/1 var(--f-display);flex:none}
+.logo span{font:700 1.3rem/1 var(--f-display);letter-spacing:.2em}
+.logo small{display:block;font:500 12px/1.4 var(--f-body);letter-spacing:.12em;color:var(--muted);margin-top:4px}
+header nav{display:none}
+header nav a,footer nav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 12px;font-size:14px;text-decoration:none;letter-spacing:.1em;position:relative}
+header nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+header nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(min-width:1000px){header nav{display:flex}}
+.hd .btn{min-height:var(--tap);padding:0 20px;font-size:14px}
 </style>
 <header>
   <div class="wrap hd">
-    <a class="logo" href="#top" aria-label="ここつづ トップへ"><b>こ</b><span>ここつづ</span></a>
-    <nav aria-label="ページ内の案内">
-      <a href="#about">ここつづとは</a><a href="#schedule">開催予定</a><a href="#first">はじめての方へ</a><a href="#steps">あゆみ</a><a href="#region">あなたの地域で</a><a href="#support">協賛・連携</a>
-    </nav>
-    <a class="btn btn--ink" href="#contact">問い合わせ</a>
+    <a class="logo" href="#top" aria-label="ここつづ トップへ"><b>こ</b><span>ここつづ<small>安芸太田町の多世代ランチ</small></span></a>
+    <nav aria-label="ページ内の案内"><a href="#about">ここつづとは</a><a href="#story">大切にしていること</a><a href="#region">あなたの地域で</a><a href="#schedule">開催予定</a><a href="#support">協賛・連携</a></nav>
+    <a class="btn btn--fill" href="#join">参加・見学</a>
   </div>
 </header>
 
 <style>
-.hero{background:var(--accent);color:var(--on-accent);overflow:hidden;padding:0}
-.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,88px)}
-.tate{writing-mode:vertical-rl;white-space:nowrap;font:600 min(clamp(2rem,1.1rem + 3.6vw,4rem),6.6svh)/1.45 var(--f-display);margin:0;letter-spacing:.08em}
-.tate span{display:block}
-.tate em{font-style:normal;color:var(--primary)}
-.tate span{opacity:0;transform:translateY(-.6em);animation:drop .9s var(--ease) forwards}
-.tate span+span{animation-delay:.35s}
-@keyframes drop{to{opacity:1;transform:none}}
-.hero svg{display:block;width:100%;height:auto;max-height:62svh}
-.steam{animation:steam 3.2s ease-in-out infinite}
-.steam:nth-of-type(2n){animation-delay:.7s}.steam:nth-of-type(3n){animation-delay:1.4s}
-@keyframes steam{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-6px);opacity:.8}}
-.bob{animation:bob 5s ease-in-out infinite}.bob.b2{animation-delay:.7s}.bob.b3{animation-delay:1.4s}.bob.b4{animation-delay:2.1s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.hero .txt{grid-column:1/-1;display:grid;gap:20px;max-width:40em}
-.hero .txt p{margin:0;font-size:17px}
-.hero .row{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn--line{color:var(--on-accent)}
-@media(min-width:900px){.hero .wrap{grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr)}.hero .txt{grid-column:auto}}
+.top{padding:clamp(48px,7vw,96px) 0 0}
+.top h1{font-size:var(--fs-h1);line-height:1.35;margin:0;letter-spacing:.04em}
+.top h1 .p{display:inline-block;opacity:0;transform:translateY(.4em);animation:up 1s var(--ease) forwards}
+.top h1 .p+.p{animation-delay:.25s}
+@keyframes up{to{opacity:1;transform:none}}
+.top .sub{word-break:keep-all;margin:18px 0 0;color:var(--muted);letter-spacing:.14em}
+.eye{margin-top:clamp(36px,5vw,64px);aspect-ratio:16/8;max-height:78svh;width:100%}
+@media(max-width:700px){.eye{aspect-ratio:4/3.4}}
+.cap{margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.top h1 .p{opacity:1;transform:none}}
 </style>
-<section class="hero" id="top">
+<section class="top" id="top">
   <div class="wrap">
-    <h1 class="tate"><span>「ひとりじゃない」を、</span><span><em>当たり前</em>に。</span></h1>
-    <svg viewBox="0 0 520 420" role="img" aria-label="山を背に、子ども・学生・高齢者が丸い食卓を囲んでいるイラスト" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0 210 Q90 120 170 190 T330 170 T520 200 V420 H0Z" fill="var(--bg)" stroke="none" opacity=".55"/>
-      <path d="M10 205 Q90 125 170 190 Q240 120 330 168 Q420 120 510 196"/>
-      <path d="M60 175 l14-22 l14 22 M380 150 l12-20 l12 20 M430 162 l10-16 l10 16"/>
-      <g class="bob"><circle cx="120" cy="222" r="24" fill="var(--bg)"/><path d="M100 214 q20-22 40 0"/><path d="M90 290 q30-50 60 0"/><path d="M112 224 h3 M126 224 h3 M114 232 q6 4 12 0"/></g>
-      <g class="bob b2"><circle cx="200" cy="206" r="20" fill="var(--bg)"/><path d="M174 278 q26-46 52 0"/><path d="M196 206 h2 M206 206 h2 M197 214 q5 3 10 0"/></g>
-      <g class="bob b3"><circle cx="318" cy="202" r="22" fill="var(--bg)"/><path d="M300 194 q18-16 36 0"/><path d="M290 276 q28-48 56 0"/><path d="M312 202 h2 M323 202 h2 M313 210 q5 4 10 0"/></g>
-      <g class="bob b4"><circle cx="404" cy="232" r="16" fill="var(--bg)"/><path d="M384 290 q20-36 40 0"/><path d="M400 232 h2 M408 232 h2 M400 238 q4 3 8 0"/></g>
-      <ellipse cx="260" cy="320" rx="180" ry="52" fill="var(--bg)"/>
-      <path d="M80 320 v60 M440 320 v60"/>
-      <g fill="var(--bg)"><path d="M190 300 q20 26 40 0z"/><path d="M290 300 q20 26 40 0z"/><path d="M240 318 q20 26 40 0z"/></g>
-      <g opacity=".7"><path class="steam" d="M205 288 q-6-12 2-22"/><path class="steam" d="M220 290 q-6-12 2-22"/><path class="steam" d="M305 288 q-6-12 2-22"/><path class="steam" d="M320 290 q-6-12 2-22"/><path class="steam" d="M255 306 q-6-12 2-22"/></g>
-      <path d="M150 120 q10-14 22-4 q12-12 22 4" opacity=".7"/>
-    </svg>
-    <div class="txt">
-      <p>ここつづは、安芸太田町で<strong>多世代ランチ</strong>を開いている大学生と地域の人のチームです。子どもから高齢者まで、同じ食卓でごはんを食べる日をつくっています。</p>
-      <div class="row"><a class="btn btn--ink" href="#schedule">次の開催を見る</a><a class="btn btn--line" href="#region">自分の地域でもやりたい</a></div>
+    <span class="en">COMMUNITY LUNCH</span>
+    <h1><span class="p">「ひとりじゃない」を、</span><span class="p">当たり前に。</span></h1>
+    <p class="sub">多世代ランチ ここつづ ／ 広島県安芸太田町</p>
+    <div class="ph eye"><img src="img/report-kitchen.webp" width="1000" height="750" alt="調理台が並ぶ広い調理室。棚には食器や鍋がそろっている"></div>
+    <p class="note cap">会場候補の調理室。ここで、みんなのお昼ごはんをつくる予定です。</p>
+  </div>
+</section>
+
+<style>
+.intro{padding-top:clamp(56px,8vw,112px)}
+.intro p{margin:0 0 1.4em}
+.intro .big{font:700 clamp(1.35rem,1.1rem + 1vw,1.8rem)/1.9 var(--f-display);letter-spacing:.08em}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(48px,6vw,80px)}
+.strip .ph{aspect-ratio:1}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="intro" id="about">
+  <div class="narrow">
+    <span class="en">ABOUT</span>
+    <h2 class="rv">ここつづとは</h2>
+    <p class="big rv">ごはんを食べに行ったら、<br>顔見知りが増えていた。<br>そんな場所を、町の中につくっています。</p>
+    <p class="rv">ここつづは、広島の大学生と安芸太田町のみなさんでつくる「多世代ランチ」の取り組みです。子どもから高齢者まで、年齢に関係なく同じ食卓を囲みます。</p>
+    <p class="rv">交流のための集まりではなく、まずは「お昼を食べに行く」場所。となりに座った人と自然に話すうちに、顔見知りが少しずつ増えていく。そんな毎日の延長を目指しています。</p>
+    <p class="rv">名前の「ここつづ」は、「ここから、つづいていく」の意味。この食卓で生まれたつながりが一度きりで終わらず、地域に根づき、ほかの地域にも広がっていくように、という願いを込めました。</p>
+  </div>
+  <div class="wrap strip">
+    <div class="ph"><img src="img/report-center.webp" width="1000" height="750" alt="安芸太田町筒賀福祉センターの入口の前に立つメンバー2人" loading="lazy"></div>
+    <div class="ph"><img src="img/report-kitchen.webp" width="1000" height="750" alt="調理台が並ぶ調理室" loading="lazy" style="object-position:20% 50%"></div>
+    <div class="ph"><img src="img/report-reimeikan.webp" width="1000" height="750" alt="黎明館の入口の前でポーズをとるメンバー" loading="lazy"></div>
+    <div class="ph"><img src="img/report-lunch.webp" width="1000" height="750" alt="木の内装の食堂で、定食を前に笑うメンバー2人" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.story{background:var(--surface-2)}
+.story .head{margin-bottom:clamp(40px,6vw,80px)}
+.row{display:grid;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.row .ph{aspect-ratio:4/3}
+.row .num{font:700 clamp(2.4rem,1.6rem + 3vw,4rem)/1 var(--f-display);color:var(--accent);margin-bottom:14px;font-variant-numeric:lining-nums}
+.row p{margin:0 0 1em;color:var(--muted)}
+@media(min-width:860px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row:nth-child(even) .ph{order:2}}
+</style>
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="head"><span class="en">OUR VALUES</span><h2 class="rv">大切にしていること</h2></div>
+    <div class="row">
+      <div class="ph"><img src="img/report-lunch.webp" width="1000" height="750" alt="木の内装の食堂で、定食を前に笑うメンバー2人" loading="lazy"></div>
+      <div class="rv"><div class="num">01</div><h3>食べに行く、だけでいい</h3><p>人と会うことを目的にした集まりは、ひとり暮らしの方ほど入りにくいものです。ここつづでは、目的は「ごはん」。来たら席に案内し、あとは一緒に食べるだけです。</p><p>安芸太田町は、高齢化率が広島県でいちばん高い町です（2019年10月時点、50.2%）。だからこそ、通うこと自体が習慣になる場を目指します。</p></div>
+    </div>
+    <div class="row">
+      <div class="ph"><img src="img/report-kitchen.webp" width="1000" height="750" alt="調理台が並ぶ調理室" loading="lazy"></div>
+      <div class="rv"><div class="num">02</div><h3>地域の料理を、地域の先生と</h3><p>筒賀支所の方との話し合いで、呉汁や煮しめをつくれる人が減っていると知りました。</p><p>地域の方に作り方やコツを教えてもらい、学生や子どもと一緒につくって、レシピとして残していきます。食べる側だけでなく、教える側として来てもらえる場所にしたいと考えています。</p></div>
+    </div>
+    <div class="row">
+      <div class="ph"><img src="img/report-center.webp" width="1000" height="750" alt="安芸太田町筒賀福祉センターの外観" loading="lazy"></div>
+      <div class="rv"><div class="num">03</div><h3>主役は、地域の人</h3><p>私たち学生は、始めるところを一緒にやって、あとは外へ発信したり、若い人を連れてきたりする役です。</p><p>最終的には、地域の方が中心になって続けていける形を目指しています。その先に、いつか常設の「多世代食堂」をつくることが目標です。</p></div>
     </div>
   </div>
 </section>
 
 <style>
-.nextbar{background:var(--ink);color:var(--bg);padding:14px 0}
-.nextbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.nextbar b{font:600 1.1rem/1 var(--f-display);color:var(--accent)}
-:root:not([data-theme=light]) .nextbar b{color:#F6CB57}
-.nextbar span{flex:1 1 16em;word-break:keep-all}
-.nextbar a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700;font-size:15px}
+.flow{list-style:none;margin:48px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));border-top:1px solid var(--line)}
+.flow li{counter-increment:s;padding:26px 16px 26px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.flow.in li{opacity:1;transform:none}
+.flow li::before{content:"STEP " counter(s);display:block;font:500 12px/1 var(--f-body);letter-spacing:.2em;color:var(--accent);margin-bottom:12px}
+.flow h4{margin:0 0 6px;font-size:1.15rem;line-height:1.5;letter-spacing:.06em}
+.flow p{margin:0;font-size:15px;color:var(--muted)}
+.flow li:nth-child(2){transition-delay:.08s}.flow li:nth-child(3){transition-delay:.16s}.flow li:nth-child(4){transition-delay:.24s}.flow li:nth-child(5){transition-delay:.32s}.flow li:nth-child(6){transition-delay:.4s}
+@media(min-width:900px){.flow li+li{padding-left:16px;border-left:1px solid var(--line)}}
+@media(max-width:899px){.flow li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.flow h4{font-size:1rem;letter-spacing:.02em}}
+@media (prefers-reduced-motion:reduce){.flow li{opacity:1;transform:none}}
+.region .lead{max-width:40em;color:var(--muted)}
 </style>
-<div class="nextbar" aria-label="次の開催">
-  <div class="wrap"><b>次回</b><span id="next">はじめての多世代ランチ｜日程調整中</span><a href="#schedule">開催予定を見る →</a></div>
-</div>
-
-<style>
-.about .top{display:grid;gap:24px}
-.name{word-break:keep-all;font:600 clamp(1.2rem,1rem + 1vw,1.6rem)/1.6 var(--f-display);border-left:4px solid var(--primary);padding-left:16px;margin:0}
-.name small{display:block;font:500 14px/1.8 var(--f-body);color:var(--muted);margin-top:6px}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
-.pillars div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
-.pillars h3{font:600 var(--fs-h3)/1.4 var(--f-display);margin:.4em 0 .3em}
-.pillars p{margin:0;color:var(--muted)}
-.pillars svg{width:60px;height:60px;color:var(--primary)}
-.pillars .in svg{animation:pop .7s var(--ease)}
-@keyframes pop{0%{transform:scale(.6) rotate(-10deg)}60%{transform:scale(1.12)}100%{transform:none}}
-@media(min-width:900px){.about .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.pillars div+div{padding-left:24px;border-left:1px solid var(--line)}}
-</style>
-<section class="about" id="about">
+<section class="region" id="region">
   <div class="wrap">
-    <div class="top">
-      <div><p class="kick">ここつづとは</p><h2 class="rv"><span class="p">ごはんを食べに</span><span class="p">行ったら、</span><span class="p">顔見知りが</span><span class="p">増えていた。</span></h2></div>
-      <div class="rv">
-        <p class="lead">交流を目的にしなくていい場所です。「ご飯を食べに行く」だけで、となりに子どもや学生や地域の先輩がいる。そんな食卓を、まずはランチから始めます。</p>
-        <p class="name">ここつづ ＝「ここから、つづいていく」<small>この場所で生まれたつながりが一度きりで終わらず、地域に根づき、ほかの地域へも広がっていくように。</small></p>
-      </div>
-    </div>
-    <div class="pillars">
-      <div class="rv"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 28h40q-2 16-20 16T8 28z"/><path d="M20 22q-4-6 0-12M28 22q-4-6 0-12M36 22q-4-6 0-12"/></svg><h3>みんなで食べる</h3><p>年齢を気にせず、同じ食卓を囲みます。初めての人には、学生スタッフが声をかけて席まで案内します。</p></div>
-      <div class="rv"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 40h36M14 40l4-16h20l4 16"/><path d="M38 24l8-14"/><circle cx="20" cy="14" r="5"/></svg><h3>一緒につくる</h3><p>呉汁や煮しめなどの郷土料理を、地域の方を先生にして学生や子どもと一緒につくり、レシピとして残します。</p></div>
-      <div class="rv"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M28 46V22"/><path d="M28 30q-14 0-16-14q14 0 16 14zM28 26q12 0 14-12q-12 0-14 12z"/><path d="M12 46h32"/></svg><h3>地域の恵みをつなぐ</h3><p>地域の野菜や食材を使い、農家さんや事業者さんとのつながりも食卓から広げていきます。</p></div>
-    </div>
+    <span class="en">FOR YOUR TOWN</span>
+    <h2 class="rv">あなたの地域でも</h2>
+    <p class="lead rv">多世代ランチは、ほかの地域で真似していただける仕組みです。こちらから営業はしません。「うちでもやってみたい」という声をいただいたら、次の流れで一緒に始めます。</p>
+    <ol class="flow" id="flow">
+      <li><h4>お話を聞く</h4><p>どんな場にしたいかを、地域の方と話し合います。</p></li>
+      <li><h4>1回目を一緒に</h4><p>チームの数人が現地に行き、一緒に開きます。</p></li>
+      <li><h4>2回目も一緒に</h4><p>もう一度、一緒に開いてみます。</p></li>
+      <li><h4>「毎月やりたい」</h4><p>参加者からその声が出たら、次の段階へ。</p></li>
+      <li><h4>3回目からは地域で</h4><p>地域のみなさんが中心になって続けます。</p></li>
+      <li><h4>ときどき顔を出す</h4><p>メンバーが遊びに行き、発信で応援します。</p></li>
+    </ol>
   </div>
 </section>
 
 <style>
 .sched{background:var(--ink);color:var(--bg)}
-.sched .kick{color:#F6CB57}
-.sched .lead{color:inherit;opacity:.85}
-.ev{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
-.ev li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
-.ev .d{font:600 1.35rem/1.35 var(--f-display);word-break:keep-all}
-.ev h3{margin:0;font-size:var(--fs-h3);line-height:1.45;font-family:var(--f-display);font-weight:600}
-.ev p{margin:4px 0 0;opacity:.85;font-size:15px}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:var(--r-pill);margin-bottom:6px;border:1px solid currentColor}
-.chip.set{background:#F6CB57;color:#2A221B;border-color:#F6CB57}
+.sched .en{color:#F0A28C}
+.sched .grid{display:grid;gap:clamp(32px,5vw,72px)}
+@media(min-width:900px){.sched .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}}
+.sched .side p{opacity:.85}
+.ev{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.ev li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 28px;padding:26px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.ev .d{font:700 1.3rem/1.4 var(--f-display);word-break:keep-all}
+.ev h3{margin:0;font-size:1.3rem}
+.ev p{margin:4px 0 0;opacity:.82;font-size:15px}
+.chip{display:inline-block;font-size:12px;padding:1px 10px;border-radius:var(--r-pill);margin-bottom:8px;border:1px solid currentColor;letter-spacing:.08em}
+.chip.set{background:#F0A28C;color:#1E1B18;border-color:#F0A28C}
 .chip.done{border-style:dashed;opacity:.75}
 @media(max-width:560px){.ev li{grid-template-columns:1fr}}
 </style>
 <section class="sched" id="schedule">
-  <div class="wrap">
-    <p class="kick">開催予定</p>
-    <h2 class="rv"><span class="p">次の食卓</span></h2>
-    <p class="lead rv">日程が決まったら、ここと Instagram でお知らせします。いまは地域の方と相談しながら、日にちと場所を調整しています。</p>
+  <div class="wrap grid">
+    <div class="side"><span class="en">SCHEDULE</span><h2 class="rv">開催予定</h2><p class="rv">日程が決まったら、ここと Instagram でお知らせします。いまは地域の方と相談しながら、日にちと場所を調整しています。</p></div>
     <ul class="ev" id="events"></ul>
   </div>
 </section>
 
 <style>
-.first .grid{display:grid;gap:clamp(32px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}
-.first h3{font:600 var(--fs-h3)/1.4 var(--f-display);margin:0 0 .4em}
-.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:16px 0 8px}
-.price div{padding:20px 8px;text-align:center}
+.join .grid{display:grid;gap:clamp(32px,5vw,72px)}
+@media(min-width:900px){.join .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.join h3{font-size:1.4rem}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:18px 0 10px}
+.price div{padding:20px 6px;text-align:center}
 .price div+div{border-left:1px solid var(--line)}
-.price b{display:block;font:600 clamp(2rem,1.3rem + 2.6vw,3rem)/1.1 var(--f-display);color:var(--primary);font-variant-numeric:tabular-nums lining-nums}
+.price b{display:block;font:700 clamp(1.9rem,1.3rem + 2.2vw,2.7rem)/1.1 var(--f-display);font-variant-numeric:tabular-nums lining-nums}
 .price b small{font-size:.5em}
 .price span{font-size:13px;color:var(--muted);line-height:1.6}
-.first ul{margin:0;padding-left:1.2em}
-.first li+li{margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 </style>
-<section class="first" id="first">
+<section class="join" id="join">
   <div class="wrap">
-    <p class="kick">はじめての方へ</p>
-    <h2 class="rv"><span class="p">ふらっと、</span><span class="p">食べに来てください。</span></h2>
+    <span class="en">JOIN US</span>
+    <h2 class="rv">参加・見学について</h2>
     <div class="grid">
+      <div class="rv">
+        <p>どなたでも参加・見学できます。ひとりで食べることが多い方、料理の知恵を若い人に伝えてみたい方、地域のことに関わってみたい学生や大人の方。ふらっと、食べに来てください。</p>
+        <p class="note">ご自分で食事・移動ができる方が対象です。杖や車椅子でも入りやすい会場を選びます。常に介助が必要な方は、いまの体制では受け入れが難しいことをご了承ください。</p>
+        <div class="links">
+          <a class="btn btn--fill" data-link="form" href="#join"><span>お問い合わせフォーム</span><i>→</i></a>
+          <a class="btn btn--line" data-link="instagram" href="#join"><span>Instagram</span><i>→</i></a>
+          <a class="btn btn--line" data-link="line" href="#join"><span>LINE</span><i>→</i></a>
+        </div>
+      </div>
       <div class="rv">
         <h3>料金のめやす<span class="tbd">※仮</span></h3>
         <p class="note">いまの多世代ランチは、食べ物を持ち寄る形で参加費なしの予定です。下は食堂として本格的に開くときの想定（1食）で、試しに開きながら見直します。</p>
         <div class="price"><div><b data-count="300">300<small>円</small></b><span>子ども<br>18歳以下</span></div><div><b data-count="500">500<small>円</small></b><span>65歳<br>以上</span></div><div><b data-count="800">800<small>円</small></b><span>大人・学生<br>19〜64歳</span></div></div>
       </div>
-      <div class="rv">
-        <h3>こんな方に来てほしい</h3>
-        <ul>
-          <li>ひとりで食べることが多い方、誰かと話しながら食べたい方</li>
-          <li>料理の知恵を、若い人に伝えてみたい方</li>
-          <li>地域のことに関わってみたい学生や大人の方</li>
-        </ul>
-        <p class="note" style="margin-top:14px">ご自分で食事・移動ができる方が対象です。杖や車椅子でも入りやすい会場を選びます。常に介助が必要な方は、いまの体制では受け入れが難しいことをご了承ください。</p>
-      </div>
     </div>
   </div>
 </section>
 
 <style>
-.steps{background:var(--accent);color:var(--on-accent)}
-.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.tl li{padding:22px 20px 24px 0;position:relative}
-.tl li::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
-.tl li.in::after{transform:scaleX(1)}
-.tl li::before{content:"";position:absolute;top:-8px;left:0;width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid currentColor;z-index:1}
-.tl li.now::before{background:var(--primary);border-color:var(--primary);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--primary) 25%,transparent)}}
-.tl .t{font:600 1.2rem/1.4 var(--f-display);display:block;margin-top:8px}
-.tl h3{margin:6px 0 4px;font-size:1.05rem}
-.tl p{margin:0;font-size:15px;opacity:.88}
-.report{margin-top:56px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.report figure{margin:0}
-.report .ph{overflow:hidden;border-radius:var(--r-md)}
-.report img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
-.report figure:hover img{transform:scale(1.04)}
-.report figcaption{font-size:15px;margin-top:8px}
-</style>
-<section class="steps" id="steps">
-  <div class="wrap">
-    <p class="kick">これまでとこれから</p>
-    <h2 class="rv"><span class="p">小さく始めて、</span><span class="p">つづけていく。</span></h2>
-    <ol class="tl" id="timeline"></ol>
-    <div class="report">
-      <figure class="rv"><div class="ph"><img src="img/report-center.webp" width="1000" height="750" alt="安芸太田町筒賀福祉センターの入口の前に立つメンバー2人" loading="lazy"></div><figcaption>会場候補の筒賀福祉センターを訪ねました</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="img/report-kitchen.webp" width="1000" height="750" alt="調理台が並ぶ調理室と、食器がそろった棚" loading="lazy"></div><figcaption>調理室の設備や食器を確かめました</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="img/report-reimeikan.webp" width="1000" height="750" alt="黎明館の入口の前でポーズをとるメンバー" loading="lazy"></div><figcaption>もう一つの候補、黎明館も見学しました</figcaption></figure>
-      <figure class="rv"><div class="ph"><img src="img/report-lunch.webp" width="1000" height="750" alt="木の内装の食堂で、定食を前に笑うメンバー2人" loading="lazy"></div><figcaption>見学の日のお昼は、町の食堂で</figcaption></figure>
-    </div>
-    <p class="note" style="color:inherit;opacity:.8;margin-top:16px">はじめての多世代ランチのレポートは、開催後に載せます。</p>
-  </div>
-</section>
-
-<style>
-.region .top{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:end}
-.flow{list-style:none;margin:48px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:1px solid var(--line)}
-.flow li{counter-increment:s;padding:24px 16px 24px 0;border-bottom:1px solid var(--line)}
-.flow li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);font:600 1.25rem/1 var(--f-display);margin-bottom:12px;transform:scale(0);transition:transform .5s var(--ease)}
-.flow.in li::before{transform:scale(1)}
-.flow li:nth-child(2)::before{transition-delay:.1s}.flow li:nth-child(3)::before{transition-delay:.2s}.flow li:nth-child(4)::before{transition-delay:.3s}.flow li:nth-child(5)::before{transition-delay:.4s}.flow li:nth-child(6)::before{transition-delay:.5s}
-.flow li.us::before{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-.flow li.local::before{background:#F6CB57;border-color:#F6CB57;color:#2A221B}
-.flow h3{margin:0 0 4px;font-size:1.05rem;line-height:1.5}
-.flow p{margin:0;font-size:15px;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
-.region .cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-@media(min-width:900px){.flow li+li{padding-left:16px;border-left:1px solid var(--line)}}
-@media(max-width:899px){.flow li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}}
-</style>
-<section class="region" id="region">
-  <div class="wrap">
-    <div class="top">
-      <div><p class="kick">あなたの地域で</p><h2 class="rv"><span class="p">多世代ランチは、</span><span class="p">真似していい</span><span class="p">仕組みです。</span></h2></div>
-      <p class="lead rv">主役は地域の人。私たち学生チームは、始めるところを一緒にやって、あとは外に発信したり、若い人を連れてきたりする役です。営業はしません。「うちでもやってみたい」という声から始めます。</p>
-    </div>
-    <ol class="flow" id="flow">
-      <li><h3>お話を聞く</h3><p>地域の方と、どんな場にしたいかを話し合います。</p></li>
-      <li class="us"><h3>1回目を一緒に</h3><p>チームの数人が現地に行き、一緒に開きます。</p></li>
-      <li class="us"><h3>2回目も一緒に</h3><p>もう一度、一緒に開いてみます。</p></li>
-      <li class="local"><h3>「毎月やりたい」</h3><p>参加者からその声が出たら、次の段階へ。</p></li>
-      <li class="local"><h3>3回目からは地域で</h3><p>地域のみなさんが中心になって続けます。</p></li>
-      <li><h3>ときどき顔を出す</h3><p>チームのメンバーが遊びに行き、発信で応援します。</p></li>
-    </ol>
-    <div class="legend"><span><i style="background:var(--primary)"></i>学生チームが一緒に開く回</span><span><i style="background:#F6CB57"></i>地域が中心になる段階</span></div>
-    <div class="cta"><a class="btn btn--primary" data-link="form" href="#contact">相談してみる</a><span class="note">紹介してくださる方からのご連絡も大歓迎です。</span></div>
-  </div>
-</section>
-
-<style>
-.support{border-top:1px solid var(--line)}
-.support .grid{display:grid;gap:clamp(32px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.support{background:var(--surface-2)}
+.support .grid{display:grid;gap:clamp(32px,5vw,72px)}
+@media(min-width:900px){.support .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .ask{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.ask li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.ask b{font:600 1.2rem/1.5 var(--f-display);color:var(--primary)}
+.ask li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ask b{font:700 1.15rem/1.6 var(--f-display);color:var(--accent)}
 .ask span{color:var(--muted)}
-.support h3{font:600 var(--fs-h3)/1.4 var(--f-display);margin:0}
-.team{display:flex;flex-wrap:wrap;gap:10px 28px;margin:12px 0 0;padding:0;list-style:none;font:600 1.3rem/1.5 var(--f-display)}
+.team{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0;padding:0;list-style:none;font:700 1.3rem/1.6 var(--f-display)}
 </style>
 <section class="support" id="support">
   <div class="wrap">
-    <p class="kick">協賛・連携のお願い</p>
-    <h2 class="rv"><span class="p">食卓を、</span><span class="p">一緒に</span><span class="p">支えてください。</span></h2>
+    <span class="en">SUPPORT</span>
+    <h2 class="rv">協賛・連携のお願い</h2>
     <div class="grid">
       <div class="rv">
-        <p class="lead">安芸太田町は、高齢化率が広島県でいちばん高い町です（2019年10月時点、50.2%）。課題が先に表れる町だからこそ、ここで続けられる仕組みをつくり、ほかの地域にも渡せる形にしたいと考えています。</p>
+        <p style="color:var(--muted);margin-top:0">続けられる仕組みをつくり、ほかの地域にも渡せる形にするために、力を貸してください。</p>
         <ul class="ask">
           <li><b>食材</b><span>規格外の野菜や、余った食材のご提供</span></li>
           <li><b>協賛</b><span>運営費や備品へのご支援（企業・団体の方）</span></li>
@@ -328,57 +276,35 @@ nav a:hover::after{transform:scaleX(1)}
       </div>
       <div class="rv">
         <h3>運営チーム</h3>
-        <p class="note" style="margin:4px 0 0">広島の大学生が中心のチームです。食品衛生責任者の資格はメンバーが取得済みです。</p>
+        <p class="note" style="margin:0">広島の大学生が中心のチームです。食品衛生責任者の資格はメンバーが取得済みです。</p>
         <ul class="team"><li>中島 帆海</li><li>牧野 優海</li><li>戸石川 悠喜</li></ul>
-        <p style="margin-top:28px">ご協力いただいている方々：安芸太田町 筒賀支所のみなさん、株式会社BPL のみなさん ほか</p>
+        <p style="margin-top:28px;color:var(--muted)">ご協力いただいている方々：安芸太田町 筒賀支所のみなさん、株式会社BPL のみなさん ほか</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-.contact{background:var(--primary);color:var(--on-primary)}
-.contact .kick,.contact .lead{color:inherit;opacity:.92}
-.ch{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:36px}
-.ch a{display:grid;gap:4px;padding:22px 24px;min-height:var(--tap);border:2px solid currentColor;border-radius:var(--r-lg);text-decoration:none;transition:background var(--dur-base),color var(--dur-base),transform var(--dur-fast) var(--ease)}
-.ch a:hover{background:var(--on-primary);color:var(--primary)}
-.ch a:active{transform:scale(.97)}
-.ch b{font:600 1.45rem/1.3 var(--f-display)}
-.ch span{font-size:15px;opacity:.92}
-.ch a[aria-disabled=true]{opacity:.6;pointer-events:none}
-</style>
-<section class="contact" id="contact">
-  <div class="wrap">
-    <p class="kick">参加・問い合わせ</p>
-    <h2 class="rv"><span class="p">いちばん</span><span class="p">連絡しやすい</span><span class="p">方法で。</span></h2>
-    <p class="lead rv">参加のこと、地域で始めたいご相談、協賛のことなど、なんでもどうぞ。</p>
-    <div class="ch">
-      <a class="rv" data-link="instagram" href="#contact"><b>Instagram</b><span>開催のお知らせはここが最新。DMも受け付けています。</span></a>
-      <a class="rv" data-link="line" href="#contact"><b>LINE</b><span>友だち追加で、開催のお知らせが届きます。</span></a>
-      <a class="rv" data-link="form" href="#contact"><b>お問い合わせフォーム</b><span>地域での開催、協賛・連携のご相談はこちら。</span></a>
-    </div>
-  </div>
-</section>
-
-<style>
-footer{padding:40px 0 calc(40px + 72px);font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
-footer .logo span{font-size:1.2rem}
-@media(min-width:900px){footer{padding-bottom:40px}}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform var(--dur-base) var(--ease)}
+footer{border-top:1px solid var(--line);padding:56px 0 calc(48px + 76px);font-size:13px;color:var(--muted)}
+footer .wrap{display:grid;gap:20px}
+footer nav{display:flex;flex-wrap:wrap}
+footer nav a{padding:0 16px 0 0;font-size:13px}
+@media(min-width:900px){footer{padding-bottom:48px}footer .wrap{grid-template-columns:auto 1fr;align-items:center}footer nav{justify-content:flex-end}footer p{grid-column:1/-1}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .32s var(--ease)}
 .dock.hide{transform:translateY(110%)}
 .dock .btn{min-height:48px;padding:0 10px}
 @media(min-width:900px){.dock{display:none}}
 </style>
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="ここつづ トップへ"><b>こ</b><span>ここつづ</span></a>
-    <span>安芸太田町から始まる、多世代ランチ／多世代食堂のプロジェクト　｜　サイト制作：戸石川 悠喜</span>
+    <a class="logo" href="#top" aria-label="ここつづ トップへ"><b>こ</b><span>ここつづ<small>安芸太田町の多世代ランチ</small></span></a>
+    <nav aria-label="フッターの案内"><a href="#about">ここつづとは</a><a href="#story">大切にしていること</a><a href="#region">あなたの地域で</a><a href="#schedule">開催予定</a><a href="#join">参加・見学</a><a href="#support">協賛・連携</a></nav>
+    <p style="margin:0">© ここつづ　｜　サイト制作：戸石川 悠喜</p>
   </div>
 </footer>
 <div class="dock" id="dock" aria-label="すぐに使うボタン">
   <a class="btn btn--line" href="#schedule">開催予定</a>
-  <a class="btn btn--primary" href="#contact">問い合わせ</a>
+  <a class="btn btn--fill" href="#join">参加・見学</a>
 </div>
 
 <script>
@@ -395,52 +321,36 @@ footer .logo span{font-size:1.2rem}
     {d:"2027年 春ごろ", s:"tbd", t:"黎明館でのプレ開催", p:"黎明館｜日にちは地域の方と相談して決めます"},
     {d:"2027年 夏ごろ", s:"tbd", t:"多世代食堂として本格スタート", p:"土日の昼 11:30〜14:30 を想定"}
   ];
-  const TIMELINE = [
-    {t:"2026年 秋", h:"地域の声を聞く", p:"筒賀支所の方と話し、郷土料理の作り手が減っていることを知りました。"},
-    {t:"2026年 秋", h:"会場を探す", p:"黎明館と筒賀福祉センターを候補に、使い方を相談しています。"},
-    {t:"いま", h:"はじめてのランチの準備", p:"高齢者の方を中心に、どんな場がほしいかを聞いています。", now:true},
-    {t:"これから", h:"続けて、広げる", p:"毎月の開催にして、ほかの地域にも仕組みを渡していきます。"}
-  ];
   /* ▲ ここまで */
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const label = {set:"日程決定", tbd:"調整中", done:"開催済み"};
   document.getElementById("events").innerHTML = EVENTS.map(e =>
     `<li class="rv"><div class="d">${esc(e.d)}</div><div><span class="chip ${e.s}">${label[e.s]}</span><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p></div></li>`).join("");
-  document.getElementById("timeline").innerHTML = TIMELINE.map(x =>
-    `<li class="${x.now ? "now" : ""}"><span class="t">${esc(x.t)}</span><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></li>`).join("");
-  const nx = EVENTS.find(e => e.s !== "done");
-  if (nx) document.getElementById("next").textContent = `${nx.t}｜${nx.d}`;
 
   for (const a of document.querySelectorAll("[data-link]")) {
     const url = LINKS[a.dataset.link];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else if (a.closest(".ch")) { a.setAttribute("aria-disabled", "true"); a.querySelector("span").textContent += "（準備中）"; }
+    else { a.setAttribute("aria-disabled", "true"); a.querySelector("span").textContent += "（準備中）"; }
   }
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const countUp = el => {
-    const end = +el.dataset.count, unit = el.querySelector("small").outerHTML;
     if (still) return;
-    const t0 = performance.now();
+    const end = +el.dataset.count, unit = el.querySelector("small").outerHTML, t0 = performance.now();
     const step = t => { const k = Math.min(1, (t - t0) / 900); el.innerHTML = Math.round(end * (1 - (1 - k) ** 3)) + unit; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const el = e.target; el.classList.add("in"); io.unobserve(el);
-    if (el.matches("h2.rv")) el.querySelectorAll(".p").forEach((p, i) => p.style.transitionDelay = i * 0.12 + "s");
-    el.querySelectorAll("[data-count]").forEach(countUp);
+    e.target.classList.add("in"); io.unobserve(e.target);
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
   }), {threshold: 0, rootMargin: "0px 0px -6% 0px"});
-  document.querySelectorAll(".rv, .tl li, #flow").forEach(el => still ? el.classList.add("in") : io.observe(el));
+  document.querySelectorAll(".rv, .ph, #flow").forEach(el => still ? el.classList.add("in") : io.observe(el));
 
-  const dock = document.getElementById("dock");
-  const hideAt = [document.getElementById("contact"), document.querySelector("footer")];
-  const dio = new IntersectionObserver(() => {
-    const r = hideAt[0].getBoundingClientRect();
-    dock.classList.toggle("hide", r.top < innerHeight);
-  });
-  hideAt.forEach(el => dio.observe(el));
+  const dock = document.getElementById("dock"), join = document.getElementById("join"), foot = document.querySelector("footer");
+  const sync = () => { const r = join.getBoundingClientRect(); dock.classList.toggle("hide", (r.top < innerHeight && r.bottom > 0) || foot.getBoundingClientRect().top < innerHeight); };
+  addEventListener("scroll", sync, {passive: true}); sync();
 }
 </script>
 </body>
