@@ -147,7 +147,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
         <div style="font-weight:700">保険を入れずに</div>
         <div class="num">月 約<span id="sum">0</span>円</div>
         <div class="gauge" aria-hidden="true"><i id="g1"></i><em id="g2"></em></div>
-        <p>車に使えるのは月3万円まで。<strong>保険代が月1万2千円以内なら収まります。</strong>保険代はお父さんの保険会社に聞いてもらいます。</p>
+        <p>車に使えるのは月3万円まで。<strong>保険代が月8,400円以内なら収まります。</strong>保険代はお父さんの保険会社に聞いてもらいます。</p>
       </div>
     </div>
     <p class="note rv" style="margin-top:14px">ローンは金利3〜5.5%で月9,886〜10,142円。ガソリンは月500km・1Lで15km・1L 165円で計算した目安。軽自動車税は登録から13年を過ぎた軽自動車の金額（年12,900円）を月にならしたもの。駐車場づくりのお金（最初の1回だけ）も自分で払います。</p>
@@ -327,13 +327,13 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   const save = () => { try { localStorage.setItem('miragino', JSON.stringify(S)); } catch (e) {} };
 
   // 毎月のお金：バーが伸びて、合計がカウントアップ
-  const M = [['ローン', 10000, '2年・金利3〜5.5%'], ['ガソリン', 5500, '月500km'], ['修理用の積立', 1500, '月1〜2千円'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 12000, '答え待ち（ここまでなら収まる）', 1]];
-  const MAX = 12000, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
+  const M = [['ローン', 10000, '2年・金利3〜5.5%'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '答え待ち（ここまでなら収まる）', 1]];
+  const MAX = 10000, INS = 8400, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
   $('rows').innerHTML = M.map((m, i) => `<div class="row"><span>${m[0]}<small>${m[2]}</small></span><span class="bar"><i class="${m[3] ? 'q' : ''}" data-w="${m[1] / MAX * 100}" style="--k:${i * .12}s"></i></span><b>${m[3] ? '〜' : '約'}${m[1].toLocaleString()}円</b></div>`).join('');
   const mIo = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return; mIo.disconnect();
     $('rows').querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%');
-    $('g1').style.width = sumNoIns / 30000 * 100 + '%'; $('g2').style.left = sumNoIns / 30000 * 100 + '%'; $('g2').style.width = MAX / 30000 * 100 + '%';
+    $('g1').style.width = sumNoIns / 30000 * 100 + '%'; $('g2').style.left = sumNoIns / 30000 * 100 + '%'; $('g2').style.width = INS / 30000 * 100 + '%';
     const st = performance.now(), sum = $('sum');
     const tk = n => { const k = RM ? 1 : Math.min(1, (n - st) / 1300); sum.textContent = Math.round(sumNoIns * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(tk); };
     requestAnimationFrame(tk);
