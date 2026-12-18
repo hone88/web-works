@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ミラジーノ購入の相談</title>
+<meta name="claude:search" content="中古の軽自動車を買うための、家族への相談ページ。車の情報、お金の段取り、家族にお願いしたい3つのこと（任意保険・駐車場づくり・ローンの保証人）、自分でやること、納車までの手順を1枚にまとめている。車が走って入ってくるアニメーション、保険の2案の切り替え、駐車スペースに車が入る図、チェックリスト、進む手順表つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161414);--ink:light-dark(#1d1b1a,#f3efea);--sub:light-dark(#5a5551,#b9b1a9);--red:light-dark(#d8432f,#e8604c);--on-red:#fff;--soft:light-dark(#fff1d6,#2b241a);--line:light-dark(#e6e0d9,#38322e);--card:light-dark(#faf8f5,#201d1b);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.25;margin:0}
+.w{width:min(1040px,100% - 32px);margin-inline:auto}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);margin-bottom:20px}
+a{color:inherit}.note{font-size:14px;color:var(--sub)}
+.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.prog{position:fixed;inset:0 0 auto;height:4px;z-index:9;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+.top{background:var(--red);color:var(--on-red);padding:40px 0 0;overflow:hidden;position:relative}
+.top .w{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.top small{font-size:15px;opacity:.9;font-weight:700}
+.top h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.1rem);margin:8px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+.top h1 span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:up .8s var(--spring) forwards;animation-delay:calc(.15s + var(--i)*.05s)}
+@keyframes up{to{opacity:1;transform:none}}
+.top p{margin:0;font-size:17px}
+.asks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.asks li{background:rgba(255,255,255,.16);border-radius:14px;font-weight:700;opacity:0;transform:translateX(-24px);animation:slide .7s var(--ease) forwards;animation-delay:calc(.9s + var(--i)*.12s)}
+.asks a{display:flex;gap:12px;align-items:center;padding:10px 14px;min-height:48px;text-decoration:none;border-radius:14px;transition:background .25s,transform .25s var(--spring)}
+.asks a:hover{background:rgba(255,255,255,.14);transform:translateX(6px)}
+.asks a:active{transform:scale(.97)}
+@keyframes slide{to{opacity:1;transform:none}}
+.asks b{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif}
+.facts{background:#fff;color:#1d1b1a;border-radius:22px;padding:22px;display:grid;gap:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);opacity:0;transform:translateY(40px) rotate(-2deg);animation:card 1s var(--spring) .5s forwards}
+@keyframes card{to{opacity:1;transform:none}}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee5dc;padding:8px 0}
+.facts div:last-child{border:0}
+.facts span{color:#6a645f;font-size:15px}.facts strong{text-align:right}
+.facts .big strong{font-family:"Zen Maru Gothic",sans-serif;font-size:2.1rem;color:#d8432f;line-height:1;font-variant-numeric:tabular-nums}
+.road{position:relative;height:96px;margin-top:28px}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 36px,transparent 36px 64px);animation:lane 1.2s linear infinite}
+@keyframes lane{to{background-position:-64px 0}}
+.car{position:absolute;bottom:22px;left:-140px;width:128px;animation:drive 2.6s var(--ease) .4s forwards}
+@keyframes drive{to{left:calc(50% - 64px)}}
+.car .bd{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.car .wh{transform-box:fill-box;transform-origin:center;animation:spin .5s linear 6}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:820px){.top .w{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.car{left:calc(50% - 64px)}.top h1 span,.asks li,.facts{opacity:1;transform:none}}
+</style>
+<div class="prog" id="prog"></div>
+<header class="top">
+  <div class="w">
+    <div>
+      <small>お父さんへ ／ ゆうきより</small>
+      <h1 id="ttl">ミラジーノを買いたい。<br>お願いが3つあります。</h1>
+      <p>車のお金（23万円）は、自分名義のローンで払います。増える保険料も自分で払います。そのうえで、自分ではできないことをお願いしたいです。</p>
+      <ol class="asks">
+        <li style="--i:0"><a href="#ask1"><b>1</b>任意保険に入れてほしい（契約者しか手続きできないため）</a></li>
+        <li style="--i:1"><a href="#ask2"><b>2</b>家の敷地に駐車場をつくる相談</a></li>
+        <li style="--i:2"><a href="#ask3"><b>3</b>ローンの保証人（銀行に求められた場合だけ）</a></li>
+      </ol>
+    </div>
+    <div class="facts" aria-label="買いたい車の概要">
+      <div><span>車</span><strong>ダイハツ ミラジーノ<br>ミニライトスペシャル</strong></div>
+      <div><span>年式</span><strong>2003年</strong></div>
+      <div class="big"><span>値段</span><strong><b id="price">23</b>万円</strong></div>
+      <div><span>払い方</span><strong>広島銀行のマイカーローン<br>（自分名義・2年）</strong></div>
+      <div><span>試乗</span><strong>12月22日 <em id="left" style="font-style:normal;color:#d8432f;font-size:15px"></em></strong></div>
+      <div><span>車の情報</span><strong><a href="https://www.goo-net.com/usedcar/spread/goo/17/700100192930260219003.html">グーネットの掲載ページ</a></strong></div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true">
+    <svg class="car" viewBox="0 0 128 64">
+      <g class="bd">
+        <path d="M10 44 Q8 30 22 28 L34 14 Q38 9 46 9 L82 9 Q90 9 94 15 L104 28 Q120 30 120 44 Z" fill="#fff"/>
+        <path d="M40 15 L50 15 L50 28 L30 28 Z M56 15 L84 15 Q88 15 90 19 L96 28 L56 28 Z" fill="#d8432f" opacity=".35"/>
+        <circle cx="114" cy="36" r="4.5" fill="#ffe7a3"/>
+        <rect x="104" y="41" width="16" height="3" rx="1.5" fill="#d8432f" opacity=".5"/>
+      </g>
+      <g class="wh"><circle cx="32" cy="46" r="10" fill="#1d1b1a"/><circle cx="32" cy="46" r="4" fill="#ddd"/><rect x="31" y="37" width="2" height="6" fill="#ddd"/></g>
+      <g class="wh"><circle cx="98" cy="46" r="10" fill="#1d1b1a"/><circle cx="98" cy="46" r="4" fill="#ddd"/><rect x="97" y="37" width="2" height="6" fill="#ddd"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.now{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.now div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform .35s var(--spring),box-shadow .35s,opacity .7s var(--ease)}
+.now div:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
+.now b{display:block;font-size:14px;color:var(--sub)}
+.now p{margin:4px 0 0;font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:99px;padding:1px 10px;margin-top:6px;background:var(--soft)}
+.st.ok{background:var(--red);color:var(--on-red)}
+.st.wait::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+@media (max-width:820px){.now{grid-template-columns:1fr 1fr}}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">いま決まっていること</h2>
+    <div class="now">
+      <div class="rv" style="--d:0s"><b>車</b><p>2003年 ミラジーノ<br>23万円</p><span class="st wait">12/22に試乗して決める</span></div>
+      <div class="rv" style="--d:.08s"><b>ローン</b><p>広島銀行・23万円<br>2年・12/28希望</p><span class="st ok">仮審査 申込済み</span> <span class="st wait">結果待ち</span></div>
+      <div class="rv" style="--d:.16s"><b>保険</b><p>お父さんの保険に<br>入れてもらう前提</p><span class="st">相談したい</span></div>
+      <div class="rv" style="--d:.24s"><b>駐車場</b><p>家の敷地の中に<br>つくる前提</p><span class="st">相談したい</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ask{display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card);scroll-margin-top:20px}
+.card h3{font-size:clamp(1.35rem,1.1rem + .8vw,1.7rem);display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.card h3 b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:var(--on-red);display:grid;place-items:center;transform:scale(0);transition:transform .6s var(--spring) .2s}
+.card.in h3 b{transform:none}
+.card p{margin:0 0 12px}
+.must{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:700;position:relative;overflow:hidden}
+.must::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%)}
+.card.in .must::after{animation:shine 1.4s var(--ease) .6s}
+@keyframes shine{to{transform:translateX(100%)}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:6px;border-radius:16px;position:relative;margin-top:12px}
+.tabs button{position:relative;z-index:1;min-height:52px;border:0;background:none;font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);border-radius:12px;cursor:pointer;transition:color .3s}
+.tabs button[aria-selected=true]{color:var(--on-red)}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 9px);background:var(--red);border-radius:12px;transition:transform .5s var(--spring)}
+.tabs[data-v=B] .pill{transform:translateX(calc(100% + 6px))}
+.panel{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);margin-top:10px}
+.panel.swap{animation:pop .5s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.lv{font-family:"Zen Maru Gothic",sans-serif;font-size:2rem;color:var(--red);line-height:1.2}
+.panel ul{margin:8px 0 0;padding-left:1.2em}.panel li{margin:4px 0}
+.meter{margin:14px 0 4px;display:grid;gap:8px}
+.meter div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{display:block;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--red);transition:width 1s var(--ease)}
+.bar i.g{background:var(--sub)}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">お父さんにお願いしたいこと</h2>
+    <div class="ask">
+
+      <article class="card rv" id="ask1">
+        <h3><b>1</b>任意保険に入れてほしい</h3>
+        <p>自分ひとりで新しく保険に入ると、とても高くなります。お父さんの保険を使わせてもらえると、ずっと安くなります。ただ、保険の変更は<strong>契約者本人（お父さん）しかできない</strong>ので、お願いしたいです。</p>
+        <div class="must">どちらの方法でも、自分の車の保険は「20歳でも補償される年齢条件（全年齢補償）」にする必要があります。</div>
+        <p>方法は2つあります。押して比べてみてください。どちらが安いかは、自分で見積もりを取って比べます。</p>
+        <div class="tabs" role="tablist" id="tabs" data-v="A">
+          <span class="pill" aria-hidden="true"></span>
+          <button role="tab" id="tA" aria-selected="true" aria-controls="pan" data-v="A">A：2台目として入る</button>
+          <button role="tab" id="tB" aria-selected="false" aria-controls="pan" data-v="B">B：等級をゆずる</button>
+        </div>
+        <div class="panel" id="pan" role="tabpanel" aria-live="polite"></div>
+        <p class="note" style="margin-top:12px">増える保険料は自分で払います。保険が始まる日は、納車の日に合わせます。細かい条件は保険会社によって違うので、見積もりのときに確認します。</p>
+      </article>
+
+      <article class="card rv" id="ask2">
+        <h3><b>2</b>家の敷地に駐車場をつくりたい</h3>
+        <p>車を置く場所を、家の敷地の中につくらせてほしいです。<strong>場所・段取り・費用</strong>を一緒に考えてほしいです。</p>
+        <div id="park" aria-label="駐車スペースの寸法図"></div>
+        <p class="note">車の大きさ：長さ3,395mm × 幅1,475mm × 高さ1,425mm。乗り降りのすき間も入れて、幅2.5m × 奥行き5mくらいあると安心です。<br>警察に届け出る駐車場は「家から2km以内」「道路から問題なく出入りでき、車全体が入る」ことが条件です。</p>
+      </article>
+
+      <article class="card rv" id="ask3">
+        <h3><b>3</b>ローンの保証人（求められた場合だけ）</h3>
+        <p>ローンは自分名義で、広島銀行に仮審査を出しています（23万円・2年・12/28希望）。結果はまだです。銀行から保証人を求められたときだけ、お願いしたいです。返済は自分でします。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.done{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:700}
+.done .bar{flex:1;height:12px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.todo button{width:100%;min-height:64px;display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer;transition:transform .3s var(--spring),background .3s,border-color .3s}
+.todo button:hover{transform:translateY(-3px)}
+.todo button:active{transform:scale(.97)}
+.todo svg{flex:none;width:26px;height:26px;margin-top:2px}
+.todo svg rect{fill:none;stroke:var(--red);stroke-width:2.5;transition:fill .3s}
+.todo svg path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s var(--ease) .1s}
+.todo [aria-pressed=true]{background:var(--soft);border-color:var(--red)}
+.todo [aria-pressed=true] rect{fill:var(--red)}
+.todo [aria-pressed=true] path{stroke-dashoffset:0}
+.todo [aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.todo b{display:block}.todo i{font-style:normal;font-size:15px;color:var(--sub)}
+@media (max-width:720px){.todo{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">自分でやること</h2>
+    <div class="done rv"><span id="cnt">0 / 5</span><span class="bar"><i id="cbar"></i></span></div>
+    <ul class="todo" id="todo"></ul>
+  </div>
+</section>
+
+<style>
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:29px;height:4px;background:var(--line);border-radius:4px}
+.flow::after{content:"";position:absolute;left:0;top:29px;height:4px;width:calc(var(--p,0)*100%);background:var(--red);border-radius:4px;transition:width 1.2s var(--ease),height 1.2s var(--ease)}
+.flow li{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;font-weight:700;line-height:1.45;opacity:.4;transform:translateY(12px);transition:opacity .5s,transform .6s var(--spring)}
+.flow li.on{opacity:1;transform:none}
+.flow li.next{border:2px solid var(--red)}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--on-red);font-family:"Zen Maru Gothic",sans-serif;margin-bottom:8px}
+.flow li.next .n{animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}}
+.flow small{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:4px}
+.flow .who{display:inline-block;justify-self:start;font-size:13px;background:var(--soft);border-radius:99px;padding:0 8px;margin-top:6px}
+.flow .tag{display:block;font-size:13px;color:var(--red);margin-top:4px}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.flow::after{left:27px;top:0;width:4px;height:calc(var(--p,0)*100%)}.flow li{display:grid;grid-template-columns:40px 1fr;align-items:start}.flow .n{grid-row:span 4;margin:0}}
+@media (prefers-reduced-motion:reduce){.flow li{opacity:1;transform:none}}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">納車までの手順</h2>
+    <ol class="flow" id="flow"></ol>
+  </div>
+</section>
+
+<style>
+.end{background:var(--soft);border:0}
+.end .big{margin:0;font-size:clamp(1.15rem,1rem + .5vw,1.4rem);font-weight:700;max-width:40em}
+.ok{margin-top:20px;min-height:52px;padding:10px 24px;border:0;border-radius:99px;background:var(--red);color:var(--on-red);font:700 17px "Zen Maru Gothic",sans-serif;cursor:pointer;transition:transform .3s var(--spring)}
+.ok:hover{transform:translateY(-3px) scale(1.03)}.ok:active{transform:scale(.95)}
+.thx{display:inline-block;margin-left:12px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--spring)}
+.thx.on{opacity:1;transform:none}
+.src{margin-top:18px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:20;pointer-events:none;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+</style>
+<section class="end">
+  <div class="w rv">
+    <p class="big">まず話したいのは、保険をAとBのどちらにするかと、駐車場をどこにつくるかです。時間があるときに、15分だけ相談させてください。</p>
+    <button class="ok" id="ok" type="button">読んだよ。相談にのる</button><span class="thx" id="thx" aria-live="polite">ありがとう！時間を合わせます。</span>
+    <p class="note src">参考：保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」、セカンドカー割引の条件は各保険会社の説明より（2026年12月時点）。</p>
+  </div>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  // 見出しを1文字ずつ跳ねさせる
+  const t = $('ttl');
+  if (!RM) {
+    let i = 0;
+    t.innerHTML = t.innerHTML.split('<br>').map(line => [...line].map(c => `<span style="--i:${i++}">${c}</span>`).join('')).join('<br>');
+  }
+
+  // 値段のカウントアップ／試乗まであと何日
+  const price = $('price');
+  if (!RM) { const st = performance.now(); price.textContent = 0; const tick = n => { const k = Math.min(1, Math.max(0, (n - st - 700) / 1200)); price.textContent = Math.round(23 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  const dd = Math.round((new Date(2026, 11, 22) - today) / 864e5);
+  $('left').textContent = dd > 0 ? `（あと${dd}日）` : dd === 0 ? '（今日）' : '';
+
+  // 読んだ分だけ上のバーがのびる
+  const prog = $('prog');
+  addEventListener('scroll', () => { const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`; }, { passive: true });
+
+  // 状態（チェックと、選んだ保険の案）
+  const S = { done: [], plan: 'A' };
+  try { Object.assign(S, JSON.parse(localStorage.getItem('miragino') || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('miragino', JSON.stringify(S)); } catch (e) {} };
+
+  // 保険：AとBの切り替え
+  const PLAN = {
+    A: { lv: '7等級からスタート', items: ['「セカンドカー割引」で、ふつうの6等級より安く始められる', '条件：お父さんの今の保険が<strong>11等級以上</strong>、同居の家族であること', 'お父さんの車の保険は、今のまま'], me: 35, dad: 85 },
+    B: { lv: 'お父さんの等級を引き継ぐ', items: ['お父さんの今の等級を、自分の車に引き継ぐ（同居が条件）', 'そのかわり、お父さんの車は新しく入り直しで、<strong>6等級からやり直し</strong>', '家族全体で安くなるかは、見積もりで比べる'], me: 85, dad: 25 }
+  };
+  const pan = $('pan'), tabs = $('tabs');
+  const showPlan = v => {
+    S.plan = v; save(); tabs.dataset.v = v;
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+    const p = PLAN[v];
+    pan.innerHTML = `<div class="lv">${p.lv}</div><ul>${p.items.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="meter" aria-hidden="true"><div><span>自分の車の割引</span><span class="bar"><i data-w="${p.me}"></i></span></div><div><span>お父さんの車の割引</span><span class="bar"><i class="g" data-w="${p.dad}"></i></span></div></div>
+      <p class="note" style="margin:4px 0 0">バーは割引の大きさのイメージです（実際の金額は見積もりで確認）。</p>`;
+    pan.classList.remove('swap'); void pan.offsetWidth; pan.classList.add('swap');
+    requestAnimationFrame(() => requestAnimationFrame(() => pan.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPlan(b.dataset.v); });
+  tabs.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const v = S.plan === 'A' ? 'B' : 'A'; showPlan(v); $('t' + v).focus(); } });
+  showPlan(S.plan === 'B' ? 'B' : 'A');
+
+  // 駐車場：枠が描かれて、車が入ってきて、OK
+  const box = $('park');
+  let parked = RM;
+  const draw = () => {
+    const W = Math.min(box.clientWidth, 560), s = (W - 80) / 5, H = 2.5 * s + 80;
+    const x0 = 40, y0 = 30, cw = 3.395 * s, ch = 1.475 * s, cx = x0 + (5 * s - cw) / 2, cy = y0 + (2.5 * s - ch) / 2, per = 15 * s + 40;
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="幅2.5m、奥行き5mの駐車スペースに、長さ3.395m、幅1.475mの車が入る図" style="display:block;margin:8px 0 12px;max-width:100%;overflow:visible;font-family:inherit">
+      <rect class="lot" x="${x0}" y="${y0}" width="${5*s}" height="${2.5*s}" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="${per}" stroke-dashoffset="${parked ? 0 : per}" style="transition:stroke-dashoffset 1.2s var(--ease)"/>
+      <g class="pc" style="transform:translateX(${parked ? 0 : -(cx + cw + 20)}px);transition:transform 1.6s var(--ease) .6s">
+        <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="${ch*.28}" fill="var(--red)"/>
+        <rect x="${cx+cw*.55}" y="${cy+ch*.12}" width="${cw*.22}" height="${ch*.76}" rx="6" fill="#fff" opacity=".55"/>
+        <circle cx="${cx+cw-8}" cy="${cy+ch*.2}" r="5" fill="#ffe7a3"/><circle cx="${cx+cw-8}" cy="${cy+ch*.8}" r="5" fill="#ffe7a3"/>
+        <text x="${cx+cw*.28}" y="${cy+ch/2+6}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">車</text>
+      </g>
+      <text x="${x0+2.5*s}" y="${y0-10}" text-anchor="middle" font-size="14" fill="currentColor">奥行き 5m（車の長さ 3.4m）</text>
+      <text x="${x0-12}" y="${y0+1.25*s}" text-anchor="middle" font-size="14" fill="currentColor" transform="rotate(-90 ${x0-12} ${y0+1.25*s})">幅 2.5m</text>
+      <text x="${x0+2.5*s}" y="${y0+2.5*s+28}" text-anchor="middle" font-size="14" fill="currentColor">車の幅 1.5m ＋ 乗り降りのすき間</text>
+      <g class="okb" style="transform-box:fill-box;transform-origin:center;transform:scale(${parked ? 1 : 0});transition:transform .6s var(--spring) 2.2s"><circle cx="${x0+5*s-6}" cy="${y0+6}" r="22" fill="var(--red)"/><text x="${x0+5*s-6}" y="${y0+12}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">OK</text></g>
+    </svg>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(box);
+  const parkIo = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting || parked) return;
+    parked = true; parkIo.disconnect();
+    const sv = box.querySelector('svg');
+    requestAnimationFrame(() => { sv.querySelector('.lot').style.strokeDashoffset = 0; sv.querySelector('.pc').style.transform = 'none'; sv.querySelector('.okb').style.transform = 'scale(1)'; });
+  }, { threshold: .5 });
+  parkIo.observe(box);
+
+  // 自分でやること：押すとチェック
+  const TODO = [
+    ['試乗と、お店への確認の電話', '12/22に試乗。状態や支払いの流れを確認する'],
+    ['住民票と認印の準備', '名義変更に使う'],
+    ['保管場所の届出', '広島市は軽自動車も届出が必要。ナンバーが決まったあと、警察署に出す（費用はかからない）'],
+    ['保険の見積もりを比べる', 'AとBのどちらが安いか、何社か比べる'],
+    ['保険の開始日を納車日に合わせる', '保険なしで運転する日を1日もつくらない']
+  ];
+  const todo = $('todo');
+  todo.innerHTML = TODO.map((x, i) => `<li class="rv" style="--d:${i * .06}s"><button type="button" data-i="${i}" aria-pressed="${S.done.includes(i)}"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6"/><path d="M7 13.5l4 4 8-9"/></svg><span><b>${x[0]}</b><i>${x[1]}</i></span></button></li>`).join('');
+  const count = () => { $('cnt').textContent = `${S.done.length} / ${TODO.length}`; $('cbar').style.width = S.done.length / TODO.length * 100 + '%'; };
+  todo.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; S.done = S.done.includes(i) ? S.done.filter(x => x !== i) : [...S.done, i]; b.setAttribute('aria-pressed', S.done.includes(i)); save(); count(); });
+  count();
+
+  // 手順：順に光って、線がのびる。次の手順を点滅
+  const FLOW = [['試乗', '12/22', '自分'], ['契約・ローン本審査', '12/28希望', '自分'], ['保険の形を決める', 'AかBか', 'お父さんと'], ['駐車場づくり', '納車までに', 'お父さんと'], ['書類・名義変更', '住民票・認印', '自分'], ['納車', '保険もこの日から', '自分'], ['保管場所の届出', 'ナンバー取得後に警察署へ', '自分']];
+  const nextIdx = dd >= 0 ? 0 : 1;
+  const flow = $('flow');
+  flow.innerHTML = FLOW.map((f, i) => `<li${i === nextIdx ? ' class="next"' : ''}><span class="n">${i + 1}</span>${f[0]}<small>${f[1]}</small><span class="who">${f[2]}</span>${i === nextIdx ? `<span class="tag">次はここ${i === 0 && dd > 0 ? `・あと${dd}日` : ''}</span>` : ''}</li>`).join('');
+  const flowIo = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return; flowIo.disconnect();
+    [...flow.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), RM ? 0 : i * 140));
+    setTimeout(() => flow.style.setProperty('--p', (nextIdx + .5) / FLOW.length), RM ? 0 : 400);
+  }, { threshold: .25 });
+  flowIo.observe(flow);
+
+  // ふわっと出す
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // 最後のボタン：紙吹雪
+  $('ok').addEventListener('click', () => {
+    $('thx').classList.add('on');
+    if (RM) return;
+    const cols = ['#d8432f', '#ffe7a3', '#1d1b1a', '#f39a8b'];
+    for (let i = 0; i < 40; i++) { const c = document.createElement('i'); c.className = 'conf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % 4]; c.style.animationDelay = Math.random() * .4 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 2600); }
+  });
+}
+</script>
+</body>
+</html>
