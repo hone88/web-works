@@ -208,24 +208,39 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </section>
 
 <style>
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
-.flow::before{content:"";position:absolute;left:0;right:0;top:29px;height:4px;background:var(--line);border-radius:4px}
-.flow::after{content:"";position:absolute;left:0;top:29px;height:4px;width:calc(var(--p,0)*100%);background:var(--red);border-radius:4px;transition:width 1.2s var(--ease),height 1.2s var(--ease)}
-.flow li{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;font-weight:700;line-height:1.45;opacity:.4;transform:translateY(12px);transition:opacity .5s,transform .6s var(--spring)}
+.flow{list-style:none;margin:0;padding:0 0 0 46px;position:relative;display:grid;gap:10px}
+.flow::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--line)}
+.flow::after{content:"";position:absolute;left:17px;top:8px;width:4px;border-radius:4px;background:var(--red);height:calc(var(--p,0)*(100% - 16px));transition:height 1.4s var(--ease)}
+.flow li{position:relative;opacity:.35;transform:translateX(18px);transition:opacity .5s,transform .6s var(--spring)}
 .flow li.on{opacity:1;transform:none}
-.flow li.next{border:2px solid var(--red)}
-.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--on-red);font-family:"Zen Maru Gothic",sans-serif;margin-bottom:8px}
-.flow li.next .n{animation:pulse2 1.6s ease-in-out infinite}
-@keyframes pulse2{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}}
-.flow small{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:4px}
-.flow .who{display:inline-block;justify-self:start;font-size:13px;background:var(--soft);border-radius:99px;padding:0 8px;margin-top:6px}
-.flow .tag{display:block;font-size:13px;color:var(--red);margin-top:4px}
-@media (max-width:900px){.flow{grid-template-columns:1fr}.flow::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.flow::after{left:27px;top:0;width:4px;height:calc(var(--p,0)*100%)}.flow li{display:grid;grid-template-columns:40px 1fr;align-items:start}.flow .n{grid-row:span 4;margin:0}}
+.flow .n{position:absolute;left:-46px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--bg);border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font:900 15px "Zen Maru Gothic",sans-serif;z-index:1;transition:background .3s,color .3s}
+.flow li.next .n{background:var(--red);color:var(--on-red);animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--red) 22%,transparent)}}
+.st2{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer;transition:transform .3s var(--spring),border-color .3s,box-shadow .3s}
+.st2:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(0,0,0,.4)}
+.st2:active{transform:scale(.98)}
+.next .st2{border:2px solid var(--red)}
+.st2 h3{font-size:1.15rem}
+.st2 .meta{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.st2 .meta span{background:var(--soft);border-radius:99px;padding:1px 10px}
+.st2 .meta .hot{background:var(--red);color:var(--on-red);font-weight:700}
+.st2 .chev{grid-row:1/3;grid-column:2;width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center;transition:transform .45s var(--spring),background .3s}
+[aria-expanded=true] .chev{transform:rotate(180deg);background:var(--red);color:var(--on-red)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.body ul{margin:10px 0 4px;padding:0 4px 0 22px}
+.body li{margin:6px 0;opacity:1;transform:none}
+.open .body li{animation:itm .5s var(--ease) both;animation-delay:calc(var(--k)*.05s)}
+@keyframes itm{from{opacity:0;transform:translateX(-10px)}}
+.body .tip{background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0 4px;font-size:15px}
+.tag{display:inline-block;font-size:13px;color:var(--red);font-weight:700}
 @media (prefers-reduced-motion:reduce){.flow li{opacity:1;transform:none}}
 </style>
 <section>
   <div class="w">
-    <h2 class="rv">納車までの手順</h2>
+    <h2 class="rv">「買います」のあとの手順</h2>
+    <p class="rv" style="margin:-8px 0 18px">押すと中身が開きます。<strong>一番の山場は「ローンの正式申込」</strong>。12/28（月）にお金を借りられるよう、月曜（12/21）から動きます。</p>
     <ol class="flow" id="flow"></ol>
   </div>
 </section>
@@ -243,7 +258,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </style>
 <section class="end">
   <div class="w rv">
-    <p class="big">まず話したいのは、保険をAとBのどちらにするかと、駐車場をどこにつくるかです。時間があるときに、15分だけ相談させてください。</p>
+    <p class="big">月曜（12/21）にティガと銀行へ電話して、12/22に試乗してきます。お父さんと話したいのは、保険をAとBのどちらにするかと、駐車場をどこにつくるかです。時間があるときに、15分だけ相談させてください。</p>
     <button class="ok" id="ok" type="button">読んだよ。相談にのる</button><span class="thx" id="thx" aria-live="polite">ありがとう！時間を合わせます。</span>
     <p class="note src">参考：保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」、セカンドカー割引の条件は各保険会社の説明より（2026年12月時点）。</p>
   </div>
@@ -340,16 +355,41 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   todo.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; S.done = S.done.includes(i) ? S.done.filter(x => x !== i) : [...S.done, i]; b.setAttribute('aria-pressed', S.done.includes(i)); save(); count(); });
   count();
 
-  // 手順：順に光って、線がのびる。次の手順を点滅
-  const FLOW = [['試乗', '12/22', '自分'], ['契約・ローン本審査', '12/28希望', '自分'], ['保険の形を決める', 'AかBか', 'お父さんと'], ['駐車場づくり', '納車までに', 'お父さんと'], ['書類・名義変更', '住民票・認印', '自分'], ['納車', '保険もこの日から', '自分'], ['保管場所の届出', 'ナンバー取得後に警察署へ', '自分']];
-  const nextIdx = dd >= 0 ? 0 : 1;
+  // 手順：押すと開く。次の手順が点滅し、線がそこまでのびる
+  const FLOW = [
+    { t: '月曜の電話2本', when: '12/21（月）', who: '自分', d: new Date(2026, 11, 21), hot: 1, items: ['ティガ：総額と内訳の入った見積書・注文書を、先にメールかLINEで送ってもらう', '広島銀行（0120-038-238）：仮審査の結果から正式申込へ進む方法を聞く', '広島銀行：収入証明に何が使えるか（セブンの給与明細がまだ無い場合）', '広島銀行：注文書を後から出せるか'], tip: '正式申込には注文書が要ります。試乗の前に見積書をもらえれば、月曜中に申込を進められます。' },
+    { t: '試乗・その場で確認', when: '12/22（火）', who: '自分', d: new Date(2026, 11, 22), items: ['総額23万円の内訳（車両・整備・諸費用・税金・自賠責の残り）', '車検は2028年3月までか', '名義変更・ナンバー取得は店がやるか、自分でやるか', '保管場所の届出も店に頼めるか', '納車の方法（自分で運転して帰るか、運んでもらうか。運ぶなら費用）', '支払い方法（ローンの実行日に店へ振込でいいか。頭金・手付は要るか）', 'ローンの手続き中に、ほかの人に売れてしまわないか（いつまで取っておいてもらえるか）'] },
+    { t: '契約書類をもらう', when: '試乗の日', who: '自分', items: ['注文書・見積書（総額と内訳入り）', 'ローンの正式申込に、車の情報と金額が必要'] },
+    { t: '広島銀行のローン正式申込', when: '月曜〜試乗の日', who: '自分', hot: 1, items: ['仮審査の結果のURLから正式申込へ（開けなければ電話 0120-038-238）', '本人確認書類', '収入証明（給与明細など）', '注文書', '振込先（ティガ）の情報'], tip: '本審査は1〜2週間が目安。12/28に借りたいなら、できるだけ早く出す。' },
+    { t: 'お父さんと保険を決める', when: '契約したら', who: 'お父さんと', items: ['2台目として入る（A）か、等級をゆずる（B）か', '年齢条件を「20歳でも補償される」形にする', '保険の始まる日＝納車の日', '納車日が決まったら、契約者のお父さんから保険会社へ連絡'] },
+    { t: '駐車場づくり', when: '納車までに', who: 'お父さんと', items: ['場所を決める（幅2.5m×奥行5mが目安）', '工事が納車に間に合うか確認'] },
+    { t: '書類をティガへ', when: '契約後すぐ', who: '自分', items: ['住民票の写し（3か月以内のもの）', '認印', '印鑑証明・実印はいらない（軽自動車のため）'] },
+    { t: '名義変更・ナンバー取得', when: 'ローン実行のころ', who: '店 or 自分', items: ['店がやってくれるなら任せる', '自分でやるなら、軽自動車検査協会へ'] },
+    { t: 'ローン実行・支払い', when: '12/28（月）希望', who: '銀行→ティガ', d: new Date(2026, 11, 28), items: ['借入日に、広島銀行からティガへ振り込まれる（振込先は正式申込のときに指定）'] },
+    { t: '納車', when: '保険が始まってから', who: '自分', items: ['自分で運転して帰るなら、その日から保険が効いていることが必須', '保険なしで運転する日を1日もつくらない'] },
+    { t: '保管場所の届出', when: 'ナンバー取得後すぐ', who: '自分', items: ['管轄の警察署へ（広島市は軽自動車も届出が必要）', '費用はかからない'] }
+  ];
+  const nextIdx = Math.max(0, FLOW.findIndex(f => !f.d || f.d >= today));
   const flow = $('flow');
-  flow.innerHTML = FLOW.map((f, i) => `<li${i === nextIdx ? ' class="next"' : ''}><span class="n">${i + 1}</span>${f[0]}<small>${f[1]}</small><span class="who">${f[2]}</span>${i === nextIdx ? `<span class="tag">次はここ${i === 0 && dd > 0 ? `・あと${dd}日` : ''}</span>` : ''}</li>`).join('');
+  flow.innerHTML = FLOW.map((f, i) => {
+    const left = f.d ? Math.round((f.d - today) / 864e5) : null;
+    return `<li class="${i === nextIdx ? 'next' : ''}"><span class="n">${i + 1}</span>
+      <button class="st2" type="button" aria-expanded="false" aria-controls="b${i}"><h3>${f.t}</h3><span class="chev" aria-hidden="true">▾</span>
+        <span class="meta"><span>${f.when}</span><span>${f.who}</span>${f.hot ? '<span class="hot">山場</span>' : ''}${i === nextIdx ? `<span class="tag">次はここ${left > 0 ? `・あと${left}日` : left === 0 ? '・今日' : ''}</span>` : ''}</span></button>
+      <div class="body" id="b${i}"><div><ul>${f.items.map((x, k) => `<li style="--k:${k}">${x}</li>`).join('')}</ul>${f.tip ? `<p class="tip">${f.tip}</p>` : ''}</div></div></li>`;
+  }).join('');
+  flow.addEventListener('click', e => {
+    const b = e.target.closest('.st2'); if (!b) return;
+    const li = b.parentElement, op = !li.classList.contains('open');
+    li.classList.toggle('open', op); b.setAttribute('aria-expanded', op);
+  });
+  // 次の手順は最初から開いておく
+  const nx = flow.children[nextIdx]; nx.classList.add('open'); nx.querySelector('.st2').setAttribute('aria-expanded', 'true');
   const flowIo = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return; flowIo.disconnect();
-    [...flow.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), RM ? 0 : i * 140));
-    setTimeout(() => flow.style.setProperty('--p', (nextIdx + .5) / FLOW.length), RM ? 0 : 400);
-  }, { threshold: .25 });
+    [...flow.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), RM ? 0 : i * 110));
+    setTimeout(() => flow.style.setProperty('--p', (nextIdx + .5) / FLOW.length), RM ? 0 : 300);
+  }, { threshold: .1 });
   flowIo.observe(flow);
 
   // ふわっと出す
