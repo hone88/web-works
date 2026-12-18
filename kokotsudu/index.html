@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6CB57">
+<meta name="theme-color" content="#E9C46A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8462B'/%3E%3Ctext x='32' y='44' font-size='34' fill='white' text-anchor='middle' font-family='sans-serif'%3E%E3%81%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,9 +25,9 @@
   color-scheme:light dark;
   --bg:light-dark(#FBF6EC,#1C1814);--surface:light-dark(#FFFFFF,#26201A);--surface-2:light-dark(#F2E9D8,#2E2720);
   --ink:light-dark(#2A221B,#F3ECE0);--muted:light-dark(#5C5046,#C7BCAD);--line:light-dark(rgba(42,34,27,.14),rgba(243,236,224,.16));
-  --primary:light-dark(#C8462B,#F08A6B);--on-primary:light-dark(#FFFFFF,#1C1814);
-  --accent:light-dark(#F6CB57,#3B2F17);--on-accent:light-dark(#2A221B,#F6E3B0);
-  --tbd-bg:#F3E1C7;--tbd-ink:#7A4A12;--focus:#E5B232;
+  --primary:light-dark(#1E4634,#8FC1A6);--on-primary:light-dark(#FFFFFF,#1C1814);
+  --accent:light-dark(#DCE9DC,#24382C);--on-accent:light-dark(#1E4634,#DCE9DC);
+  --tbd-bg:#DCE9DC;--tbd-ink:#1E4634;--focus:#2E6B4F;
   --f-display:"Klee One","Zen Maru Gothic",serif;
   --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
   --fs-h2:clamp(2rem,1.2rem + 2.6vw,3.6rem);--fs-h3:clamp(1.25rem,1rem + .8vw,1.9rem);--fs-note:13px;
@@ -136,7 +136,7 @@ nav a:hover::after{transform:scaleX(1)}
 .nextbar{background:var(--ink);color:var(--bg);padding:14px 0}
 .nextbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .nextbar b{font:600 1.1rem/1 var(--f-display);color:var(--accent)}
-:root:not([data-theme=light]) .nextbar b{color:#F6CB57}
+:root:not([data-theme=light]) .nextbar b{color:#E9C46A}
 .nextbar span{flex:1 1 16em;word-break:keep-all}
 .nextbar a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700;font-size:15px}
 </style>
@@ -176,7 +176,7 @@ nav a:hover::after{transform:scaleX(1)}
 
 <style>
 .sched{background:var(--ink);color:var(--bg)}
-.sched .kick{color:#F6CB57}
+.sched .kick{color:#E9C46A}
 .sched .lead{color:inherit;opacity:.85}
 .ev{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .ev li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 24px;padding:24px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
@@ -184,7 +184,7 @@ nav a:hover::after{transform:scaleX(1)}
 .ev h3{margin:0;font-size:var(--fs-h3);line-height:1.45;font-family:var(--f-display);font-weight:600}
 .ev p{margin:4px 0 0;opacity:.85;font-size:15px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:var(--r-pill);margin-bottom:6px;border:1px solid currentColor}
-.chip.set{background:#F6CB57;color:#2A221B;border-color:#F6CB57}
+.chip.set{background:#E9C46A;color:#2A221B;border-color:#E9C46A}
 .chip.done{border-style:dashed;opacity:.75}
 @media(max-width:560px){.ev li{grid-template-columns:1fr}}
 </style>
@@ -274,7 +274,7 @@ nav a:hover::after{transform:scaleX(1)}
 .flow.in li::before{transform:scale(1)}
 .flow li:nth-child(2)::before{transition-delay:.1s}.flow li:nth-child(3)::before{transition-delay:.2s}.flow li:nth-child(4)::before{transition-delay:.3s}.flow li:nth-child(5)::before{transition-delay:.4s}.flow li:nth-child(6)::before{transition-delay:.5s}
 .flow li.us::before{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-.flow li.local::before{background:#F6CB57;border-color:#F6CB57;color:#2A221B}
+.flow li.local::before{background:#E9C46A;border-color:#E9C46A;color:#2A221B}
 .flow h3{margin:0 0 4px;font-size:1.05rem;line-height:1.5}
 .flow p{margin:0;font-size:15px;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;color:var(--muted)}
@@ -297,7 +297,7 @@ nav a:hover::after{transform:scaleX(1)}
       <li class="local"><h3>3回目からは地域で</h3><p>地域のみなさんが中心になって続けます。</p></li>
       <li><h3>ときどき顔を出す</h3><p>チームのメンバーが遊びに行き、発信で応援します。</p></li>
     </ol>
-    <div class="legend"><span><i style="background:var(--primary)"></i>学生チームが一緒に開く回</span><span><i style="background:#F6CB57"></i>地域が中心になる段階</span></div>
+    <div class="legend"><span><i style="background:var(--primary)"></i>学生チームが一緒に開く回</span><span><i style="background:#E9C46A"></i>地域が中心になる段階</span></div>
     <div class="cta"><a class="btn btn--primary" data-link="form" href="#contact">相談してみる</a><span class="note">紹介してくださる方からのご連絡も大歓迎です。</span></div>
   </div>
 </section>
