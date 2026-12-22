@@ -226,24 +226,134 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--sub);fon
 <section>
   <div class="w">
     <h2 class="rv">試乗の判定</h2>
-    <p class="rv">店先でタップするだけ。○良い △微妙 ×悪い。自動で保存される。</p>
+    <p class="rv">一つずつ、店の人に聞きながらチェックする。各項目を開くと「どう見るか・何を聞くか・○△×の基準」が出る。○良い △微妙 ×悪い。自動で保存される。</p>
     <div class="judges">
-<div class="judge" data-j="cool"><span class="jl">冷却系<small>気泡・冷却水の色・オーバーヒート歴</small></span><span class="jb"><button type="button" data-v="o" aria-label="冷却系 良い">○</button><button type="button" data-v="t" aria-label="冷却系 微妙">△</button><button type="button" data-v="x" aria-label="冷却系 悪い">×</button></span></div>
-<div class="judge" data-j="oil"><span class="jl">オイル漏れ<small>場所と量。クランクシール側は重い</small></span><span class="jb"><button type="button" data-v="o" aria-label="オイル漏れ 良い">○</button><button type="button" data-v="t" aria-label="オイル漏れ 微妙">△</button><button type="button" data-v="x" aria-label="オイル漏れ 悪い">×</button></span></div>
-<div class="judge" data-j="alt"><span class="jl">オルタネーター<small>シャリシャリ音</small></span><span class="jb"><button type="button" data-v="o" aria-label="オルタネーター 良い">○</button><button type="button" data-v="t" aria-label="オルタネーター 微妙">△</button><button type="button" data-v="x" aria-label="オルタネーター 悪い">×</button></span></div>
-<div class="judge" data-j="pw"><span class="jl">パワーウィンドウ<small>動作の力強さ</small></span><span class="jb"><button type="button" data-v="o" aria-label="パワーウィンドウ 良い">○</button><button type="button" data-v="t" aria-label="パワーウィンドウ 微妙">△</button><button type="button" data-v="x" aria-label="パワーウィンドウ 悪い">×</button></span></div>
-<div class="judge" data-j="cell"><span class="jl">セル始動<small>始動の勢い</small></span><span class="jb"><button type="button" data-v="o" aria-label="セル始動 良い">○</button><button type="button" data-v="t" aria-label="セル始動 微妙">△</button><button type="button" data-v="x" aria-label="セル始動 悪い">×</button></span></div>
-<div class="judge" data-j="record"><span class="jl">整備記録簿<small>タイミングベルト等の交換歴</small></span><span class="jb"><button type="button" data-v="o" aria-label="整備記録簿 良い">○</button><button type="button" data-v="t" aria-label="整備記録簿 微妙">△</button><button type="button" data-v="x" aria-label="整備記録簿 悪い">×</button></span></div>
-<div class="judge" data-j="rust"><span class="jl">錆・外装<small>クリア剥げ含む</small></span><span class="jb"><button type="button" data-v="o" aria-label="錆・外装 良い">○</button><button type="button" data-v="t" aria-label="錆・外装 微妙">△</button><button type="button" data-v="x" aria-label="錆・外装 悪い">×</button></span></div>
-<div class="judge" data-j="drive2"><span class="jl">走行フィール<small>異音・変速・ブレーキ</small></span><span class="jb"><button type="button" data-v="o" aria-label="走行フィール 良い">○</button><button type="button" data-v="t" aria-label="走行フィール 微妙">△</button><button type="button" data-v="x" aria-label="走行フィール 悪い">×</button></span></div>
+<div class="judge" data-j="cool" data-name="冷却系（最重要）">
+<div class="jhead"><span class="jl">冷却系（最重要）<small>気泡・冷却水の色・オーバーヒート歴</small></span><span class="jb"><button type="button" data-v="o" aria-label="冷却系（最重要） 良い">○</button><button type="button" data-v="t" aria-label="冷却系（最重要） 微妙">△</button><button type="button" data-v="x" aria-label="冷却系（最重要） 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>エンジンが温まった状態で、店の人にラジエーターキャップを開けてもらう（自分で開けない、熱い）。気泡がポコポコ出続けるか、冷却水が茶色く濁っていないか、リザーバータンクの量を見る。水温計が真ん中より上にいかないか試乗中も見る。</p>
+<p><b>聞く：</b>「オーバーヒートしたことありますか。ラジエーターやホース、ウォーターポンプは交換歴ありますか」</p>
+<p><b>基準：</b>○気泡なし・色きれい・歴なし △色が少し悪い／歴不明 ×気泡が出続ける（ヘッド抜けの疑い、エンジン載せ替え級）</p>
+</details></div>
+<div class="judge" data-j="oil" data-name="オイル漏れ">
+<div class="jhead"><span class="jl">オイル漏れ<small>場所と量。クランクシール側は重い</small></span><span class="jb"><button type="button" data-v="o" aria-label="オイル漏れ 良い">○</button><button type="button" data-v="t" aria-label="オイル漏れ 微妙">△</button><button type="button" data-v="x" aria-label="オイル漏れ 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>ボンネットを開けてエンジン周りのにじみを見る。できれば下回りも見せてもらう。地面に垂れた跡があるか。場所で修理費が全然違う（フィルター周りは軽い、後ろ側クランクシールはエンジン下ろし級）。</p>
+<p><b>聞く：</b>「オイル漏れはありますか。あるなら場所はどこですか。ATF漏れと間違えた例もあると聞きました」</p>
+<p><b>基準：</b>○漏れなし／軽いにじみのみ △にじみあり・場所特定できている ×垂れている／場所不明／クランクシール側</p>
+</details></div>
+<div class="judge" data-j="alt" data-name="オルタネーター">
+<div class="jhead"><span class="jl">オルタネーター<small>シャリシャリ音（交換推奨の筆頭）</small></span><span class="jb"><button type="button" data-v="o" aria-label="オルタネーター 良い">○</button><button type="button" data-v="t" aria-label="オルタネーター 微妙">△</button><button type="button" data-v="x" aria-label="オルタネーター 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>エンジン始動中にボンネットを開けて耳を近づける。シャリシャリ・ゴロゴロという回転に合わせた音がないか。エアコンとライトを全部つけて電圧が落ちないか（回転が不安定にならないか）も見る。</p>
+<p><b>聞く：</b>「オルタネーターの交換歴はありますか」</p>
+<p><b>基準：</b>○異音なし △小さい音／交換歴不明 ×はっきりシャリシャリ鳴る</p>
+</details></div>
+<div class="judge" data-j="pw" data-name="パワーウィンドウ">
+<div class="jhead"><span class="jl">パワーウィンドウ<small>動作の力強さ・まっすぐ上がるか</small></span><span class="jb"><button type="button" data-v="o" aria-label="パワーウィンドウ 良い">○</button><button type="button" data-v="t" aria-label="パワーウィンドウ 微妙">△</button><button type="button" data-v="x" aria-label="パワーウィンドウ 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>4枚全部、開閉を最後までやってみる。途中で遅くなる・斜めに上がる・止まる窓がないか。スイッチの効きも確認。</p>
+<p><b>聞く：</b>「パワーウィンドウのスイッチやモーターの交換歴はありますか」</p>
+<p><b>基準：</b>○全部力強く動く △少し遅い窓がある（ゴム硬化・ヒューズで直る例あり） ×動かない／途中で止まる</p>
+</details></div>
+<div class="judge" data-j="cell" data-name="セル始動">
+<div class="jhead"><span class="jl">セル始動<small>始動の勢い・冷間始動</small></span><span class="jb"><button type="button" data-v="o" aria-label="セル始動 良い">○</button><button type="button" data-v="t" aria-label="セル始動 微妙">△</button><button type="button" data-v="x" aria-label="セル始動 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>できれば冷えた状態から1回、温まってからもう1回かける。キュルキュルの勢いと、かかるまでの長さ。白煙が出ないか後ろも見る（店の人に見てもらう）。</p>
+<p><b>聞く：</b>「セルモーターの交換歴はありますか。朝一の始動はどうですか」</p>
+<p><b>基準：</b>○勢いよくすぐかかる △少し弱い／長め ×弱々しい・何回か回さないとかからない</p>
+</details></div>
+<div class="judge" data-j="record" data-name="整備記録簿・交換歴">
+<div class="jhead"><span class="jl">整備記録簿・交換歴<small>タイミングベルト等</small></span><span class="jb"><button type="button" data-v="o" aria-label="整備記録簿・交換歴 良い">○</button><button type="button" data-v="t" aria-label="整備記録簿・交換歴 微妙">△</button><button type="button" data-v="x" aria-label="整備記録簿・交換歴 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>記録簿を見せてもらう。タイミングベルト＋ウォーターポンプをいつ・何kmで替えたか。放置されていた車か、乗られて整備されてきた車か。距離よりここが大事（オプチャの総意）。</p>
+<p><b>聞く：</b>「整備記録簿はありますか。タイミングベルトとウォーターポンプはいつ替えましたか。前のオーナーはどんな使い方でしたか」</p>
+<p><b>基準：</b>○記録簿あり・タイベル交換済み △記録簿あるがタイベル歴不明 ×記録簿なし・何も分からない</p>
+</details></div>
+<div class="judge" data-j="rust" data-name="錆・外装">
+<div class="jhead"><span class="jl">錆・外装<small>下回り・サイドシル・クリア剥げ</small></span><span class="jb"><button type="button" data-v="o" aria-label="錆・外装 良い">○</button><button type="button" data-v="t" aria-label="錆・外装 微妙">△</button><button type="button" data-v="x" aria-label="錆・外装 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>サイドシル（ドアの下）とホイールハウスを触って見る。膨らみ・穴がないか。リフトに上げて下回りを見せてもらえると一番いい。ルーフとボンネットのクリア剥げも（塗装だけで10万円級）。</p>
+<p><b>聞く：</b>「下回りを見せてもらえますか。錆の補修歴はありますか」</p>
+<p><b>基準：</b>○錆なし・クリアきれい △表面の錆／クリア少し剥げ ×腐食・穴・膨らみあり</p>
+</details></div>
+<div class="judge" data-j="drive2" data-name="走行フィール">
+<div class="jhead"><span class="jl">走行フィール<small>異音・変速・ブレーキ</small></span><span class="jb"><button type="button" data-v="o" aria-label="走行フィール 良い">○</button><button type="button" data-v="t" aria-label="走行フィール 微妙">△</button><button type="button" data-v="x" aria-label="走行フィール 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>試乗で加速・減速・段差を越える。変速のショック、3000回転付近のカタカタ音、アクセル時のカラカラ音、ブレーキの効きとペダルの感触。ハンドルを切ったときのゴリゴリ音（ドライブシャフト）も。</p>
+<p><b>聞く：</b>「変速のショックや異音で気になっているところはありますか」</p>
+<p><b>基準：</b>○異音なし・変速なめらか △小さい異音／軽いショック ×大きな異音・変速ショック・ブレーキが弱い</p>
+</details></div>
+<div class="judge" data-j="lamp" data-name="警告灯・O2センサー">
+<div class="jhead"><span class="jl">警告灯・O2センサー<small>チェックランプ・排ガス</small></span><span class="jb"><button type="button" data-v="o" aria-label="警告灯・O2センサー 良い">○</button><button type="button" data-v="t" aria-label="警告灯・O2センサー 微妙">△</button><button type="button" data-v="x" aria-label="警告灯・O2センサー 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>キーONで警告灯が全部点いて、始動後に全部消えるか見る（点かないのは球抜きの疑い）。O2センサー不良は車検の排ガスで引っかかる持病。</p>
+<p><b>聞く：</b>「エンジンチェックランプが点いたことはありますか。O2センサーやOCVの交換歴はありますか」</p>
+<p><b>基準：</b>○全部点いて全部消える △交換歴不明 ×点きっぱなし／最初から点かない</p>
+</details></div>
+<div class="judge" data-j="idle" data-name="アイドリング・白煙">
+<div class="jhead"><span class="jl">アイドリング・白煙<small>温間安定・回転の上下</small></span><span class="jb"><button type="button" data-v="o" aria-label="アイドリング・白煙 良い">○</button><button type="button" data-v="t" aria-label="アイドリング・白煙 微妙">△</button><button type="button" data-v="x" aria-label="アイドリング・白煙 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>温まってから止まった状態で回転を見る。1000〜1800回転で上下に振れないか。マフラーから白煙・青い煙が出ていないか（ターボなら特に）。</p>
+<p><b>聞く：</b>「アイドリングが不安定になったことはありますか」</p>
+<p><b>基準：</b>○安定・煙なし △少し振れる ×大きく上下する／白煙が出る</p>
+</details></div>
+<div class="judge" data-j="belt" data-name="ベルト鳴き">
+<div class="jhead"><span class="jl">ベルト鳴き<small>始動直後のキュルキュル</small></span><span class="jb"><button type="button" data-v="o" aria-label="ベルト鳴き 良い">○</button><button type="button" data-v="t" aria-label="ベルト鳴き 微妙">△</button><button type="button" data-v="x" aria-label="ベルト鳴き 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>始動直後とエアコンONの瞬間にキュルキュル鳴かないか聞く。鳴くならベルト滑りで、交換歴不明なら3本まとめて交換が定番。</p>
+<p><b>聞く：</b>「ベルト類の交換歴はありますか」</p>
+<p><b>基準：</b>○鳴かない △一瞬だけ鳴る ×鳴き続ける</p>
+</details></div>
+<div class="judge" data-j="mount" data-name="エンジンマウント">
+<div class="jhead"><span class="jl">エンジンマウント<small>振動（交換3〜6万円級）</small></span><span class="jb"><button type="button" data-v="o" aria-label="エンジンマウント 良い">○</button><button type="button" data-v="t" aria-label="エンジンマウント 微妙">△</button><button type="button" data-v="x" aria-label="エンジンマウント 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>止まった状態でハンドルやシートに振動が伝わらないか。Dレンジに入れたとき・エアコンONで振動が増えないか。</p>
+<p><b>聞く：</b>「エンジン／ミッションマウントの交換歴はありますか」</p>
+<p><b>基準：</b>○振動小さい △少し気になる ×ブルブル震える</p>
+</details></div>
+<div class="judge" data-j="wiper" data-name="ワイパー・電装小物">
+<div class="jhead"><span class="jl">ワイパー・電装小物<small>リンク摩耗・給油口レバー・エアコンつまみ</small></span><span class="jb"><button type="button" data-v="o" aria-label="ワイパー・電装小物 良い">○</button><button type="button" data-v="t" aria-label="ワイパー・電装小物 微妙">△</button><button type="button" data-v="x" aria-label="ワイパー・電装小物 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>ワイパーを動かしてガタガタしないか（リンク摩耗ですっぽ抜ける持病）。給油口レバー、エアコンのつまみ（割れる持病）、ライト・ウインカー・ホーンも一通り。</p>
+<p><b>聞く：</b>「ワイパーリンクや給油口レバーの不具合はありますか」</p>
+<p><b>基準：</b>○全部正常 △少しガタつく ×動かない／割れている</p>
+</details></div>
+<div class="judge" data-j="water" data-name="雨漏り・ECU水没">
+<div class="jhead"><span class="jl">雨漏り・ECU水没<small>浸水痕・カーペットの湿り</small></span><span class="jb"><button type="button" data-v="o" aria-label="雨漏り・ECU水没 良い">○</button><button type="button" data-v="t" aria-label="雨漏り・ECU水没 微妙">△</button><button type="button" data-v="x" aria-label="雨漏り・ECU水没 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>カーペットやシート下を触って湿っていないか、カビ臭くないか。キーONでリレーのカチカチ音（チャタリング）がないか。ECU水没の実例あり。</p>
+<p><b>聞く：</b>「雨漏りや浸水の歴はありますか」</p>
+<p><b>基準：</b>○乾いている・臭いなし △少し臭う ×湿っている／カチカチ音がする</p>
+</details></div>
+<div class="judge" data-j="clutch" data-name="クラッチ・ミッション">
+<div class="jhead"><span class="jl">クラッチ・ミッション<small>MTならブラケットのたわみ</small></span><span class="jb"><button type="button" data-v="o" aria-label="クラッチ・ミッション 良い">○</button><button type="button" data-v="t" aria-label="クラッチ・ミッション 微妙">△</button><button type="button" data-v="x" aria-label="クラッチ・ミッション 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>MTならクラッチペダルを踏んで、付け根（ブラケット）がたわまないか・ギシギシ鳴らないか。ATなら変速の入りとミッションフルード交換歴。まずATかMTか、ターボかNAかを確認。</p>
+<p><b>聞く：</b>「ATですかMTですか。ターボですか。ミッションフルード（MTならクラッチ）の交換歴はありますか」</p>
+<p><b>基準：</b>○たわみなし・入り良好 △少しギシギシ ×たわむ／入りにくい</p>
+</details></div>
+<div class="judge" data-j="price" data-name="総額・見積書">
+<div class="jhead"><span class="jl">総額・見積書<small>23万円の内訳・押印・振込先</small></span><span class="jb"><button type="button" data-v="o" aria-label="総額・見積書 良い">○</button><button type="button" data-v="t" aria-label="総額・見積書 微妙">△</button><button type="button" data-v="x" aria-label="総額・見積書 悪い">×</button></span></div>
+<details class="jdet"><summary>どう見るか・何を聞くか・基準</summary>
+<p><b>見る：</b>支払総額23万円で合っているか（掲載で28万円表示もあった）。内訳（車両・整備・諸費用・税金）。押印と振込先のある見積書を今日もらえるか。整備付きの範囲と保証なしの範囲も。</p>
+<p><b>聞く：</b>「総額23万円で間違いないですか。内訳を教えてください。押印と振込先のある見積書を今日発行できますか」</p>
+<p><b>基準：</b>○23万円・見積書今日もらえる △総額は合うが見積書は後日 ×総額が違う／見積書出せない</p>
+</details></div>
     </div>
     <p class="note rv" id="judgeSum">まだ判定なし</p>
     <label class="memo rv">メモ<textarea id="judgeMemo" rows="4" placeholder="店の人の話、金額、気になった音など自由に"></textarea></label>
+    <p class="rv" style="margin-top:18px"><button class="btn" id="copyResult" type="button">結果をコピー（判断を仰ぐ用）</button></p>
+    <p class="note rv">全項目の○△×とメモを文章にしてコピーする。MuseやClaudeにそのまま貼って「買っていいと思う？」と聞ける。</p>
   </div>
 </section>
 <style>
 .judges{display:grid;gap:10px}
-.judge{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}
+.judges .judge{display:block;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}
+.judges .judge>div{border:0;padding:0}.jl{flex:1}.jhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jdet{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.jdet summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--red)}
+.jdet p{margin:8px 0;font-size:15px;line-height:1.75}
 .jl{font-weight:700}.jl small{display:block;font-weight:400;color:var(--sub);font-size:13px}
 .jb{display:flex;gap:8px;flex:none}
 .jb button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;transition:transform .25s var(--spring),background .25s,color .25s}
@@ -263,7 +373,17 @@ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 row.querySelectorAll('button').forEach(function(c){c.setAttribute('aria-pressed',st[k]===c.dataset.v?'true':'false')});sum();});});});
 sum();
 var memo=document.getElementById('judgeMemo');try{memo.value=localStorage.getItem('miragino-memo-1222')||''}catch(e){}
-memo.addEventListener('input',function(){try{localStorage.setItem('miragino-memo-1222',memo.value)}catch(e){}});})();
+memo.addEventListener('input',function(){try{localStorage.setItem('miragino-memo-1222',memo.value)}catch(e){}});
+var copyBtn=document.getElementById('copyResult');
+copyBtn.addEventListener('click',function(){
+var mark={o:'○',t:'△',x:'×'};var lines=['ミラジーノ試乗チェック結果（12/22 オートガレージ ティガ）','2003年 ミニライトスペシャル 19.5万km 支払総額23万円（要確認）',''];
+document.querySelectorAll('.judge').forEach(function(row){var k=row.dataset.j;lines.push((mark[st[k]]||'未判定')+' '+row.dataset.name);});
+lines.push('','メモ：'+(memo.value||'（なし）'),'','この結果で買っていいと思う？危ない項目と、買うなら覚悟する修理費も教えて。');
+var text=lines.join('\n');
+function done(){copyBtn.textContent='コピーした';setTimeout(function(){copyBtn.textContent='結果をコピー（判断を仰ぐ用）'},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){copyBtn.textContent='コピーできなかった';}ta.remove();}
+});})();
 </script>
 
 <section>
