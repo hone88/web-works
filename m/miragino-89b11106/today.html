@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>今日の試乗 完全版｜ミラジーノ</title>
+<meta name="description" content="12月22日、大学からJRで防府のオートガレージ ティガへ。行き方・試乗チェック・見積書・帰りまで、タップで消し込める1枚。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161414);--ink:light-dark(#1d1b1a,#f3efea);--sub:light-dark(#5a5551,#b9b1a9);--red:light-dark(#d8432f,#e8604c);--on-red:#fff;--soft:light-dark(#fff1d6,#2b241a);--line:light-dark(#e6e0d9,#38322e);--card:light-dark(#faf8f5,#201d1b);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.25;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.w{width:min(1040px,100% - 32px);margin-inline:auto}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem);margin-bottom:8px}
+.lead{color:var(--sub);margin:0 0 20px}
+a{color:inherit}
+.note{font-size:14px;color:var(--sub)}
+.tbd{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);color:light-dark(#7a5a1e,#e8c98a);border-radius:6px;padding:0 7px;vertical-align:2px}
+.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.prog{position:fixed;inset:0 0 auto;height:4px;z-index:20;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+.pagetabs{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.pagetabs .w{display:flex;gap:8px;padding:10px 0}
+.pagetabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--card);border:1px solid var(--line);transition:transform .25s var(--spring),background .25s}
+.pagetabs a:active{transform:scale(.97)}
+.pagetabs a[aria-current]{background:var(--red);color:var(--on-red);border-color:var(--red)}
+.top{background:var(--red);color:var(--on-red);padding:36px 0 0;overflow:hidden;position:relative}
+.top small{font-size:15px;font-weight:700;opacity:.92}
+.top h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);margin:8px 0 12px}
+.top h1 span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:up .8s var(--spring) forwards;animation-delay:calc(.1s + var(--i)*.05s)}
+@keyframes up{to{opacity:1;transform:none}}
+.top p{margin:0;max-width:42em}
+.goal{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 4px}
+.goal div{background:rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(18px);animation:up .7s var(--ease) forwards;animation-delay:calc(.7s + var(--i)*.12s)}
+.goal b{display:block;font-size:14px;opacity:.9}
+.goal strong{font-family:"Zen Maru Gothic",sans-serif;font-size:1.25rem;line-height:1.35}
+.road{position:relative;height:84px;margin-top:18px}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:20px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 36px,transparent 36px 64px);animation:lane 1.2s linear infinite}
+@keyframes lane{to{background-position:-64px 0}}
+.car{position:absolute;bottom:20px;left:-140px;width:118px;animation:drive 2.6s var(--ease) .4s forwards}
+@keyframes drive{to{left:calc(50% - 59px)}}
+.car .bd{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.car .wh{transform-box:fill-box;transform-origin:center;animation:spin .5s linear 6}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.goal{grid-template-columns:1fr}}
+.count{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+.count strong{font-family:"Zen Maru Gothic",sans-serif;font-size:2.6rem;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px;transform-origin:0 50%;transform:scaleX(0);transition:transform .6s var(--ease)}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chk label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer;transition:transform .25s var(--spring),opacity .3s}
+.chk label:active{transform:scale(.985)}
+.chk input{flex:none;width:26px;height:26px;margin:4px 0 0;accent-color:var(--red)}
+.chk .t{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk .x{flex:1}
+.chk .x small{display:block;color:var(--sub);font-size:14px;line-height:1.6}
+.chk input:checked ~ .x{opacity:.45;text-decoration:line-through}
+.chk input:checked ~ .t{opacity:.45}
+.route{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.route li{display:grid;grid-template-columns:92px 28px 1fr;gap:6px;position:relative;padding:10px 0}
+.route .tm{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;text-align:right}
+.route .dot{width:16px;height:16px;border-radius:50%;background:var(--red);margin:8px auto 0;position:relative;z-index:1}
+.route li::before{content:"";position:absolute;left:calc(92px + 6px + 13px);top:30px;bottom:-14px;width:3px;background:var(--line)}
+.route li:last-child::before{display:none}
+.route .what b{font-size:1.05rem}
+.route .what small{display:block;color:var(--sub);font-size:14px}
+.warn{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:18px}
+.warn b{color:var(--red)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .35s var(--spring),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:4px 0}
+.copybox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.copybox pre{white-space:pre-wrap;font:16px/1.8 "Zen Kaku Gothic New",sans-serif;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:var(--red);color:var(--on-red);font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s var(--spring)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.judge{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.judge{grid-template-columns:1fr}}
+.judge div{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.judge .go{background:var(--soft)}
+.judge h3{margin-bottom:6px}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.top h1 span,.goal div{opacity:1;transform:none}.car{left:calc(50% - 59px)}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="pagetabs" aria-label="ページ切り替え">
+  <div class="w">
+    <a href="./">お父さんへの相談</a>
+    <a href="./today.html" aria-current="page">今日の試乗</a>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="w">
+    <small>12月22日（火）／ ゆうき用</small>
+    <h1 id="ttl">今日、ミラジーノに<br>乗りに行く。</h1>
+    <p>大学の授業が終わったら、全部JRで防府へ。試乗して、押印のある見積書をもらって、夜にローンの本審査を登録する。それが今日のゴール。</p>
+    <div class="goal">
+      <div style="--i:0"><b>出発</b><strong>14:55 授業終わり</strong></div>
+      <div style="--i:1"><b>店に着く</b><strong>18:15ごろ（徒歩）</strong></div>
+      <div style="--i:2"><b>持ち帰るもの</b><strong>押印のある見積書</strong></div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true">
+    <svg class="car" viewBox="0 0 128 64">
+      <g class="bd">
+        <path d="M10 44 Q8 30 22 28 L34 14 Q38 9 46 9 L82 9 Q90 9 94 15 L104 28 Q120 30 120 44 Z" fill="#fff"/>
+        <path d="M40 15 L50 15 L50 28 L30 28 Z M56 15 L84 15 Q88 15 90 19 L96 28 L56 28 Z" fill="#d8432f" opacity=".35"/>
+        <circle cx="114" cy="36" r="4.5" fill="#ffe7a3"/>
+      </g>
+      <g class="wh"><circle cx="32" cy="46" r="10" fill="#1d1b1a"/><circle cx="32" cy="46" r="4" fill="#ddd"/><rect x="31" y="37" width="2" height="6" fill="#ddd"/></g>
+      <g class="wh"><circle cx="98" cy="46" r="10" fill="#1d1b1a"/><circle cx="98" cy="46" r="4" fill="#ddd"/><rect x="97" y="37" width="2" height="6" fill="#ddd"/></g>
+    </svg>
+  </div>
+</header>
+
+<section>
+  <div class="w">
+    <h2 class="rv">今日のチェックリスト</h2>
+    <p class="lead rv">タップで消し込める。閉じても残る。</p>
+    <p class="count rv"><strong id="done">0</strong><span id="total">/ 0 完了</span></p>
+    <div class="bar rv"><i id="bar"></i></div>
+    <ul class="chk" id="chk">
+      <li><label><input type="checkbox" data-k="call"><span class="t">昼まで</span><span class="x">店に電話する<small>見積書を今日もらえるか・押印と振込先の記載・総額23万円の確認。文面は下にある</small></span></label></li>
+      <li><label><input type="checkbox" data-k="licence"><span class="t">持ち物</span><span class="x">運転免許証<small>夜のローン登録で表と裏の写真がいる。スマホの充電も</small></span></label></li>
+      <li><label><input type="checkbox" data-k="bus"><span class="t">15:05</span><span class="x">スクールバスで五日市駅へ<small>大学Nexus21前 15:05発 → 五日市駅南口 15:20着。利用券がいる（1回100円）</small></span></label></li>
+      <li><label><input type="checkbox" data-k="train1"><span class="t">15:30</span><span class="x">五日市駅から岩国行きに乗る<small>普通・岩国行き。IC運賃1,980円（防府まで）</small></span></label></li>
+      <li><label><input type="checkbox" data-k="transfer"><span class="t">16:04</span><span class="x">岩国で乗り換え（1分）<small>16:04着 → 16:05発・下関行き。降りたらすぐ向かいの列車へ</small></span></label></li>
+      <li><label><input type="checkbox" data-k="train2"><span class="t">17:55</span><span class="x">防府駅に着く<small>ここから店まで徒歩約19分</small></span></label></li>
+      <li><label><input type="checkbox" data-k="walk"><span class="t">18:15</span><span class="x">店に着く<small>オートガレージ ティガ（防府市三田尻2-11-17）。18時の約束より少し遅れるので、電話で先に伝えておく</small></span></label></li>
+      <li><label><input type="checkbox" data-k="drive"><span class="t">試乗</span><span class="x">試乗チェックをする<small>下の「試乗で見ること」を開きながら</small></span></label></li>
+      <li><label><input type="checkbox" data-k="estimate"><span class="t">見積書</span><span class="x">押印のある見積書をもらう<small>振込先の記載・総額・内訳を確認して、その場で写真を撮る</small></span></label></li>
+      <li><label><input type="checkbox" data-k="back"><span class="t">帰り</span><span class="x">防府駅から電車に乗る<small>18:57発 → 五日市21:33着。次は19:35発 → 22:07着</small></span></label></li>
+      <li><label><input type="checkbox" data-k="mute"><span class="t">20:00</span><span class="x">事務局分科会にミュート参加<small>電車の中。コメントで対応する</small></span></label></li>
+      <li><label><input type="checkbox" data-k="loan"><span class="t">夜</span><span class="x">ローン本審査に書類を登録<small>免許証の表・裏と見積書をアップロード。送信前に内容を確認する</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">行き方</h2>
+    <p class="lead rv">全部JRの普通列車。乗り換えは岩国の1回だけ。</p>
+    <ol class="route">
+      <li class="rv"><span class="tm">14:55</span><span class="dot"></span><span class="what"><b>授業終わり（運動処方論）</b><small>そのままバス乗り場へ</small></span></li>
+      <li class="rv"><span class="tm">15:05</span><span class="dot"></span><span class="what"><b>スクールバス Nexus21前 → 五日市駅南口</b><small>15分で15:20着。利用券がいる（1回100円）。今日は通常便</small></span></li>
+      <li class="rv"><span class="tm">15:30</span><span class="dot"></span><span class="what"><b>五日市駅 → 岩国駅</b><small>JR山陽本線・普通 岩国行き。34分</small></span></li>
+      <li class="rv"><span class="tm">16:05</span><span class="dot"></span><span class="what"><b>岩国駅で乗り換え → 防府駅</b><small>16:04着・16:05発の1分乗り換え。下関行きに乗る。1時間50分</small></span></li>
+      <li class="rv"><span class="tm">17:55</span><span class="dot"></span><span class="what"><b>防府駅に着く</b><small>運賃はICで1,980円</small></span></li>
+      <li class="rv"><span class="tm">18:15</span><span class="dot"></span><span class="what"><b>徒歩約19分で店に着く</b><small>オートガレージ ティガ／防府市三田尻2-11-17／営業9:00〜20:00・年中無休</small></span></li>
+    </ol>
+    <div class="warn rv">
+      <b>乗り遅れたら。</b>五日市15:46発だと防府18:25着で、店は18:45ごろ。試乗と見積書の時間が短くなる。15:30発を逃さないこと。岩国の乗り換え1分も、降りる前に荷物をまとめておく。
+    </div>
+    <p class="note rv" style="margin-top:14px">時刻は12月22日の駅探の表示で確認したもの。バスに乗れないときは徒歩約33分で五日市駅まで行けるが、その場合は15:30発に間に合わない。</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">試乗で見ること</h2>
+    <p class="lead rv">2003年・ミニライトスペシャル・19.5万km。距離より「整備されてきたか」と「錆」を見る。</p>
+    <div class="cards">
+      <div class="card rv"><h3>まず確認</h3><ul>
+        <li>実在庫があるか。支払総額23万円で間違いないか（掲載で28万円表示もあった）<span class="tbd">※仮</span></li>
+        <li>内訳（車両・整備・諸費用・税金）</li>
+        <li>車検2028年3月までか。自賠責の残り</li>
+        <li>修復歴なし・事故・水没歴</li>
+        <li>整備付きの範囲と、保証なしの範囲</li>
+      </ul></div>
+      <div class="card rv"><h3>下回りと錆</h3><ul>
+        <li>フレーム・サイドシル・ホイールハウスの錆と腐食</li>
+        <li>リフトに上げて見せてもらえるか聞く</li>
+        <li>ルーフ・ボンネットのクリア剥げ（塗装だけで10万円級）</li>
+      </ul></div>
+      <div class="card rv"><h3>エンジンまわり</h3><ul>
+        <li>タイミングベルト＋ウォーターポンプの交換歴（いつ・何kmで）。記録簿</li>
+        <li>オイル漏れの有無と場所</li>
+        <li>冷却系（ラジエーター・ホース・冷却水）とオーバーヒート歴</li>
+        <li>オルタネーター・セルモーター・コイル・プラグの交換歴</li>
+        <li>OCV・O2センサーの交換歴、エンジンランプの点灯歴</li>
+      </ul></div>
+      <div class="card rv"><h3>走って確かめる</h3><ul>
+        <li>冷間始動の掛かり、白煙が出ないか</li>
+        <li>温まってからのアイドリングが安定しているか</li>
+        <li>アクセル時のカラカラ音、ベルト鳴き</li>
+        <li>ブレーキの効き</li>
+        <li>窓の開閉、給油口レバー、エアコンのつまみ（持病で割れる）</li>
+      </ul></div>
+      <div class="card rv"><h3>足回りと消耗品</h3><ul>
+        <li>ドライブシャフトブーツ・ラックブーツ・ハブベアリング・ショック</li>
+        <li>エンジン／ミッションマウントの振動（交換3〜6万円級）</li>
+        <li>タイヤ・バッテリー・ブレーキパッドの残り</li>
+        <li>ATかMTか、ターボかNAか</li>
+      </ul></div>
+      <div class="card rv"><h3>買う段取り</h3><ul>
+        <li>押印のある見積書（振込先の記載つき）を今日もらえるか</li>
+        <li>ローン実行日に店へ振込でいいか。手付・頭金はいるか</li>
+        <li>手続き中に車を確保してもらえるか、いつまでか</li>
+        <li>名義変更・ナンバー取得は店の代行か。必要書類</li>
+        <li>納車は自走か陸送か。陸送なら費用</li>
+      </ul></div>
+    </div>
+    <div class="judge" style="margin-top:14px">
+      <div class="go rv"><h3>進める価値あり</h3><p style="margin:0">タイミングベルト交換済み＋錆なし＋オイル漏れ軽微。</p></div>
+      <div class="rv"><h3>割高になり得る</h3><p style="margin:0">交換歴不明＋錆あり＋オイル漏れの場所不明。23万円で終わりではなく、当面の整備費（数万〜15万円級）を覚悟して直しながら乗る車。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">連絡文面</h2>
+    <p class="lead rv">コピーしてそのまま使える。</p>
+    <h3 class="rv">店への電話（昼まで）</h3>
+    <div class="copybox rv">
+      <pre id="txt-shop">お世話になります。今日18時ごろにミラジーノの試乗で伺う予定の戸石川です。
+大学の授業終わりにJRで向かうため、防府駅に17時55分に着いて、徒歩で18時15分ごろの到着になりそうです。少し遅れてしまいますが大丈夫でしょうか。
+あと、銀行のマイカーローンの本審査で、押印のある見積書（振込先の記載があるもの）が必要なのですが、今日その場で発行していただくことはできますか。支払総額23万円という認識で合っているかも、合わせて確認させてください。</pre>
+      <button class="btn" data-copy="txt-shop">文面をコピー</button>
+      <a class="btn ghost" href="tel:0835212585">0835-21-2585 に電話</a>
+    </div>
+    <h3 class="rv" style="margin-top:28px">事務局分科会（20:00）への連絡</h3>
+    <div class="copybox rv">
+      <pre id="txt-jimu">今日20時からの事務局分科会、移動中のためオンラインでミュート参加させてください。発言はコメントで対応します。よろしくお願いします。</pre>
+      <button class="btn" data-copy="txt-jimu">文面をコピー</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">帰りと夜</h2>
+    <p class="lead rv">帰りもJR。20時の分科会は電車の中でミュート参加。</p>
+    <ol class="route">
+      <li class="rv"><span class="tm">18:57</span><span class="dot"></span><span class="what"><b>防府駅 → 岩国駅</b><small>普通 岩国行き。店からは徒歩19分なので、18:35ごろには店を出る</small></span></li>
+      <li class="rv"><span class="tm">21:00</span><span class="dot"></span><span class="what"><b>岩国で乗り換え → 五日市駅</b><small>20:49着・21:00発。五日市21:33着</small></span></li>
+      <li class="rv"><span class="tm">19:35</span><span class="dot"></span><span class="what"><b>次の便は防府19:35発 → 五日市22:07着</b><small>岩国の乗り換え1分。22時の統括meetは電車の中になる</small></span></li>
+      <li class="rv"><span class="tm">夜</span><span class="dot"></span><span class="what"><b>ローン本審査に書類を登録</b><small>免許証の表・裏と、押印のある見積書をアップロード。ファイルは4MBまで・jpg/png。送信前に内容を一緒に確認する</small></span></li>
+    </ol>
+    <div class="warn rv">
+      <b>見積書の写真は店で撮る。</b>帰ってから「写りが悪い」で止まらないよう、押印と振込先と総額が読める写真をその場で確認する。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <p>戸石川悠喜用。時刻・運賃は12月22日に駅探と大学公式で確認。店の情報はグーネットの掲載より。総額23万円は電話で確認するまで<span class="tbd">※仮</span>。</p>
+    <p><a href="./">お父さんへの相談ページへ</a></p>
+  </div>
+</footer>
+
+<script>
+const ttl=document.getElementById('ttl');
+ttl.innerHTML=ttl.innerHTML.split(/(<br>)/).map(part=>part==='<br>'?part:[...part].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+const boxes=[...document.querySelectorAll('#chk input')];
+const KEY='miragino-today-1222';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.addEventListener('change',()=>{saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}render()})});
+function render(){const n=boxes.filter(b=>b.checked).length;document.getElementById('done').textContent=n;document.getElementById('total').textContent=`/ ${boxes.length} 完了`;document.getElementById('bar').style.transform=`scaleX(${boxes.length?n/boxes.length:0})`}
+render();
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const text=document.getElementById(btn.dataset.copy).textContent.trim();
+  try{await navigator.clipboard.writeText(text);btn.textContent='コピーした'}catch(e){btn.textContent='コピーできなかった'}
+  setTimeout(()=>btn.textContent='文面をコピー',1800);
+}));
+</script>
+</body>
+</html>
