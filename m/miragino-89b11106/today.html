@@ -225,6 +225,44 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--sub);fon
 
 <section>
   <div class="w">
+    <h2 class="rv">試乗の判定</h2>
+    <p class="rv">店先でタップするだけ。○良い △微妙 ×悪い。自動で保存される。</p>
+    <div class="judges">
+<div class="judge" data-j="cool"><span class="jl">冷却系<small>気泡・冷却水の色・オーバーヒート歴</small></span><span class="jb"><button type="button" data-v="o" aria-label="冷却系 良い">○</button><button type="button" data-v="t" aria-label="冷却系 微妙">△</button><button type="button" data-v="x" aria-label="冷却系 悪い">×</button></span></div>
+<div class="judge" data-j="oil"><span class="jl">オイル漏れ<small>場所と量。クランクシール側は重い</small></span><span class="jb"><button type="button" data-v="o" aria-label="オイル漏れ 良い">○</button><button type="button" data-v="t" aria-label="オイル漏れ 微妙">△</button><button type="button" data-v="x" aria-label="オイル漏れ 悪い">×</button></span></div>
+<div class="judge" data-j="alt"><span class="jl">オルタネーター<small>シャリシャリ音</small></span><span class="jb"><button type="button" data-v="o" aria-label="オルタネーター 良い">○</button><button type="button" data-v="t" aria-label="オルタネーター 微妙">△</button><button type="button" data-v="x" aria-label="オルタネーター 悪い">×</button></span></div>
+<div class="judge" data-j="pw"><span class="jl">パワーウィンドウ<small>動作の力強さ</small></span><span class="jb"><button type="button" data-v="o" aria-label="パワーウィンドウ 良い">○</button><button type="button" data-v="t" aria-label="パワーウィンドウ 微妙">△</button><button type="button" data-v="x" aria-label="パワーウィンドウ 悪い">×</button></span></div>
+<div class="judge" data-j="cell"><span class="jl">セル始動<small>始動の勢い</small></span><span class="jb"><button type="button" data-v="o" aria-label="セル始動 良い">○</button><button type="button" data-v="t" aria-label="セル始動 微妙">△</button><button type="button" data-v="x" aria-label="セル始動 悪い">×</button></span></div>
+<div class="judge" data-j="record"><span class="jl">整備記録簿<small>タイミングベルト等の交換歴</small></span><span class="jb"><button type="button" data-v="o" aria-label="整備記録簿 良い">○</button><button type="button" data-v="t" aria-label="整備記録簿 微妙">△</button><button type="button" data-v="x" aria-label="整備記録簿 悪い">×</button></span></div>
+<div class="judge" data-j="rust"><span class="jl">錆・外装<small>クリア剥げ含む</small></span><span class="jb"><button type="button" data-v="o" aria-label="錆・外装 良い">○</button><button type="button" data-v="t" aria-label="錆・外装 微妙">△</button><button type="button" data-v="x" aria-label="錆・外装 悪い">×</button></span></div>
+<div class="judge" data-j="drive2"><span class="jl">走行フィール<small>異音・変速・ブレーキ</small></span><span class="jb"><button type="button" data-v="o" aria-label="走行フィール 良い">○</button><button type="button" data-v="t" aria-label="走行フィール 微妙">△</button><button type="button" data-v="x" aria-label="走行フィール 悪い">×</button></span></div>
+    </div>
+    <p class="note rv" id="judgeSum">まだ判定なし</p>
+  </div>
+</section>
+<style>
+.judges{display:grid;gap:10px}
+.judge{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}
+.jl{font-weight:700}.jl small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.jb{display:flex;gap:8px;flex:none}
+.jb button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;transition:transform .25s var(--spring),background .25s,color .25s}
+.jb button:active{transform:scale(.9)}
+.jb button[aria-pressed=true]{background:var(--red);color:var(--on-red);border-color:var(--red)}
+</style>
+<script>
+(function(){var KEY='miragino-judge-1222';var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function sum(){var o=0,t2=0,x=0;Object.keys(st).forEach(function(k){if(st[k]==='o')o++;else if(st[k]==='t')t2++;else if(st[k]==='x')x++});
+document.getElementById('judgeSum').textContent=(o+t2+x)?('判定 ○'+o+' △'+t2+' ×'+x+(x?'　×がある項目は店に理由と修理費を聞く':'　')):'まだ判定なし';}
+document.querySelectorAll('.judge').forEach(function(row){var k=row.dataset.j;
+row.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',st[k]===b.dataset.v?'true':'false');
+b.addEventListener('click',function(){st[k]=st[k]===b.dataset.v?undefined:b.dataset.v;if(!st[k])delete st[k];
+try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+row.querySelectorAll('button').forEach(function(c){c.setAttribute('aria-pressed',st[k]===c.dataset.v?'true':'false')});sum();});});});
+sum();})();
+</script>
+
+<section>
+  <div class="w">
     <h2 class="rv">連絡文面</h2>
     <p class="lead rv">コピーしてそのまま使える。</p>
     <h3 class="rv">店への電話（昼まで）</h3>
