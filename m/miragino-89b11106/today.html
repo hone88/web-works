@@ -238,6 +238,7 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--sub);fon
 <div class="judge" data-j="drive2"><span class="jl">走行フィール<small>異音・変速・ブレーキ</small></span><span class="jb"><button type="button" data-v="o" aria-label="走行フィール 良い">○</button><button type="button" data-v="t" aria-label="走行フィール 微妙">△</button><button type="button" data-v="x" aria-label="走行フィール 悪い">×</button></span></div>
     </div>
     <p class="note rv" id="judgeSum">まだ判定なし</p>
+    <label class="memo rv">メモ<textarea id="judgeMemo" rows="4" placeholder="店の人の話、金額、気になった音など自由に"></textarea></label>
   </div>
 </section>
 <style>
@@ -248,6 +249,8 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--sub);fon
 .jb button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;transition:transform .25s var(--spring),background .25s,color .25s}
 .jb button:active{transform:scale(.9)}
 .jb button[aria-pressed=true]{background:var(--red);color:var(--on-red);border-color:var(--red)}
+.memo{display:block;margin-top:16px;font-weight:700}
+.memo textarea{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);color:var(--ink);font:16px/1.7 inherit;box-sizing:border-box}
 </style>
 <script>
 (function(){var KEY='miragino-judge-1222';var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -258,7 +261,9 @@ row.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed'
 b.addEventListener('click',function(){st[k]=st[k]===b.dataset.v?undefined:b.dataset.v;if(!st[k])delete st[k];
 try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 row.querySelectorAll('button').forEach(function(c){c.setAttribute('aria-pressed',st[k]===c.dataset.v?'true':'false')});sum();});});});
-sum();})();
+sum();
+var memo=document.getElementById('judgeMemo');try{memo.value=localStorage.getItem('miragino-memo-1222')||''}catch(e){}
+memo.addEventListener('input',function(){try{localStorage.setItem('miragino-memo-1222',memo.value)}catch(e){}});})();
 </script>
 
 <section>
