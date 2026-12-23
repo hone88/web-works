@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ミラジーノ購入の相談</title>
-<meta name="claude:search" content="中古の軽自動車を買うための、家族への相談ページ。車の情報、お金の段取り、家族にお願いしたい3つのこと（任意保険・駐車場づくり・ローンの保証人）、自分でやること、納車までの手順を1枚にまとめている。車が走って入ってくるアニメーション、保険の2案の切り替え、駐車スペースに車が入る図、チェックリスト、進む手順表つき。">
+<meta name="claude:search" content="中古の軽自動車を買うための、家族への相談ページ。車の情報、お金の段取り、家族にお願いしたい3つのこと（任意保険・駐車場づくり・ローンの保証人）、自分でやること、納車までの手順を1枚にまとめている。見積書の内訳、車の状態、車が走って入ってくるアニメーション、駐車スペースに車が入る図、チェックリスト、進む手順表つき。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -62,26 +62,13 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){.car{left:calc(50% - 64px)}.top h1 span,.asks li,.facts{opacity:1;transform:none}}
 </style>
 <div class="prog" id="prog"></div>
-<style>
-.pagetabs{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
-.pagetabs .w{display:flex;gap:8px;padding:10px 0}
-.pagetabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--card);border:1px solid var(--line);transition:transform .25s var(--spring),background .25s}
-.pagetabs a:active{transform:scale(.97)}
-.pagetabs a[aria-current]{background:var(--red);color:var(--on-red);border-color:var(--red)}
-</style>
-<nav class="pagetabs" aria-label="ページ切り替え">
-  <div class="w">
-    <a href="./" aria-current="page">お父さんへの相談</a>
-    <a href="./today.html">今日の試乗</a>
-  </div>
-</nav>
 
 <header class="top">
   <div class="w">
     <div>
       <small>お父さんへ ／ ゆうきより</small>
       <h1 id="ttl">ミラジーノを買いたい。<br>お願いが3つあります。</h1>
-      <p>車のお金（23万円）は、自分名義のローンで払います。増える保険料も自分で払います。そのうえで、自分ではできないことをお願いしたいです。</p>
+      <p>車のお金（支払総額28万円）は、自分名義のローンで払います。増える保険料も自分で払います。そのうえで、自分ではできないことをお願いしたいです。</p>
       <ol class="asks">
         <li style="--i:0"><a href="#ask1"><b>1</b>任意保険の等級引継ぎの手続き（契約者しか手続きできないため）</a></li>
         <li style="--i:1"><a href="#ask2"><b>2</b>家の敷地に駐車場をつくる相談</a></li>
@@ -91,9 +78,9 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
     <div class="facts" aria-label="買いたい車の概要">
       <div><span>車</span><strong>ダイハツ ミラジーノ<br>ミニライトスペシャル</strong></div>
       <div><span>年式</span><strong>2003年</strong></div>
-      <div class="big"><span>値段</span><strong><b id="price">23</b>万円</strong></div>
+      <div class="big"><span>支払総額</span><strong><b id="price">28</b>万円</strong></div>
       <div><span>払い方</span><strong>広島銀行のマイカーローン<br>（自分名義・2年）</strong></div>
-      <div><span>試乗</span><strong>12月22日 <em id="left" style="font-style:normal;color:#d8432f;font-size:15px"></em></strong></div>
+      <div><span>実車確認</span><strong>12月22日 済み</strong></div>
       <div><span>お店</span><strong>オートガレージ ティガ（防府）</strong></div>
       <div><span>車の情報</span><strong><a href="https://www.goo-net.com/usedcar/spread/goo/17/700100192930260219003.html">グーネットの掲載ページ</a></strong></div>
     </div>
@@ -128,10 +115,50 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   <div class="w">
     <h2 class="rv">いま決まっていること</h2>
     <div class="now">
-      <div class="rv" style="--d:0s"><b>車</b><p>2003年 ミラジーノ<br>23万円</p><span class="st wait">12/22に試乗して決める</span></div>
-      <div class="rv" style="--d:.08s"><b>ローン</b><p>広島銀行・承認金額23万円<br>金利2.25〜4.45%・2年・毎月27日返済</p><span class="st ok">仮審査 承認</span> <span class="st wait">本審査は書類登録待ち</span></div>
-      <div class="rv" style="--d:.16s"><b>保険</b><p>お父さんの等級を<br>引き継げることが確認できました</p><span class="st">12/21更新</span></div>
+      <div class="rv" style="--d:0s"><b>車</b><p>2003年 ミラジーノ<br>支払総額28万円</p><span class="st ok">12/22 実車確認・見積書で確定</span></div>
+      <div class="rv" style="--d:.08s"><b>ローン</b><p>広島銀行・承認金額23万円<br>金利2.25〜4.45%・2年・毎月27日返済</p><span class="st ok">仮審査 承認</span> <span class="st wait">28万円へ増額を確認中</span></div>
+      <div class="rv" style="--d:.16s"><b>保険</b><p>お父さんの等級を<br>引き継げることが確認できました</p><span class="st">保険料の見積もりはこれから</span></div>
       <div class="rv" style="--d:.24s"><b>駐車場</b><p>家の敷地の中に<br>つくる前提（駐車場代なし）</p><span class="st">相談したい</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.est{display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.est table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.est td{padding:9px 16px;border-bottom:1px solid var(--line)}
+.est td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.est tr.sub td{background:var(--soft);font-weight:700}
+.est tr.all td{background:var(--red);color:var(--on-red);font-weight:700;font-size:1.1rem;border:0}
+.est ul{margin:0;padding-left:1.2em}.est li{margin:6px 0}
+@media (max-width:820px){.est{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="w">
+    <h2 class="rv">見積書の内訳（12/22）</h2>
+    <div class="est">
+      <table class="rv">
+        <tr><td>車両本体</td><td>200,000円</td></tr>
+        <tr><td>値引</td><td>−7,070円</td></tr>
+        <tr><td>納車整備一式</td><td>16,500円</td></tr>
+        <tr><td>社外ナビ取り付け一式</td><td>40,000円</td></tr>
+        <tr class="sub"><td>車両価格</td><td>249,430円</td></tr>
+        <tr><td>リサイクル預託金</td><td>8,570円</td></tr>
+        <tr><td>検査登録手続代行費用</td><td>11,000円</td></tr>
+        <tr><td>県外登録費用（広島ナンバーにする分）</td><td>11,000円</td></tr>
+        <tr class="sub"><td>諸費用</td><td>30,570円</td></tr>
+        <tr class="all"><td>支払総額</td><td>280,000円</td></tr>
+      </table>
+      <div class="ill rv" style="--d:.1s">
+        <h3>見積書のポイント</h3>
+        <ul>
+          <li>お店の押印と振込先が入った正式な見積書。追加費用はなし</li>
+          <li>車検が2028年3月まで残っているので、重量税・自賠責は今回かからない</li>
+          <li>名義変更とナンバー登録はお店がやってくれる（手続き代行費用に入っている）</li>
+          <li>見積書に入っていないのは、毎年4月の軽自動車税と任意保険料（どちらも自分で払う）</li>
+          <li>保証はなし</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -163,10 +190,10 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
         <div style="font-weight:700">保険を入れずに</div>
         <div class="num">月 約<span id="sum">0</span>円</div>
         <div class="gauge" aria-hidden="true"><i id="g1"></i><em id="g2"></em></div>
-        <p>車に使えるのは月3万円まで。<strong>保険代が月8,400円以内なら収まります。</strong>12/21に、お父さんの保険の等級を引き継げることが確認できました。手続きには車検証が必要です。</p>
+        <p>車に使えるのは月3万円まで。<strong>保険代が月6,400円以内なら収まります。</strong>お父さんの保険の等級を引き継げるので、新しく入るより安くできる見込みです。</p>
       </div>
     </div>
-    <p class="note rv" style="margin-top:14px">ローンは仮審査で承認金額23万円・金利2.25〜4.45%と出て、月9,810〜10,034円（ボーナス払いなし・毎月27日返済）。余裕のある月は繰上返済して早めに終わらせる予定です。ガソリンは月500km・1Lで15km・1L 165円で計算した目安。軽自動車税は登録から13年を過ぎた軽自動車の金額（年12,900円）を月にならしたもの。駐車場づくりのお金（最初の1回だけ）も自分で払います。古い車なので、車検のときに修理が見つかると車検代が高くなるかもしれません。積立で足りない分は、バイト代が多い月にまとめて足します。</p>
+    <p class="note rv" style="margin-top:14px">ローンは28万円を2年で借りた場合の計算で、金利2.25〜4.45%なら月約11,900〜12,200円（ボーナス払いなし・毎月27日返済）。仮審査の承認は23万円なので、28万円に増やせるか広島銀行に確認中です。余裕のある月は繰上返済して早めに終わらせる予定です。ガソリンは月500km・1Lで15km・1L 165円で計算した目安。軽自動車税は登録から13年を過ぎた軽自動車の金額（年12,900円）を月にならしたもの。駐車場づくりのお金（最初の1回だけ）も自分で払います。古い車なので、車検のときに修理が見つかると車検代が高くなるかもしれません。積立で足りない分は、バイト代が多い月にまとめて足します。</p>
   </div>
 </section>
 
@@ -188,33 +215,18 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </style>
 <section>
   <div class="w">
-    <h2 class="rv">古いミラジーノで気をつけること</h2>
-    <p class="rv"><strong>走行19.5万kmそのものは、大きな問題ではありません。</strong>大事なのは、ちゃんと整備されてきたかと、錆です。この車によくある故障（持病）を調べました。</p>
+    <h2 class="rv">車の状態（12/22にお店で聞いたこと）</h2>
     <div class="ills">
-      <div class="ill rv"><h3>オイル漏れ</h3><p>よくある故障。エンジンの後ろ側からだと、エンジンを下ろすほどの大きな修理になる。</p></div>
-      <div class="ill rv" style="--d:.06s"><h3>電気まわり</h3><p>発電機（オルタネーター）の故障で走れなくなる例や、セルモーターが13万kmくらいで壊れる例がある。</p></div>
-      <div class="ill rv" style="--d:.12s"><h3>アイドリング・警告ランプ</h3><p>部品（OCV）の故障でアイドリングが不安定に。センサーの故障でエンジンランプがつくことも。</p></div>
-      <div class="ill rv" style="--d:.18s"><h3>冷却系（いちばん大事）</h3><p>一度オーバーヒートすると、エンジンが壊れることがある。水まわりの整備が命綱。</p></div>
-      <div class="ill rv" style="--d:.24s"><h3>小さな部品の割れ</h3><p>給油口のワイヤー、パワーウィンドウのスイッチ、エアコンのつまみが割れやすい。</p></div>
-      <div class="ill rv" style="--d:.3s"><h3>屋根の塗装</h3><p>表面のクリアがはがれやすい。塗り直すと10万円くらい。</p></div>
+      <div class="ill rv"><h3>基本</h3><p>走行19.5万km・修復歴なし・4AT・FF・5ドア。車検は2028年3月29日まで。</p></div>
+      <div class="ill rv" style="--d:.06s"><h3>交換・整備済み</h3><p>バッテリー新品交換済み。ラジエーター交換済み。タイミングベルトは2回目の交換済み（18万kmごろ）。</p></div>
+      <div class="ill rv" style="--d:.12s"><h3>エンジンまわり</h3><p>オイル漏れなし。オルタネーター（発電機）は異常音なし（交換したかは不明）。燃費は1Lで15km以上（お店の目安）。</p></div>
+      <div class="ill rv" style="--d:.18s"><h3>納車まで・その他</h3><p>納車前にもう一度点検・整備してくれる。ナビ交換でBluetoothとバックモニターが使える。純正の革シートは破れやすく、カバーは全部で3万円前後。</p></div>
     </div>
+    <div class="big2 rv">まだ確認できていないこと：ウォーターポンプ・電動ファン・エンジンマウント・ワイパー・エアコンのコンプレッサー・錆の程度、納車前の整備で不具合が見つかったときに無料で直してもらえる範囲、整備記録簿があるか。契約前にお店に聞きます。</div>
+    <h3 class="rv" style="margin-top:32px;font-size:1.3rem">古い車なので、修理代も考えておきます</h3>
+    <p class="rv" style="margin:8px 0 0">走行距離より、整備されてきたかが大事な車です。オーナーの実例で多い修理と、だいたいの金額です。</p>
     <div class="cost rv" id="cost" aria-label="修理代の目安"></div>
-    <p class="big2 rv">「23万円＋しばらくの整備代」を覚悟して、直しながら乗る車。だから試乗では、錆・タイミングベルト・オイル漏れ・冷却系・整備記録簿の5つを一番に確かめます。</p>
-    <p class="note rv">ネットの持ち主の声や整備の情報をまとめた目安です。実際の状態と金額は、試乗の日にお店に聞きます。</p>
-  </div>
-</section>
-
-<section>
-  <div class="w">
-    <h2 class="rv">買ったあとのお金の現実</h2>
-    <p class="rv">オーナー同士の情報交換（184人）で出ていた実例です。相場より安い車は、購入後に直すところが出る前提で考えます。修理費が車の値段を超えた人も複数います。</p>
-    <div class="ills">
-      <div class="ill rv"><h3>エンジン載せ替え</h3><p>見積もり30万円の実例。リビルドエンジン自体が15〜17万円くらいからで、部品の数も減っています。</p></div>
-      <div class="ill rv" style="--d:.06s"><h3>屋根の塗り直し</h3><p>クリア剥げの塗装で10万円の実例。</p></div>
-      <div class="ill rv" style="--d:.12s"><h3>長く乗れている人</h3><p>13万kmで買って38万kmまで乗っている人もいます。距離より整備の履歴が大事、というのが共通の意見です。</p></div>
-      <div class="ill rv" style="--d:.18s"><h3>だから試乗で見る</h3><p>冷却系・オイル漏れ・発電機・整備記録簿。ここが悪ければ、無理に買わない判断もします。</p></div>
-    </div>
-    <p class="note rv">金額はオーナーの実例で、保証するものではありません。実際の状態は試乗で確かめます。</p>
+    <p class="note rv">ネットのオーナーの実例をまとめた目安で、保証するものではありません。修理代は月5,000円の積立と、バイト代が多い月の上乗せでまかないます。</p>
   </div>
 </section>
 
@@ -229,18 +241,6 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 .must::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%)}
 .card.in .must::after{animation:shine 1.4s var(--ease) .6s}
 @keyframes shine{to{transform:translateX(100%)}}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:6px;border-radius:16px;position:relative;margin-top:12px}
-.tabs button{position:relative;z-index:1;min-height:52px;border:0;background:none;font:700 16px "Zen Maru Gothic",sans-serif;color:var(--ink);border-radius:12px;cursor:pointer;transition:color .3s}
-.tabs button[aria-selected=true]{color:var(--on-red)}
-.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 9px);background:var(--red);border-radius:12px;transition:transform .5s var(--spring)}
-.tabs[data-v=B] .pill{transform:translateX(calc(100% + 6px))}
-.panel{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--bg);margin-top:10px}
-.panel.swap{animation:pop .5s var(--spring)}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
-.lv{font-family:"Zen Maru Gothic",sans-serif;font-size:2rem;color:var(--red);line-height:1.2}
-.panel ul{margin:8px 0 0;padding-left:1.2em}.panel li{margin:4px 0}
-.meter{margin:14px 0 4px;display:grid;gap:8px}
-.meter div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .bar{display:block;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--red);transition:width 1s var(--ease)}
 .bar i.g{background:var(--sub)}
@@ -252,16 +252,9 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 
       <article class="card rv" id="ask1">
         <h3><b>1</b>任意保険の等級引継ぎの手続き</h3>
-        <p>12/21に確認してくれてありがとうございます。お父さんの車の保険の等級を受け継ぐことができて、手続きには車検証がいるそうです。車検証は購入の契約後に用意して渡します。保険の変更は<strong>契約者本人（お父さん）しかできない</strong>ので、手続きをお願いしたいです。</p>
-        <div class="must">どちらの方法でも、自分の車の保険は「20歳でも補償される年齢条件（全年齢補償）」にする必要があります。</div>
-        <p>方法は2つあります。押して比べてみてください。どちらが安いかは、自分で見積もりを取って比べます。</p>
-        <div class="tabs" role="tablist" id="tabs" data-v="A">
-          <span class="pill" aria-hidden="true"></span>
-          <button role="tab" id="tA" aria-selected="true" aria-controls="pan" data-v="A">A：2台目として入る</button>
-          <button role="tab" id="tB" aria-selected="false" aria-controls="pan" data-v="B">B：等級をゆずる</button>
-        </div>
-        <div class="panel" id="pan" role="tabpanel" aria-live="polite"></div>
-        <p class="note" style="margin-top:12px">増える保険料は自分で払います。保険が始まる日は、納車の日に合わせます。細かい条件は保険会社によって違うので、見積もりのときに確認します。</p>
+        <p>12/21に確認してくれてありがとうございます。お父さんの車の保険の等級を引き継げるので、その手続きを進めたいです。保険の変更は<strong>契約者本人（お父さん）しかできない</strong>ので、手続きをお願いします。</p>
+        <div class="must">手続きに必要なもの：ミラジーノの車検証（お店からもらって渡します）。<br>自分の車の保険は「20歳でも補償される年齢条件（全年齢補償）」にする必要があります。</div>
+        <p class="note">保険料は自分で払います。保険が始まる日は、納車の日に合わせます。等級を引き継いだあと、お父さんの車の保険がどうなるかも、手続きのときに一緒に確認させてください。</p>
       </article>
 
       <article class="card rv" id="ask2">
@@ -273,7 +266,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 
       <article class="card rv" id="ask3">
         <h3><b>3</b>ローンの保証人（求められた場合だけ）</h3>
-        <p>ローンは自分名義で、広島銀行の仮審査は承認金額23万円・金利2.25〜4.45%でした（2年・借りる日は12/28希望、年明けでもOK）。12/22に本審査申込みの入力まで済ませて、いまは運転免許証と、お店の押印のある見積書の登録待ちです。銀行から保証人を求められたときだけ、お願いしたいです。返済は自分でします。</p>
+        <p>ローンは自分名義で、広島銀行の仮審査は承認金額23万円・金利2.25〜4.45%でした（2年・借りる日は12/28希望、年明けでもOK）。見積書で支払総額が28万円になったので、28万円に増やせるか銀行に確認しています。本審査は、運転免許証と、お店の押印のある見積書の登録待ちです。銀行から保証人を求められたときだけ、お願いしたいです。返済は自分でします。</p>
       </article>
 
     </div>
@@ -300,7 +293,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 <section>
   <div class="w">
     <h2 class="rv">自分でやること</h2>
-    <div class="done rv"><span id="cnt">0 / 5</span><span class="bar"><i id="cbar"></i></span></div>
+    <div class="done rv"><span id="cnt">0 / 8</span><span class="bar"><i id="cbar"></i></span></div>
     <ul class="todo" id="todo"></ul>
   </div>
 </section>
@@ -339,7 +332,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 <section>
   <div class="w">
     <h2 class="rv">「買います」のあとの手順</h2>
-    <p class="rv" style="margin:-8px 0 18px">押すと中身が開きます。赤い印のところで、お父さんの協力が必要です。<strong>一番の山場は「ローンの本審査」</strong>。仮審査は承認金額23万円・金利2.25〜4.45%で、12/22に本審査申込みの入力まで済みました。残りは運転免許証と、お店の押印のある見積書の登録です。借りる日は12/28を希望で出していますが、年明けになっても大丈夫です。</p>
+    <p class="rv" style="margin:-8px 0 18px">押すと中身が開きます。赤い印のところで、お父さんの協力が必要です。<strong>一番の山場は「ローンの本審査」</strong>。見積書で支払総額28万円が決まったので、まず借りる額を28万円に増やせるか銀行に確認して、それから本審査の書類を登録します。借りる日は12/28を希望で出していますが、年明けになっても大丈夫です。</p>
     <ol class="flow" id="flow"></ol>
   </div>
 </section>
@@ -357,9 +350,9 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </style>
 <section class="end">
   <div class="w rv">
-    <p class="big">12/22に試乗してきます。ローンは仮審査が承認（23万円・金利2.25〜4.45%）で、本審査は書類登録待ちまで進みました。お父さんと話したいのは、保険の等級引継ぎの手続きと、駐車場をどこにつくるかです。時間があるときに、15分だけ相談させてください。</p>
+    <p class="big">12/22に実車を見てきて、見積書で支払総額28万円に決まりました。ローンは28万円に増やせるかを銀行に確認してから本審査に進みます。お父さんと話したいのは、保険の等級引継ぎの手続きと、駐車場をどこにつくるかです。時間があるときに、15分だけ相談させてください。</p>
     <button class="ok" id="ok" type="button">読んだよ。相談にのる</button><span class="thx" id="thx" aria-live="polite">ありがとう！時間を合わせます。</span>
-    <p class="note src">参考：保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」、セカンドカー割引の条件は各保険会社の説明より（2026年12月時点）。</p>
+    <p class="note src">参考：保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」より（2026年12月時点）。</p>
   </div>
 </section>
 
@@ -376,24 +369,22 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
     t.innerHTML = t.innerHTML.split('<br>').map(line => [...line].map(c => `<span style="--i:${i++}">${c}</span>`).join('')).join('<br>');
   }
 
-  // 値段のカウントアップ／試乗まであと何日
+  // 値段のカウントアップ
   const price = $('price');
-  if (!RM) { const st = performance.now(); price.textContent = 0; const tick = n => { const k = Math.min(1, Math.max(0, (n - st - 700) / 1200)); price.textContent = Math.round(23 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-  const dd = Math.round((new Date(2026, 11, 22) - today) / 864e5);
-  $('left').textContent = dd > 0 ? `（あと${dd}日）` : dd === 0 ? '（今日）' : '';
+  if (!RM) { const st = performance.now(); price.textContent = 0; const tick = n => { const k = Math.min(1, Math.max(0, (n - st - 700) / 1200)); price.textContent = Math.round(28 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 
   // 読んだ分だけ上のバーがのびる
   const prog = $('prog');
   addEventListener('scroll', () => { const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`; }, { passive: true });
 
-  // 状態（チェックと、選んだ保険の案）
-  const S = { done: [], plan: 'A' };
-  try { Object.assign(S, JSON.parse(localStorage.getItem('miragino') || '{}')); } catch (e) {}
-  const save = () => { try { localStorage.setItem('miragino', JSON.stringify(S)); } catch (e) {} };
+  // 状態（チェックしたこと）
+  const S = { done: [] };
+  try { Object.assign(S, JSON.parse(localStorage.getItem('miragino2') || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('miragino2', JSON.stringify(S)); } catch (e) {} };
 
   // 毎月のお金：バーが伸びて、合計がカウントアップ
-  const M = [['ローン', 10000, '2年・金利2.25〜4.45%（仮審査承認）'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '答え待ち（ここまでなら収まる）', 1]];
-  const MAX = 10000, INS = 8400, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
+  const M = [['ローン', 12000, '28万円・2年・金利2.25〜4.45%（増額確認中）'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 6400, '等級引継ぎ・見積もりはこれから（ここまでなら収まる）', 1]];
+  const MAX = 12000, INS = 6400, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
   $('rows').innerHTML = M.map((m, i) => `<div class="row"><span>${m[0]}<small>${m[2]}</small></span><span class="bar"><i class="${m[3] ? 'q' : ''}" data-w="${m[1] / MAX * 100}" style="--k:${i * .12}s"></i></span><b>${m[3] ? '〜' : '約'}${m[1].toLocaleString()}円</b></div>`).join('');
   const mIo = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return; mIo.disconnect();
@@ -410,26 +401,6 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   $('cost').innerHTML = C.map((c, i) => `<div><span>${c[0]}</span><span class="rg"><i class="mx" data-w="${c[2] / 16 * 100}" style="--k:${i * .15}s"></i><i class="mn" data-w="${c[1] / 16 * 100}" style="--k:${i * .15 + .3}s"></i></span><b>${c[1] === c[2] ? '約' + c[1] + '万円' : c[1] + '〜' + c[2] + '万円'}</b></div>`).join('');
   const cIo = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; cIo.disconnect(); $('cost').querySelectorAll('.rg i').forEach(i => i.style.width = i.dataset.w + '%'); }, { threshold: .3 });
   cIo.observe($('cost'));
-
-  // 保険：AとBの切り替え
-  const PLAN = {
-    A: { lv: '7等級からスタート', items: ['「セカンドカー割引」で、ふつうの6等級より安く始められる', '条件：お父さんの今の保険が<strong>11等級以上</strong>、同居の家族であること', 'お父さんの車の保険は、今のまま'], me: 35, dad: 85 },
-    B: { lv: 'お父さんの等級を引き継ぐ', items: ['お父さんの今の等級を、自分の車に引き継ぐ（同居が条件）', 'そのかわり、お父さんの車は新しく入り直しで、<strong>6等級からやり直し</strong>', '家族全体で安くなるかは、見積もりで比べる'], me: 85, dad: 25 }
-  };
-  const pan = $('pan'), tabs = $('tabs');
-  const showPlan = v => {
-    S.plan = v; save(); tabs.dataset.v = v;
-    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
-    const p = PLAN[v];
-    pan.innerHTML = `<div class="lv">${p.lv}</div><ul>${p.items.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="meter" aria-hidden="true"><div><span>自分の車の割引</span><span class="bar"><i data-w="${p.me}"></i></span></div><div><span>お父さんの車の割引</span><span class="bar"><i class="g" data-w="${p.dad}"></i></span></div></div>
-      <p class="note" style="margin:4px 0 0">バーは割引の大きさのイメージです（実際の金額は見積もりで確認）。</p>`;
-    pan.classList.remove('swap'); void pan.offsetWidth; pan.classList.add('swap');
-    requestAnimationFrame(() => requestAnimationFrame(() => pan.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
-  };
-  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPlan(b.dataset.v); });
-  tabs.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const v = S.plan === 'A' ? 'B' : 'A'; showPlan(v); $('t' + v).focus(); } });
-  showPlan(S.plan === 'B' ? 'B' : 'A');
 
   // 駐車場：枠が描かれて、車が入ってきて、OK
   const box = $('park');
@@ -462,10 +433,13 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 
   // 自分でやること：押すとチェック
   const TODO = [
-    ['試乗と、お店への確認の電話', '12/22に試乗。状態や支払いの流れを確認する'],
+    ['広島銀行に増額を確認', '借りる額を23万円から28万円にできるか'],
+    ['ローン本審査の書類登録', '運転免許証の表裏と、お店の押印のある見積書を登録して送信'],
+    ['お店に確認', '納車の時期・整備記録簿があるか・納車前の整備で不具合が出たときに無料で直してもらえる範囲'],
+    ['保険料の見積もりを取る', '等級を引き継ぐ前提で、年齢条件と補償内容もお父さんと確認'],
     ['住民票と認印の準備', '名義変更に使う'],
     ['保管場所の届出', '広島市は軽自動車も届出が必要。ナンバーが決まったあと、警察署に出す（費用はかからない）'],
-    ['車検証を準備する', '名義変更と保険の等級引継ぎの手続きに使う。お父さんに渡す'],
+    ['車検証をもらう', 'お店から受け取って、保険の等級引継ぎの手続きのためにお父さんに渡す'],
     ['保険の開始日を納車日に合わせる', '保険なしで運転する日を1日もつくらない']
   ];
   const todo = $('todo');
@@ -476,36 +450,17 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 
   // 手順：押すと開く。次の手順が点滅し、線がそこまでのびる
   const FLOW = [
-    { t: 'ローン仮審査・本審査申込み', when: '12/22（火）済み', who: '自分', d: new Date(2026, 11, 22), items: ['仮審査：承認金額23万円・金利2.25〜4.45%', '本審査申込みの入力まで完了（2年・ボーナス払いなし・毎月27日返済）', '残りは書類登録：運転免許証の表裏と、お店の押印のある見積書', '収入証明の登録欄はありませんでした'], tip: '見積書は試乗の日にティガでもらって、そのまま登録します。' },
-    { t: '試乗・その場で確認', when: '12/22（火）', who: '自分', d: new Date(2026, 11, 22), hot: 1, items: [
-      '<b>【最優先で聞く・見る】</b>下回り・フレームの錆（リフトで上げて見せてもらえるか）',
-      'タイミングベルトとウォーターポンプの交換歴（いつ、何kmで）',
-      'オイル漏れがあるか、あるならどこか（エンジンの後ろ側だと修理が大きくなる）',
-      '冷却系の状態と、オーバーヒートしたことがあるか',
-      '整備記録簿はあるか。前のオーナーの使い方（距離・保管場所）',
-      '<b>【乗って確かめる】</b>エンジンがすぐかかるか。アイドリングが安定しているか。変な音・振動はないか',
-      'メーターのエンジン警告ランプが消えているか',
-      '加速と変速のショック、ブレーキの効き、ハンドルがまっすぐ走るか',
-      'エアコン：冷房も暖房も効くか。つまみが割れていないか',
-      'パワーウィンドウのスイッチ、給油口のレバー、ライト・ワイパー・カギ',
-      '屋根の塗装（クリアがはがれていないか）、タイヤの溝と古さ、バッテリー',
-      '<b>【店に聞く：車のこと】</b>修復歴はないか',
-      '今回どこを整備したか。次の車検までに交換が要りそうな部品と、だいたいの金額',
-      '保証はあるか、いつまでか',
-      '<b>【店に聞く：お金と手続き】</b>総額23万円の内訳（車両・整備・諸費用・税金・自賠責の残り）',
-      '車検は2028年3月までか',
-      '名義変更・ナンバー取得は店がやるか、自分でやるか。保管場所の届出も頼めるか',
-      '納車の方法（自分で運転して帰るか、運んでもらうか。運ぶなら費用）',
-      '支払い方法（ローンの実行日に店へ振込でいいか。頭金・手付は要るか）',
-      'ローンの手続き中に、ほかの人に売れてしまわないか（支払いが年明けになっても取っておいてもらえるか）'], tip: '錆がひどい・オイル漏れが後ろ側・オーバーヒート歴あり・エンジンやエアコンに不安、のどれかなら、その日は決めない。' },
-    { t: '契約書類をもらう', when: '試乗の日', who: '自分', items: ['注文書・見積書（総額と内訳入り）', 'ローンの本審査に、押印のある見積書が必要'] },
-    { t: '広島銀行のローン本審査（書類登録）', when: '試乗の日', who: '自分（保証人はお父さん）', hot: 1, items: ['運転免許証の表面・裏面を登録', 'ティガの押印のある見積書（振込先の記載入り）を登録', '入力内容を確認して最終送信', '保証人が必要と言われたら、お父さんにお願いする'], tip: '借りる日は12/28希望だけど、年明けになっても大丈夫。そのときはティガに支払いが年明けになることを伝えて、車を取っておいてもらう。' },
-    { t: '保険の等級引継ぎの手続き', when: '契約したら', who: 'お父さんと', items: ['車検証を渡して、等級引継ぎの手続きをお願いします', '年齢条件を「20歳でも補償される」形にする', '保険の始まる日＝納車の日', '納車日が決まったら、契約者のお父さんから保険会社へ連絡'] },
+    { t: 'ローン仮審査・本審査申込み', when: '12/22（火）済み', who: '自分', d: new Date(2026, 11, 22), items: ['仮審査：承認金額23万円・金利2.25〜4.45%', '本審査申込みの入力まで完了（2年・ボーナス払いなし・毎月27日返済）', '収入証明の登録欄はありませんでした'] },
+    { t: '実車確認・見積書をもらう', when: '12/22（火）済み', who: '自分', d: new Date(2026, 11, 22), items: ['オートガレージ ティガで実車を確認', '見積書（押印・振込先入り）で支払総額28万円に確定。追加費用なし', '修復歴なし・車検2028年3月まで・バッテリー新品交換済み', 'お店に「ぜひ買いたい」と伝えた（ほかのお客さんにも、売れなければ連絡がほしいと言われている）'] },
+    { t: '広島銀行に増額を確認', when: 'いま', who: '自分', hot: 1, items: ['借りる額を23万円から28万円にできるか確認する', '増やせないときは、差額5万円をどうするか考える'] },
+    { t: 'ローン本審査（書類登録）', when: '増額の確認後', who: '自分（保証人はお父さん）', hot: 1, items: ['運転免許証の表面・裏面を登録', 'ティガの押印のある見積書を登録', '入力内容を確認して最終送信', '保証人が必要と言われたら、お父さんにお願いする'], tip: '借りる日は12/28希望だけど、年明けになっても大丈夫。そのときはティガに支払いが年明けになることを伝えて、車を取っておいてもらう。' },
+    { t: 'ティガに確認', when: '契約前', who: '自分', items: ['納車の時期', '整備記録簿があるか', '納車前の整備で不具合が見つかったときに、無料で直してもらえる範囲', 'ウォーターポンプ・電動ファン・エンジンマウント・エアコンのコンプレッサー・錆の状態'] },
+    { t: '保険の等級引継ぎの手続き', when: '契約したら', who: 'お父さんと', items: ['ティガから車検証（コピー）をもらう', '車検証を渡して、等級引継ぎの手続きをお願いします', '年齢条件を「20歳でも補償される」形にする', '保険の始まる日＝納車の日'] },
     { t: '駐車場づくり', when: '納車までに', who: 'お父さんと', items: ['場所を決める（幅2.5m×奥行5mが目安）', '工事が納車に間に合うか確認'] },
     { t: '書類をティガへ', when: '契約後すぐ', who: '自分', items: ['住民票の写し（3か月以内のもの）', '認印', '印鑑証明・実印はいらない（軽自動車のため）'] },
-    { t: '名義変更・ナンバー取得', when: 'ローン実行のころ', who: '店 or 自分', items: ['店がやってくれるなら任せる', '自分でやるなら、軽自動車検査協会へ'] },
-    { t: 'ローン実行・支払い', when: '審査が終わったら（12/28希望・年明けでもOK）', who: '銀行→ティガ', items: ['借入日に、広島銀行からティガへ振り込まれる（振込先は正式申込のときに指定）', '借りる日は正式申込のときに決め直せるか、銀行に確認する'] },
-    { t: '納車', when: '保険が始まってから', who: '自分', items: ['自分で運転して帰るなら、その日から保険が効いていることが必須', '保険なしで運転する日を1日もつくらない'] },
+    { t: '名義変更・ナンバー取得', when: 'ローン実行のころ', who: 'ティガ', items: ['お店がやってくれる（見積書に手続き代行費用と県外登録費用が入っている）', '広島ナンバーで登録'] },
+    { t: 'ローン実行・支払い', when: '審査が終わったら（12/28希望・年明けでもOK）', who: '銀行→ティガ', items: ['借入日に、広島銀行からティガへ振り込まれる（振込先は見積書に記載）'] },
+    { t: '納車', when: '保険が始まってから', who: '自分', items: ['納車前にお店がもう一度点検・整備', '保険なしで運転する日を1日もつくらない'] },
     { t: '保管場所の届出', when: 'ナンバー取得後すぐ', who: '自分', items: ['管轄の警察署へ（広島市は軽自動車も届出が必要）', '費用はかからない'] }
   ];
   const nextIdx = Math.max(0, FLOW.findIndex(f => !f.d || f.d >= today));
