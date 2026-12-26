@@ -116,9 +116,9 @@ h2{margin:6px 0 0;font:600 30px/1.4 var(--min);letter-spacing:.05em}
 <section class="pg" aria-label="予約と連絡先"><div class="in">
 <div><p class="k">01 — RESERVATION</p><h2>予約と連絡先</h2></div>
 <div class="sec"><p class="lab">新幹線</p>
-<div class="tr"><span class="w">行き<br>12/26 土</span><div><b>10:08 → 11:46</b><span>のぞみ128号　広島 → 京都<br>14号車　2A・2B（禁煙）</span></div></div>
+<div class="tr"><span class="w">行き<br>12/26 土</span><div><b>10:28頃 → 13:02</b><span>広島 → 岡山で乗り換え → 京都<br>岡山11:36発　ひかり708号</span></div></div>
 <div class="tr"><span class="w">帰り<br>12/27 日</span><div><b>21:07 → 22:44</b><span>のぞみ59号　京都 → 広島<br>2号車　2A・2B（禁煙）</span></div></div>
-<p class="box">座席は確定（ふたり並び）。きっぷの受け取り方はJTBのメールで確認する。</p></div>
+<p class="box">行きは岡山で乗り換え。帰りの座席は確定（ふたり並び）。</p></div>
 <div class="sec"><p class="lab">ホテル</p><p class="big">hotel tou nishinotoin kyoto</p>
 <p class="lead">京都市下京区西洞院町455<br>京都駅（烏丸中央口）から歩いて約10分<br>ダブル1室・素泊まり・大浴場あり<br>フロントで代表者（ゆうき）の名前を伝える<br>チェックイン 15:00〜24:00 ／ アウト 11:00</p>
 <div class="pills"><a class="pill" href="tel:0757440144">075-744-0144</a><a class="pill" href="https://www.google.com/maps/search/?api=1&query=hotel%20tou%20nishinotoin%20kyoto" target="_blank" rel="noopener">地図を開く</a></div></div>
@@ -142,12 +142,12 @@ h2{margin:6px 0 0;font:600 30px/1.4 var(--min);letter-spacing:.05em}
 <p class="lead"><b style="color:var(--tx);font-weight:500">予約済み</b>（優羽がネット予約）<br>12/25 金　19:00〜<span style="color:#e0827f">（時間はまだ確認中）</span><br>広島市中区袋町7-2</p>
 <p class="box">・単品でも注文できる（お店に確認済み）<br>・クリスマスコースは5,000円くらい<br>・予約の時間は、予約完了メールで確かめておく</p>
 <div class="pills"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=New%20York%20New%20York%20%E4%B8%A6%E6%9C%A8%E5%BA%97%20%E5%BA%83%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%8C%BA%E8%A2%8B%E7%94%BA7-2" target="_blank" rel="noopener">地図を開く</a></div></div>
-<div class="sec"><p class="lab">次の日</p><p class="lead">12/26 土　10:08 広島駅発ののぞみ128号で京都へ。夜ふかししすぎないように。</p></div>
+<div class="sec"><p class="lab">次の日</p><p class="lead">12/26 土　広島駅から新幹線で京都へ。岡山で乗り換えて、13:02に京都着。</p></div>
 </div></section>
 
 <section class="pg" aria-label="Day 1"><div class="in">
 <div><p class="k">02 — DAY 1 ／ 12.26 SAT</p><h2>鳥居と和菓子と、<br>タワーの夜景。</h2></div>
-<p class="lead">着いたらすぐ南の伏見へ。15時から和菓子づくり、夕方は清水と祇園を歩いて、夜はディナーと夜景。</p>
+<p class="lead">京都駅でお昼を食べて、時間があれば伏見稲荷を少しだけ。15時から和菓子づくり、夕方は清水と祇園を歩いて、夜はディナーと夜景。</p>
 <ol class="steps" data-day="1"></ol>
 <p class="lead" style="color:var(--mu)">赤い点は、この日のいちばんの楽しみ。</p>
 </div></section>
@@ -193,11 +193,12 @@ const $=id=>document.getElementById(id);
 const S={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const DAYS={1:[
-['10:08','広島駅からのぞみで京都へ','のぞみ128号、14号車 2A・2B。駅でコーヒーを買って乗る。','広島駅'],
-['11:46','京都着・荷物を駅のロッカーへ','ホテルは駅から歩いて10分。荷物は夜に取りに行く。','京都駅'],
-['12:10','伏見稲荷の参道でお昼','JR奈良線で稲荷駅へ（約5分）。先に稲荷寿司やきつねうどんで腹ごしらえ。','伏見稲荷大社 表参道'],
-['12:50','伏見稲荷大社・千本鳥居','上まで登らず、四ツ辻あたりで引き返す。お参りは無料。','伏見稲荷大社'],
-['14:30','京阪で清水五条へ','伏見稲荷駅から京阪で清水五条駅へ。駅から歩いて8分。14:50までにお店に着く。','京阪 清水五条駅'],
+['10:28頃','広島駅から新幹線で出発','予定より少し遅れて出発。岡山で乗り換える。','広島駅'],
+['11:36','岡山でひかり708号に乗り換え','岡山始発のひかり708号で京都へ。','岡山駅'],
+['13:02','京都着・荷物を駅のロッカーへ','ホテルは駅から歩いて10分。荷物は夜に取りに行く。','京都駅'],
+['13:10','京都駅でお昼','駅の中でゆっくりごはん。13:50ごろまで。','京都駅'],
+['14:00','時間があれば伏見稲荷を少しだけ','JR奈良線で稲荷駅へ（約5分）。千本鳥居の入口で写真と食べ歩き。14:15には出る。お昼が長引いたら飛ばして東山へ直行。','伏見稲荷大社'],
+['14:30','東山へ移動','京阪で清水五条駅へ。駅から歩いて8分。14:50までにお店に着く。','京阪 清水五条駅'],
 ['15:00','和菓子づくり体験（甘春堂 東店）','慶応元年創業の和菓子屋さん。職人さんに教わって季節の和菓子をつくり、最後はお抹茶で一服。16:15ごろ終わる。ひとり3,700円。','甘春堂 東店',1],
 ['16:40','清水寺から二年坂・三年坂へ','お店から歩いて20分ほど。夕方の清水の舞台。拝観500円。','清水寺'],
 ['17:25','八坂神社・祇園 花見小路','灯りがともった夜の石畳を歩いて、17:40ごろタクシーでお店へ（約20分）。','花見小路通 祇園 京都'],
