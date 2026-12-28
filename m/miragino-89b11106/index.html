@@ -32,11 +32,16 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 .top{background:var(--red);color:var(--on-red);padding:40px 0 0;overflow:hidden;position:relative}
 .top .w{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
 .top small{font-size:15px;opacity:.9;font-weight:700}
-.top h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.1rem);margin:8px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
-.top h1 span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:up .8s var(--spring) forwards;animation-delay:calc(.15s + var(--i)*.05s)}
+.top h1{font-size:clamp(1.65rem,1.2rem + 2.6vw,3.1rem);margin:8px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+.top h1 .ln{display:block;white-space:nowrap}
+.top h1 .ch{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);animation:up .8s var(--spring) forwards;animation-delay:calc(.15s + var(--i)*.05s)}
 @keyframes up{to{opacity:1;transform:none}}
 .top p{margin:0;font-size:17px}
-.asks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.lead{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:17px}
+.asklabel{margin:22px 0 0;font-weight:700;font-size:15px;opacity:.95}
+.steplink{margin:12px 0 0;font-weight:700}
+.steplink a{text-underline-offset:4px}
+.asks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .asks li{background:rgba(255,255,255,.16);border-radius:14px;font-weight:700;opacity:0;transform:translateX(-24px);animation:slide .7s var(--ease) forwards;animation-delay:calc(.9s + var(--i)*.12s)}
 .asks a{display:flex;gap:12px;align-items:center;padding:10px 14px;min-height:48px;text-decoration:none;border-radius:14px;transition:background .25s,transform .25s var(--spring)}
 .asks a:hover{background:rgba(255,255,255,.14);transform:translateX(6px)}
@@ -59,7 +64,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 .car .wh{transform-box:fill-box;transform-origin:center;animation:spin .5s linear 6}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:820px){.top .w{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.car{left:calc(50% - 64px)}.top h1 span,.asks li,.facts{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.car{left:calc(50% - 64px)}.top h1 .ch,.asks li,.facts{opacity:1;transform:none}}
 </style>
 <div class="prog" id="prog"></div>
 
@@ -68,20 +73,27 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
     <div>
       <small>お父さんへ ／ ゆうきより</small>
       <h1 id="ttl">ミラジーノ、契約しました。<br>納車までのステップです。</h1>
-      <p>12/23に契約済みです。支払総額28万円は、自分名義のローン23万円（12/30に銀行からお店へ直接入金）と、頭金5万円（納車時に払っても振込でもOK）で払います。保険料も自分で払います。ここからの段取りを、一緒に把握できるようにまとめました。</p>
+      <ul class="lead">
+        <li>12/23に契約済みです（支払総額28万円）。</li>
+        <li>・ローン：23万円（12/30に銀行からお店へ直接入金）</li>
+        <li>・頭金：5万円（納車時に払っても振込でもOK）</li>
+        <li>※保険料も自分で払います。</li>
+        <li>ここからの段取りを、一緒に把握できるようにまとめました。</li>
+      </ul>
+      <p class="asklabel">お父さんと一緒に進めること（2つ）</p>
       <ol class="asks">
         <li style="--i:0"><a href="#ask1"><b>1</b>任意保険の等級引継ぎの手続き（契約者しか手続きできないため）</a></li>
-        <li style="--i:1"><a href="#ask2"><b>2</b>家の敷地に駐車場をつくる相談</a></li>
-        <li style="--i:2"><a href="#steps"><b>3</b>ここからのステップ（1/10ごろ納車）</a></li>
+        <li style="--i:1"><a href="#ask2"><b>2</b>駐車場の場所・段取り</a></li>
       </ol>
+      <p class="steplink"><a href="#steps">ここからのステップを見る（1/10ごろ納車）→</a></p>
     </div>
     <div class="facts" aria-label="契約した車の概要">
       <div><span>車</span><strong>ダイハツ ミラジーノ<br>ミニライトスペシャル</strong></div>
       <div><span>年式</span><strong>2003年</strong></div>
       <div class="big"><span>支払総額</span><strong><b id="price">28</b>万円</strong></div>
       <div><span>払い方</span><strong>ローン23万円（12/30に銀行から入金）<br>＋頭金5万円（納車時か振込）</strong></div>
-      <div><span>契約</span><strong>12月23日（注文書・請求書あり）</strong></div>
-      <div><span>納車</span><strong>2027年1月10日ごろ（陸送費込みで自宅へ）</strong></div>
+      <div><span>契約</span><strong>12/23（注文書・請求書あり）</strong></div>
+      <div><span>納車</span><strong>2027/1/10ごろ（陸送費込みで自宅へ）</strong></div>
       <div><span>お店</span><strong>オートガレージ ティガ（防府）</strong></div>
       <div><span>車の情報</span><strong><a href="https://www.goo-net.com/usedcar/spread/goo/17/700100192930260219003.html">グーネットの掲載ページ</a></strong></div>
     </div>
@@ -155,7 +167,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
         <ul>
           <li>お店の押印と振込先が入った正式な見積書。追加費用はなし</li>
           <li>車検が2028年3月まで残っているので、重量税・自賠責は今回かからない</li>
-          <li>名義変更とナンバー登録はお店がやってくれる（手続き代行費用に入っている）。陸送費も総額込みで、自宅まで持ってきてくれる（12/28電話確認）</li>
+          <li>名義変更とナンバー登録はお店がやってくれる（手続き代行費用に入っている）。陸送費も総額込みで、自宅まで持ってきてくれる（確認済み）</li>
           <li>見積書に入っていないのは、毎年4月の軽自動車税と任意保険料（どちらも自分で払う）</li>
           <li>保証はなし</li>
         </ul>
@@ -194,7 +206,15 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
         <p>車に使えるのは月3万円まで。<strong>保険代が月8,400円以内なら収まります。</strong>お父さんの保険の等級を引き継げるので、新しく入るより安くできる見込みです。</p>
       </div>
     </div>
-    <p class="note rv" style="margin-top:14px">ローンは広島銀行23万円・年2.65%（変動）・24回で、月約10,000円（ボーナス払いなし・毎月27日返済）。契約手続きは12/25に完了し、12/30に銀行からお店へ直接入金されます。差額の頭金5万円は、納車時に払っても振込でもよいとお店に確認済みです（自分のお金）。余裕のある月は繰上返済して早めに終わらせる予定です。ガソリンは月500km・1Lで15km・1L 165円で計算した目安。軽自動車税は登録から13年を過ぎた軽自動車の金額（年12,900円）を月にならしたもの。駐車場づくりのお金（最初の1回だけ）も自分で払います。古い車なので、車検のときに修理が見つかると車検代が高くなるかもしれません。積立で足りない分は、バイト代が多い月にまとめて足します。</p>
+    <ul class="note rv" style="margin:14px 0 0;padding-left:1.2em">
+      <li>ローン：広島銀行23万円・年2.65%（変動）・24回、月約10,000円（ボーナス払いなし・毎月27日返済）。</li>
+      <li>契約手続きは12/25に完了。12/30に銀行からお店へ直接入金されます。</li>
+      <li>頭金5万円は納車時に払っても振込でもよいと確認済みです（自分のお金）。余裕のある月は繰上返済します。</li>
+      <li>ガソリンは月500km・1Lで15km・1L 165円で計算した目安です。</li>
+      <li>軽自動車税は年12,900円（登録から13年超）を月にならしたものです。</li>
+      <li>駐車場づくりのお金（最初の1回だけ）も自分で払います。</li>
+      <li>古い車なので、車検で修理が見つかると車検代が高くなるかもしれません。積立で足りない分は、バイト代が多い月に足します。</li>
+    </ul>
   </div>
 </section>
 
@@ -218,13 +238,13 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   <div class="w">
     <h2 class="rv">車の状態（12/22にお店で聞いたこと）</h2>
     <div class="ills">
-      <div class="ill rv"><h3>基本</h3><p>走行194,748km（メーターで確認。注文書の表示190,000kmとの差は確認中。警告ランプなし、アイドリング安定）・修復歴なし・4AT・FF・5ドア。車検は2028年3月29日まで。</p></div>
-      <div class="ill rv" style="--d:.06s"><h3>交換・整備済み</h3><p>バッテリー新品交換済み。ラジエーター交換済み。タイミングベルトは2回目の交換済み（18万kmごろ）で、ウォーターポンプもそのときに交換済み（12/28電話確認）。</p></div>
-      <div class="ill rv" style="--d:.12s"><h3>エンジンまわり</h3><p>オイル漏れなし。オルタネーター（発電機）は異常音なし。交換していると思うとのことで、車検証コピーと一緒にSMSで確認を送ってくれる予定です（未確定）。燃費は1Lで15km以上（お店の目安）。</p></div>
-      <div class="ill rv" style="--d:.18s"><h3>見た目（写真で確認）</h3><p>屋根・ボンネット・ドアミラーの表面のクリア塗装がはがれて白っぽくなっている。黒い樹脂の部品も白く色あせ。大きなへこみや穴のあいた錆は見当たらない。エンジンルームの錆は年式なりで、ひどい腐食はなし。</p></div>
-      <div class="ill rv" style="--d:.24s"><h3>納車まで・その他</h3><p>12/23に契約。注文書（控）に署名・捺印して住民票1通と同封レターパックで返送する（原本は保管）。年末年始で役場・工場が閉まるため、名義変更と納車整備は1/4から開始し、納車は1/10ごろの見込み。陸送費は総額込みで自宅まで持ってきてくれる。ナビ交換でBluetoothとバックモニターが使える。純正の革シートは破れやすく、カバーは全部で3万円前後。</p></div>
+      <div class="ill rv"><h3>基本</h3><p>走行194,748km（メーターで確認。注文書の表示190,000kmとの差は確認中）。<br>警告ランプなし、アイドリング安定。修復歴なし・4AT・FF・5ドア。<br>車検は2028/3/29まで。</p></div>
+      <div class="ill rv" style="--d:.06s"><h3>交換・整備済み</h3><p>バッテリー新品交換済み。ラジエーター交換済み。<br>タイミングベルトは2回目の交換済み（18万kmごろ）で、ウォーターポンプもそのときに交換済み（確認済み）。</p></div>
+      <div class="ill rv" style="--d:.12s"><h3>エンジンまわり</h3><p>オイル漏れなし。オルタネーター（発電機）は異常音なし。<br>交換していると思うとのことで、車検証コピーと一緒にSMSで確認を送ってくれる予定です（未確定）。<br>燃費は1Lで15km以上（お店の目安）。</p></div>
+      <div class="ill rv" style="--d:.18s"><h3>見た目（写真で確認）</h3><p>屋根・ボンネット・ドアミラーのクリア塗装がはがれて白っぽくなっています。黒い樹脂の部品も白く色あせ。<br>大きなへこみや穴のあいた錆は見当たらない。エンジンルームの錆は年式なりで、ひどい腐食はなし。</p></div>
+      <div class="ill rv" style="--d:.24s"><h3>納車まで・その他</h3><p>12/23に契約。注文書（控）に署名・捺印して、住民票1通と同封レターパックで返送します（原本は保管）。<br>年末年始で役場・工場が閉まるため、名義変更と納車整備は1/4から開始。納車は1/10ごろの見込みです。<br>陸送費は総額込みで自宅まで持ってきてくれます。ナビ交換でBluetoothとバックモニターが使えます。<br>純正の革シートは破れやすく、カバーは全部で3万円前後です。</p></div>
     </div>
-    <div class="big2 rv">12/22の実車確認で、エアコンは効いていて、ATの変速もスムーズ、下回り・タイヤ・内装も問題ありませんでした。エンジンをかけたときの白煙もありませんでした。ウォーターポンプはタイミングベルト交換時（18万kmごろ）に交換済みと確認できました。オルタネーターは交換していると思うとのことで、車検証コピーと一緒にSMSで確認が来る予定です。</div>
+    <div class="big2 rv">12/22の実車確認では、エアコンは効いていて、ATの変速もスムーズ。<br>下回り・タイヤ・内装も問題なく、エンジンをかけたときの白煙もありませんでした。<br>ウォーターポンプは交換済みと確認できました。オルタネーターは車検証コピーと一緒にSMSで確認が来る予定です。</div>
     <h3 class="rv" style="margin-top:32px;font-size:1.3rem">古い車なので、修理代も考えておきます</h3>
     <p class="rv" style="margin:8px 0 0">走行距離より、整備されてきたかが大事な車です。オーナーの実例で多い修理と、だいたいの金額です。</p>
     <div class="cost rv" id="cost" aria-label="修理代の目安"></div>
@@ -254,21 +274,23 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 
       <article class="card rv" id="ask1">
         <h3><b>1</b>任意保険の等級引継ぎの手続き</h3>
-        <p>12/21に確認してくれてありがとうございます。お父さんの車の保険の等級を引き継げるので、その手続きを進めたいです。保険の変更は<strong>契約者本人（お父さん）しかできない</strong>ので、手続きをお願いします。</p>
-        <div class="must">手続きに必要なもの：ミラジーノの車検証コピー（お店が送ってくれることになりました。届いたら渡します）。<br>自分の車の保険は「20歳でも補償される年齢条件（全年齢補償）」にする必要があります。</div>
-        <p class="note">保険料は自分で払います。保険が始まる日は、納車の日に合わせます。等級を引き継いだあと、お父さんの車の保険がどうなるかも、手続きのときに一緒に確認させてください。</p>
+        <p>12/21に確認してくれてありがとうございます。<br>お父さんの車の保険の等級を引き継げるので、手続きを進めたいです。<br>保険の変更は<strong>契約者本人（お父さん）しかできない</strong>ため、ご協力をお願いします。</p>
+        <div class="must">必要なもの<br>・ミラジーノの車検証コピー（お店から送付予定。届き次第お渡しします）</div>
+        <p class="note">注意点<br>・自分の車側は「20歳でも補償される年齢条件（全年齢補償）」にする必要があります。<br>・保険料は自分で払います（開始日は納車日に合わせます）。<br>・等級を引き継いだあと、お父さんの車の保険がどうなるかも、手続き時に一緒に確認してください。</p>
       </article>
 
       <article class="card rv" id="ask2">
         <h3><b>2</b>家の敷地に駐車場をつくりたい</h3>
-        <p>車を置く場所は家の敷地の中です。木を切るだけで停められると言ってくれてありがとうございます。<strong>場所と段取り</strong>を一緒に決めたいです。費用は自分で払って、砂利を敷くなど、できるだけ安くつくります。タイヤサイズが分かったら伝えます（スタッドレスの話もありがとうございます）。</p>
+        <p>車を置く場所は家の敷地の中です。木を切るだけで停められると言ってくれてありがとうございます。<br><strong>場所と段取り</strong>を一緒に決めたいです。費用は自分で払って、砂利を敷くなど、できるだけ安くつくります。<br>タイヤサイズが分かったら伝えます（スタッドレスの話もありがとうございます）。</p>
         <div id="park" aria-label="駐車スペースの寸法図"></div>
-        <p class="note">車の大きさ：長さ3,395mm × 幅1,475mm × 高さ1,425mm。乗り降りのすき間も入れて、幅2.5m × 奥行き5mくらいあると安心です（左右に約50cmずつ、前後に約1.6mの余裕）。<br>警察に届け出る駐車場は「家から2km以内」「道路から問題なく出入りでき、車全体が入る」ことが条件です。</p>
+        <p class="note">車の大きさ：長さ3,395mm × 幅1,475mm × 高さ1,425mm。<br>乗り降りのすき間も入れて、幅2.5m × 奥行き5mくらいあると安心です（左右に約50cmずつ、前後に約1.6mの余裕）。</p>
+        <details class="note"><summary>参考：警察への保管場所届出の条件</summary>「家から2km以内」「道路から問題なく出入りでき、車全体が入る」ことが条件です。出典はページ末尾にあります。</details>
       </article>
 
       <article class="card rv" id="ask3">
         <h3><b>3</b>ローンの保証人は不要になりました</h3>
-        <p>ローンは自分名義で契約手続きまで完了しました（広島銀行23万円・年2.65%・24回・毎月27日返済、12/30にお店へ直接入金）。保証人のお願いは不要です。返済は自分でします。</p>
+        <p>ローンは自分名義で契約手続きまで完了しました（保証人は不要です）。</p>
+        <p class="note">・借入先：広島銀行／23万円<br>・条件：年2.65%・24回払い（毎月27日返済）<br>・入金：12/30にお店へ直接入金<br>※返済は自分で行います。</p>
       </article>
 
     </div>
@@ -334,7 +356,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 <section id="steps">
   <div class="w">
     <h2 class="rv">ここからのステップ</h2>
-    <p class="rv" style="margin:-8px 0 18px">押すと中身が開きます。赤い印のところは、お父さんと一緒に進める分です。契約とローン手続きは済んでいて、あとは書類返送→入金→保険→整備・名義変更→納車（1/10ごろ）の順に進みます。</p>
+    <p class="rv" style="margin:-8px 0 18px">押すと中身が開きます。<strong>「一緒」</strong>の印はお父さんと進める分、<strong>「自分」</strong>は自分でやる分です。<br>契約とローン手続きは済んでいて、あとは書類返送→入金→保険→整備・名義変更→納車（1/10ごろ）の順に進みます。</p>
     <ol class="flow" id="flow"></ol>
   </div>
 </section>
@@ -352,9 +374,10 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </style>
 <section class="end">
   <div class="w rv">
-    <p class="big">まとめると、契約（12/23）とローン手続き（12/25）は済んでいて、残りは注文書の返送、12/30の入金、車検証コピーが届いてからの保険手続き、1/4からの名義変更・納車整備、そして1/10ごろの納車です。お父さんと一緒に進めたいのは、保険の等級引き継ぎと駐車場の場所・段取りの2つです。進んだらこのページも更新します。</p>
+    <p class="big">契約（12/23）とローン手続き（12/25）は完了済みです。<br>残りの流れは、注文書の返送・12/30の入金、車検証コピー到着後の保険手続き、1/4からの名義変更・納車整備、1/10ごろの納車です。<br>お父さんと一緒に進めたいのは、保険の等級引き継ぎと駐車場の場所・段取りの2つです。進んだらこのページも更新します。</p>
+    <p style="margin:14px 0 0">わからないところがあればいつでも連絡してください。</p>
     <button class="ok" id="ok" type="button">読んだよ</button><span class="thx" id="thx" aria-live="polite">ありがとう！進んだら更新します。</span>
-    <p class="note src">参考：保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」より（2026年12月時点）。</p>
+    <details class="note src"><summary>参考資料</summary>保管場所の届出の地域と条件は広島県警「自動車保管場所届出（軽自動車等の届出手続）」より（2026年12月時点）。</details>
   </div>
 </section>
 
@@ -368,7 +391,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   const t = $('ttl');
   if (!RM) {
     let i = 0;
-    t.innerHTML = t.innerHTML.split('<br>').map(line => [...line].map(c => `<span style="--i:${i++}">${c}</span>`).join('')).join('<br>');
+    t.innerHTML = t.innerHTML.split('<br>').map(line => `<span class="ln">${[...line].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join('');
   }
 
   // 値段のカウントアップ
@@ -385,7 +408,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   const save = () => { try { localStorage.setItem('miragino5', JSON.stringify(S)); } catch (e) {} };
 
   // 毎月のお金：バーが伸びて、合計がカウントアップ
-  const M = [['ローン', 10000, '23万円・2年・金利2.65%・毎月27日返済（契約済み）'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '等級引継ぎ・見積もりはこれから（ここまでなら収まる）', 1]];
+  const M = [['ローン', 10000, '23万円・年2.65%・24回・毎月27日返済'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '等級引継ぎ・見積もりはこれから（ここまでなら収まる）', 1]];
   const MAX = 10000, INS = 8400, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
   $('rows').innerHTML = M.map((m, i) => `<div class="row"><span>${m[0]}<small>${m[2]}</small></span><span class="bar"><i class="${m[3] ? 'q' : ''}" data-w="${m[1] / MAX * 100}" style="--k:${i * .12}s"></i></span><b>${m[3] ? '〜' : '約'}${m[1].toLocaleString()}円</b></div>`).join('');
   const mIo = new IntersectionObserver(es => {
@@ -454,11 +477,11 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
     { t: '契約・請求書', when: '12/23 済み', who: '自分', d: new Date(2026, 11, 23), items: ['オートガレージ ティガと契約（契約日12/23）、請求書28万円', '注文書・付属品一覧・納車までの流れが届いた'] },
     { t: 'ローン契約手続き', when: '12/25 済み', who: '自分', d: new Date(2026, 11, 25), items: ['広島銀行23万円・年2.65%（変動）・24回・毎月27日返済', '保証人は不要になりました'] },
     { t: '① 注文書（控）に署名・捺印して返送', when: 'いま', who: '自分', hot: 1, items: ['注文書（控）に署名・捺印する', '住民票1通と一緒に、同封のレターパックでお店へ送る', '注文書の原本は自分で保管する'] },
-    { t: '② ローン入金', when: '12/30', who: '銀行→ティガ', d: new Date(2026, 11, 30), items: ['23万円が広島銀行からお店へ直接入金される', '頭金5万円は納車時に払っても振込でもよい'] },
-    { t: '③ 車検証コピー到着 → 保険見積もり・等級引き継ぎ', when: 'コピーが届いたら', who: 'お父さんと', items: ['車検証コピーはお店が送ってくれる（任意保険手続き用）', '届いたら保険料の見積もりを取り、等級引き継ぎの手続きを進める', '年齢条件を「20歳でも補償される」形にする', '保険の開始日は納車日に合わせる'] },
-    { t: '④ 名義変更・納車整備', when: '1/4から', who: 'ティガ', d: new Date(2027, 0, 4), items: ['年末年始で役場・工場が閉まるため、1/4から開始', '名義変更と広島ナンバーの登録もお店がやる'] },
-    { t: '⑤ 駐車場づくり', when: '納車までに', who: 'お父さんと', items: ['家の敷地内。木を切るだけで停められるとのこと', '場所と段取りを一緒に決める（幅2.5m×奥行5mが目安）'] },
-    { t: '⑥ 納車・頭金5万円', when: '1/10ごろ', who: 'ティガ→自分', d: new Date(2027, 0, 10), items: ['陸送費は総額込みで、お店が自宅まで持ってきてくれる', '頭金5万円を納車時に払う（振込でも可）', 'その日から保険が始まっていることを確認する'] },
+    { t: '② ローン入金', when: '12/30', who: '銀行→お店', d: new Date(2026, 11, 30), items: ['23万円が広島銀行からお店へ直接入金される', '頭金5万円は納車時に払っても振込でもよい'] },
+    { t: '③ 車検証コピー到着 → 保険見積もり・等級引き継ぎ', when: 'コピーが届いたら', who: '一緒', items: ['車検証コピーはお店が送ってくれる（任意保険手続き用）', '届いたら保険料の見積もりを取り、等級引き継ぎの手続きを進める', '年齢条件を「20歳でも補償される」形にする', '保険の開始日は納車日に合わせる'] },
+    { t: '④ 名義変更・納車整備', when: '1/4から', who: 'お店', d: new Date(2027, 0, 4), items: ['年末年始で役場・工場が閉まるため、1/4から開始', '名義変更と広島ナンバーの登録もお店がやる'] },
+    { t: '⑤ 駐車場づくり', when: '納車までに', who: '一緒', items: ['家の敷地内。木を切るだけで停められるとのこと', '場所と段取りを一緒に決める（幅2.5m×奥行5mが目安）'] },
+    { t: '⑥ 納車・頭金5万円', when: '1/10ごろ', who: 'お店→自分', d: new Date(2027, 0, 10), items: ['陸送費は総額込みで、お店が自宅まで持ってきてくれる', '頭金5万円を納車時に払う（振込でも可）', 'その日から保険が始まっていることを確認する'] },
     { t: '⑦ 保管場所の届出', when: 'ナンバー取得後すぐ', who: '自分', items: ['管轄の警察署へ（広島市は軽自動車も届出が必要）', '費用はかからない'] }
   ];
   const nextIdx = Math.max(0, FLOW.findIndex(f => !f.d || f.d > today));
@@ -467,7 +490,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
     const left = f.d ? Math.round((f.d - today) / 864e5) : null;
     return `<li class="${i === nextIdx ? 'next' : ''}"><span class="n">${i + 1}</span>
       <button class="st2" type="button" aria-expanded="false" aria-controls="b${i}"><h3>${f.t}</h3><span class="chev" aria-hidden="true">▾</span>
-        <span class="meta"><span>${f.when}</span><span class="${/お父さん/.test(f.who) ? 'dad' : ''}">${f.who}</span>${f.hot ? '<span class="hot">山場</span>' : ''}${i === nextIdx ? `<span class="tag">次はここ${left > 0 ? `・あと${left}日` : left === 0 ? '・今日' : ''}</span>` : ''}</span></button>
+        <span class="meta"><span>${f.when}</span><span class="${f.who === '一緒' ? 'dad' : ''}">${f.who}</span>${f.hot ? '<span class="hot">山場</span>' : ''}${i === nextIdx ? `<span class="tag">次はここ${left > 0 ? `・あと${left}日` : left === 0 ? '・今日' : ''}</span>` : ''}</span></button>
       <div class="body" id="b${i}"><div><ul>${f.items.map((x, k) => `<li style="--k:${k}">${x}</li>`).join('')}</ul>${f.tip ? `<p class="tip">${f.tip}</p>` : ''}</div></div></li>`;
   }).join('');
   flow.addEventListener('click', e => {
