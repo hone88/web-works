@@ -188,7 +188,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
       <div class="rows rv" id="rows"></div>
       <div class="tot rv" style="--d:.15s">
         <div style="font-weight:700">保険を入れずに</div>
-        <div class="num">月 約<span id="sum">0</span>円</div>
+        <div class="num">月 約<span id="sum">21,600</span>円</div>
         <div class="gauge" aria-hidden="true"><i id="g1"></i><em id="g2"></em></div>
         <p>車に使えるのは月3万円まで。<strong>保険代が月8,400円以内なら収まります。</strong>お父さんの保険の等級を引き継げるので、新しく入るより安くできる見込みです。</p>
       </div>
@@ -384,7 +384,7 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
   const save = () => { try { localStorage.setItem('miragino5', JSON.stringify(S)); } catch (e) {} };
 
   // 毎月のお金：バーが伸びて、合計がカウントアップ
-  const M = [['ローン', 10000, '23万円・2年・金利2.25〜4.45%（本審査通過）'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '等級引継ぎ・見積もりはこれから（ここまでなら収まる）', 1]];
+  const M = [['ローン', 10000, '23万円・2年・金利2.65%・毎月27日返済（契約済み）'], ['ガソリン', 5500, '月500km'], ['修理・車検の積立', 5000, '車検（2028年3月）にも備える。足りない分はバイト代が多い月にまとめて足す'], ['軽自動車税', 1100, '年12,900円'], ['任意保険', 8400, '等級引継ぎ・見積もりはこれから（ここまでなら収まる）', 1]];
   const MAX = 10000, INS = 8400, sumNoIns = M.filter(m => !m[3]).reduce((a, m) => a + m[1], 0);
   $('rows').innerHTML = M.map((m, i) => `<div class="row"><span>${m[0]}<small>${m[2]}</small></span><span class="bar"><i class="${m[3] ? 'q' : ''}" data-w="${m[1] / MAX * 100}" style="--k:${i * .12}s"></i></span><b>${m[3] ? '〜' : '約'}${m[1].toLocaleString()}円</b></div>`).join('');
   const mIo = new IntersectionObserver(es => {
