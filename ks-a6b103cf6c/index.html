@@ -82,10 +82,10 @@ h2{margin:6px 0 0;font:600 30px/1.4 var(--min);letter-spacing:.05em}
 .slot.has .del{display:grid}
 .slot .cap{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;font-size:11px;background:linear-gradient(transparent,rgba(17,17,16,.85));display:none}
 .slot.has .cap{display:block}
-.q label{display:block;font:17px var(--min);margin-bottom:8px}
-.q textarea{width:100%;min-height:84px;resize:vertical;background:transparent;border:0;border-bottom:1px solid rgba(219,197,164,.35);color:var(--tx);font:15px/36px 'Zen Kaku Gothic New',sans-serif;background-image:repeating-linear-gradient(transparent 0 35px,rgba(219,197,164,.18) 35px 36px);padding:0;outline:none}
+.mem .in{padding-top:36px;gap:14px}.mem h2{font-size:26px;margin-top:2px}.mem .ph{gap:8px}.mem .slot{aspect-ratio:4/3}.q label{display:block;font:12px var(--min);letter-spacing:.08em;color:var(--mu);margin-bottom:2px}.savebtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--tx);border-radius:999px;background:none;color:var(--tx);font:14px 'Zen Kaku Gothic New',sans-serif;cursor:pointer}.savebtn:active{background:var(--tx);color:var(--bg)}.saveout img{width:100%;display:block;border:1px solid var(--ln)}.saveout p{margin:8px 0 0;font-size:12px;color:var(--mu);text-align:center}
+.q textarea{width:100%;min-height:0;height:auto;resize:none;overflow:hidden;background:transparent;border:0;border-bottom:1px solid rgba(219,197,164,.3);color:var(--tx);font:15px/1.55 'Zen Kaku Gothic New',sans-serif;padding:0 0 5px;outline:none}
 .q textarea:focus{border-bottom-color:var(--tx)}
-.end{display:flex;justify-content:center;align-items:center;gap:12px;font:15px var(--min);letter-spacing:.1em;padding-top:10px}
+.end{display:flex;justify-content:center;align-items:center;gap:12px;font:14px var(--min);letter-spacing:.1em;padding-top:2px}
 .end i{width:10px;height:10px;border-radius:50%;background:var(--red)}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(transparent,rgba(17,17,16,.92) 35%);pointer-events:none}
@@ -173,13 +173,14 @@ h2{margin:6px 0 0;font:600 30px/1.4 var(--min);letter-spacing:.05em}
 <p class="box">・清水寺500円、映画村2,800円、和菓子体験3,700円、京都タワー900円、ディナー（ふたりで6,000円＋プレート100円）は予約した料金。ほかはめやす。<br>・ディナーのコースは税・サービス料込み。<br>・宿泊税はホテルで払う。<br>・食べ歩きは現金だけのお店もあるので、千円札を多めに。</p>
 </div></section>
 
-<section class="pg" aria-label="ふたりの思い出"><div class="in">
+<section class="pg mem" aria-label="ふたりの思い出"><div class="in">
 <div><p class="k">06 — MEMORIES</p><h2>ふたりの思い出</h2></div>
-<p class="lead">旅の途中や旅のあとに、ふたりで残すページ。写真と書いたことはこのスマホに残ります。</p>
 <div class="ph" id="ph"></div>
-<p class="lead" style="color:var(--mu);margin-top:-14px">枠をタップすると、撮影するかアルバムから選べます。入れた写真をもう一度タップすると差し替え、×で消せます。</p>
-<div id="memo" style="display:flex;flex-direction:column;gap:26px"></div>
+<div id="memo" style="display:flex;flex-direction:column;gap:12px"></div>
 <p class="end"><i></i>また、ふたりで来よう。</p>
+<button class="savebtn" id="saveimg" type="button">写真とメモを1枚の画像にする</button>
+<div class="saveout" id="saveout" aria-live="polite"></div>
+<p class="lead" style="color:var(--mu);font-size:12px">枠をタップで撮影・アルバムから選ぶ。もう一度タップで差し替え、×で消せます。写真と書いたことはこのスマホに残ります。</p>
 </div></section>
 </main>
 
@@ -231,8 +232,10 @@ $('brows').innerHTML=B.map(b=>`<div class="br"><span>${b[0]}</span><span class="
 
 const Q=['いちばん楽しかったこと','いちばんおいしかったもの','笑ったこと','次に京都に来たら行きたいところ','ひとことメッセージ'];
 const memo=S.get('shiori-memo',{});
-$('memo').innerHTML=Q.map((q,i)=>`<div class="q"><label for="m${i}">${q}</label><textarea id="m${i}" data-i="${i}" rows="2"></textarea></div>`).join('');
-$('memo').querySelectorAll('textarea').forEach(t=>{t.value=memo[t.dataset.i]||'';t.addEventListener('input',()=>{memo[t.dataset.i]=t.value;S.set('shiori-memo',memo)})});
+$('memo').innerHTML=Q.map((q,i)=>`<div class="q"><label for="m${i}">${q}</label><textarea id="m${i}" data-i="${i}" rows="1"></textarea></div>`).join('');
+const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+$('memo').querySelectorAll('textarea').forEach(t=>{t.value=memo[t.dataset.i]||'';t.addEventListener('input',()=>{memo[t.dataset.i]=t.value;S.set('shiori-memo',memo);fit(t)});requestAnimationFrame(()=>fit(t))});
+addEventListener('resize',()=>$('memo').querySelectorAll('textarea').forEach(fit));
 
 /* photos */
 const PH=['いちばんの写真','ふたりの写真','おいしかったもの','京都の景色'];
@@ -245,6 +248,33 @@ const shrink=f=>new Promise((ok,ng)=>{const u=URL.createObjectURL(f),im=new Imag
 $('ph').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const i=e.target.dataset.i;try{const d=await shrink(f);S.set('shiori-ph'+i,d);if(S.get('shiori-ph'+i,null)!==d)alertBox('写真を保存できなかった。容量がいっぱいかもしれません。');}catch(err){alertBox('この写真は読み込めませんでした。')}e.target.value='';showPh(i)});
 $('ph').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;try{localStorage.removeItem('shiori-ph'+b.dataset.i)}catch(err){}showPh(b.dataset.i)});
 function alertBox(m){const p=document.createElement('p');p.className='box';p.setAttribute('role','status');p.textContent=m;$('ph').after(p);setTimeout(()=>p.remove(),4000)}
+
+/* save as one image */
+$('saveimg').addEventListener('click',async()=>{
+const btn=$('saveimg');btn.disabled=true;btn.textContent='つくっています…';
+try{
+try{await Promise.all([document.fonts.load('600 60px "Shippori Mincho"'),document.fonts.load('400 30px "Shippori Mincho"'),document.fonts.load('400 30px "Zen Kaku Gothic New"')])}catch(e){}
+const W=1080,P=72,G=16,MIN='"Shippori Mincho",serif',GO='"Zen Kaku Gothic New",sans-serif';
+const imgs=await Promise.all(PH.map((_,i)=>new Promise(ok=>{const d=S.get('shiori-ph'+i,null);if(!d)return ok(null);const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=d})));
+const m=document.createElement('canvas').getContext('2d');
+const wrap=(t,font,max)=>{m.font=font;const out=[];t.split('\n').forEach(para=>{let line='';for(const ch of para){if(m.measureText(line+ch).width>max&&line){out.push(line);line=ch}else line+=ch}out.push(line)});return out};
+const qa=Q.map((q,i)=>({q,lines:(memo[i]||'').trim()?wrap((memo[i]||'').trim(),'400 36px '+GO,W-P*2):[]})).filter(x=>x.lines.length);
+const cw=(W-P*2-G)/2,ch=cw*0.8,has=imgs.some(Boolean);
+let H=P+40+20+80+40+(has?ch*2+G+56:0);qa.forEach(x=>{H+=34+12+x.lines.length*56+36});H+=40+60+P;
+const c=document.createElement('canvas');c.width=W;c.height=Math.ceil(H);const g=c.getContext('2d');
+g.fillStyle='#111110';g.fillRect(0,0,W,H);g.textBaseline='top';
+let y=P;g.fillStyle='#8a8277';g.font='400 26px '+MIN;g.fillText('2026.12.26 — 12.27　冬の京都',P,y);y+=60;
+g.fillStyle='#dbc5a4';g.font='600 64px '+MIN;g.fillText('ふたりの思い出',P,y);y+=80+40;
+g.fillStyle='#bc1616';g.beginPath();g.arc(W-P-24,P+24,24,0,7);g.fill();
+if(has){imgs.forEach((im,i)=>{const x=P+(i%2)*(cw+G),yy=y+Math.floor(i/2)*(ch+G);g.fillStyle='#1b1b19';g.fillRect(x,yy,cw,ch);if(im){const r=Math.max(cw/im.width,ch/im.height),sw=cw/r,sh=ch/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,yy,cw,ch);const gr=g.createLinearGradient(0,yy+ch-80,0,yy+ch);gr.addColorStop(0,'rgba(17,17,16,0)');gr.addColorStop(1,'rgba(17,17,16,.85)');g.fillStyle=gr;g.fillRect(x,yy+ch-80,cw,80);g.fillStyle='#dbc5a4';g.font='400 24px '+MIN;g.fillText(PH[i],x+18,yy+ch-42)}});y+=ch*2+G+56}
+qa.forEach(x=>{g.fillStyle='#8a8277';g.font='400 26px '+MIN;g.fillText(x.q,P,y);y+=34+12;g.fillStyle='#dbc5a4';g.font='400 36px '+GO;x.lines.forEach(l=>{g.fillText(l,P,y);y+=56});g.fillStyle='rgba(219,197,164,.24)';g.fillRect(P,y+12,W-P*2,2);y+=36});
+y+=40;g.font='400 30px '+MIN;const e='また、ふたりで来よう。',ew=g.measureText(e).width;g.fillStyle='#bc1616';g.beginPath();g.arc((W-ew)/2-26,y+17,9,0,7);g.fill();g.fillStyle='#dbc5a4';g.fillText(e,(W-ew)/2+4,y);
+const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));const url=URL.createObjectURL(blob);
+$('saveout').innerHTML=`<img src="${url}" alt="ふたりの思い出（写真とメモ）"><p>画像を長押しして「写真に追加」で保存できます</p>`;
+const file=new File([blob],'kyoto-omoide.jpg',{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'ふたりの思い出'})}catch(e){}}
+}catch(err){$('saveout').innerHTML='<p>画像をつくれませんでした。もう一度押してみてください。</p>'}
+btn.disabled=false;btn.textContent='写真とメモを1枚の画像にする'});
 
 /* pages */
 const deck=$('deck'),pages=[...deck.children],names=['表紙','予約','12/25','Day1','Day2','持ち物','予算','思い出'];
