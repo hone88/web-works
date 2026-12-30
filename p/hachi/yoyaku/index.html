@@ -248,7 +248,7 @@ footer{padding:24px 0 44px;font-size:13px;color:var(--sub)}
           <tr><th>お金</th><td>なし</td><td>なし</td><td>無料のプランは月50件まで</td><td>月額なし・売れた分の3.6%</td></tr>
           <tr><th>予約が入る場所</th><td>いつものDM・電話</td><td>お店のGoogleカレンダー</td><td>STORES 予約の管理画面</td><td>Stripe の管理画面</td></tr>
           <tr><th>減らせる手間</th><td>日にち・人数の聞き返し</td><td>日にちを決めるやり取り</td><td>予約の管理・前日の連絡</td><td>取り置き・代金の受け取り</td></tr>
-          <tr><th>お客さんへのお知らせ</th><td>お店から返信</td><td>無料のままでは送られない</td><td>前日のお知らせメールあり</td><td>支払いの完了メール</td></tr>
+          <tr><th>お客さんへのお知らせ</th><td>お店から返信</td><td>確認のメールあり（前日のお知らせは有料）</td><td>前日のお知らせメールあり</td><td>支払いの完了メール</td></tr>
           <tr><th>向いている使い方</th><td>今のまま、DMで受けたい</td><td>1つの時間に1組ずつ</td><td>12時・13時に何組か</td><td>お節など、先に代金をもらう</td></tr>
           <tr><th>画面のデザイン</th><td>ハチハチのページのまま</td><td>Google の画面が開く</td><td>STORES の画面が開く</td><td>Stripe の画面が開く</td></tr>
         </tbody>
@@ -289,9 +289,9 @@ footer{padding:24px 0 44px;font-size:13px;color:var(--sub)}
   var S=[
    {L:'A',th:'#5E6B3F',th2:'#EEF0E4',who:'Googleカレンダーの「予約スケジュール」で作る場合',h:'<span class="nb">空いている時間から、</span><span class="nb">予約。</span>',
     p:'お店が「予約を受ける時間」を決めておくと、お客さんが空いている時間を選んで予約できます。入った予約は、お店のGoogleカレンダーに入ります。',
-    facts:['無料（予約ページ1つ）','1つの時間に1組','人数はお客さんが書く'],
-    real:'<b>本物では：</b>ホームページの「予約する」ボタンから、Google の予約ページが開きます（画面は Google のデザイン）。無料のままだと、お客さんへの確認やお知らせのメールは送られません（有料のプランで送れます）。',
-    good:['お金がかからない','同じ時間に予約が重ならない','日にちを決めるDMのやり取りが減る'],care:['1つの時間に1組まで。「12時に3組」は苦手','アレルギーなどは、メモ欄で書いてもらう形'],
+    facts:['無料（予約ページ1つ）','1つの時間に1組','確認メールあり','人数はフォームに書いてもらう'],
+    real:'<b>本物では：</b>ホームページの「予約する」ボタンから、Google の予約ページが開きます（画面は Google のデザイン）。予約が入ると、お店とお客さんに確認のメール（カレンダーの招待状）が届きます。前日のお知らせメールは有料のプランです。お店のカレンダーに予定がある時間は、自動で予約できなくなります。',
+    good:['お金がかからない','同じ時間に予約が重ならない。お店の予定がある時間も自動で外れる','電話番号や人数を、予約フォームで必ず聞ける'],care:['1つの時間に1組まで。「12時に3組」は苦手','アレルギーなどは、メモ欄で書いてもらう形'],
     shop:'お店のGoogleカレンダー'},
    {L:'B',th:'#8A4B2A',th2:'#F4E7DA',who:'STORES 予約（無料のプランあり）で作る場合',h:'<span class="nb">12時に何組か、</span><span class="nb">受けられる予約。</span>',
     p:'時間ごとに、あと何席空いているかを見せながら予約を受けます。前日には、お客さんへお知らせのメールが自動で届きます。',
@@ -325,7 +325,7 @@ footer{padding:24px 0 44px;font-size:13px;color:var(--sub)}
     $('deck').innerHTML=
      '<div class="card on"><h3>日にちと時間</h3><p class="lbl">1月の営業日 <span class="demo">※仮の日にち</span></p><div class="days" id="dd"></div><p class="lbl">時間</p><div class="slots" id="ss"><p class="note">先に日にちを選んでください</p></div><button type="button" class="btn th" id="n1" disabled>次へ</button></div>'+
      '<div class="card"><h3>お名前と人数</h3><div class="sum" id="sm"></div><div class="fld"><label class="lbl" for="nm">お名前</label><input id="nm" autocomplete="off" placeholder="例：はちはち 花子"></div><div class="fld"><label class="lbl" for="pp">人数</label><select id="pp"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名以上（ご相談）</option></select></div><p class="note">本物では、メールアドレスも入れてもらいます。デモなので入力は送られません。</p><div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn th" id="dn">予約する</button></div></div>'+
-     '<div class="card"><div class="ok"><svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>予約が入りました</h3><p id="ot"></p><div class="after"><b>本物の場合</b><br>お店のGoogleカレンダーに予約が入ります。無料のままでは、お客さんへのメールは送られません。</div><button type="button" class="btn line" data-reset>もう一度ためす</button></div></div>';
+     '<div class="card"><div class="ok"><svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>予約が入りました</h3><p id="ot"></p><div class="after"><b>本物の場合</b><br>お店のGoogleカレンダーに予約が入り、お店とお客さんに確認のメール（カレンダーの招待状）が届きます。前日のお知らせは有料のプランです。</div><button type="button" class="btn line" data-reset>もう一度ためす</button></div></div>';
     var dd=$('dd'),ss=$('ss'),n1=$('n1');
     function drawDays(){dd.innerHTML='';DAYS.forEach(function(d,i){var ok=!A_TAKEN[i]['12:00']||!A_TAKEN[i]['13:00'];dd.appendChild(dayBtn(d,i,ok,sel.d===i,function(){sel.d=i;sel.t=null;drawDays();drawSlots()}))})}
     function drawSlots(){ss.innerHTML='';n1.disabled=true;['12:00','13:00'].forEach(function(t,k){var tk=A_TAKEN[sel.d][t];var b=document.createElement('button');b.type='button';b.className='slot';b.disabled=tk;b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+t+'ごろ</b><span class="r">'+(tk?'予約が入っています':'空いています')+'</span>';anim(b,k);b.onclick=function(){sel.t=t;[].forEach.call(ss.children,function(x){x.setAttribute('aria-pressed',String(x===b))});n1.disabled=false};ss.appendChild(b)})}
