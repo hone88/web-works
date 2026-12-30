@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>CAFE hachi hachi｜ネット予約と前払いの見本（デモ）</title>
-<meta name="description" content="CAFE hachi hachi さま向け。空き枠の予約、席数つきの予約、お節の前払いの3つの見本（デモ）。">
+<meta name="description" content="CAFE hachi hachi さま向け。空き時間の予約、何組か受けられる予約、お節の前払いの3つの見本（デモ）。">
 <meta property="og:title" content="CAFE hachi hachi｜ネット予約と前払いの見本">
-<meta property="og:description" content="空き枠の予約・席数つきの予約・お節の前払い。3つの仕組みを触って比べられる見本です（デモ）。">
+<meta property="og:description" content="3つの仕組みを触って比べられる見本です（デモ）。">
 <meta property="og:image" content="https://hone88.github.io/web-works/p/hachi/og.jpg">
 <meta name="theme-color" content="#2B2420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,411 +18,381 @@
   --paper:#F5EFE4; --paper2:#ECE3D3; --ink:#2B2420; --sub:#5C5048; --wood:#8A4B2A; --wood2:#B5733F;
   --moss:#5E6B3F; --line:rgba(43,36,32,.14); --gold:#E9B872; --ease:cubic-bezier(.22,1,.36,1);
   --min:"Zen Old Mincho",serif; --go:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --th:#5E6B3F; --th2:#EEF0E4;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--go);font-size:16px;line-height:1.85;letter-spacing:.03em;overflow-x:hidden}
-a{color:inherit}
-button{font:inherit;color:inherit}
-.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-.en{font-family:var(--min);letter-spacing:.22em;font-size:13px;color:var(--wood);text-transform:uppercase;margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.en{font-family:var(--min);letter-spacing:.22em;font-size:13px;text-transform:uppercase;margin:0}
 .note{font-size:13px;color:var(--sub)}
+.nb{display:inline-block}
 .sample{background:#111;color:#E8E2D2;font-size:12px;letter-spacing:.06em;padding:8px 16px;text-align:center;line-height:1.6;margin:0}
 .sample b{color:var(--gold);margin-right:8px}
-.demo{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;letter-spacing:.08em;background:#F3E1C7;color:#7A4A12;border-radius:99px;padding:2px 10px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.demo{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;background:#F3E1C7;color:#7A4A12;border-radius:99px;padding:1px 9px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* hero */
-.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:auto -20% -60% auto;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(233,184,114,.18),transparent 70%)}
-.hero .wrap{position:relative;padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,72px);display:grid;gap:16px}
+/* 1. 最初の画面：主役1つ＋巨大な文字（参考：寿司・クッキー） */
+.hero{position:relative;min-height:88svh;background:var(--ink);color:var(--paper);overflow:hidden;display:grid;align-items:center}
+.giant{position:absolute;right:-4vw;bottom:-6vw;font-family:var(--min);font-weight:900;font-size:clamp(14rem,40vw,34rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(233,184,114,.28);letter-spacing:-.04em;pointer-events:none;transform:translateY(40px);opacity:0;animation:up 1.4s .2s var(--ease) forwards}
+.hero .wrap{position:relative;display:grid;gap:18px;padding:72px 0}
 .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#E9D9BF;text-decoration:none;font-size:14px}
-.hero h1{font-family:var(--min);font-weight:700;font-size:clamp(2rem,1.2rem + 3vw,3.6rem);line-height:1.4;letter-spacing:.08em;margin:0}
-.hero h1 span{display:inline-block;opacity:0;transform:translateY(22px);animation:up .9s var(--ease) forwards}
-.hero h1 span:nth-child(2){animation-delay:.12s}
-.hero h1 span:nth-child(3){animation-delay:.24s}
-.nb{display:inline-block}
-.feed small{font-size:12px}
-.hero .lead{max-width:36em;color:#E3D7C4;margin:0;opacity:0;animation:up .9s .3s var(--ease) forwards}
+.count{display:flex;align-items:baseline;gap:14px;font-family:var(--min)}
+.count b{font-size:clamp(4.6rem,3rem + 6vw,8rem);line-height:.9;color:var(--gold);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.count span{font-size:14px;letter-spacing:.2em;color:#E9D9BF}
+.hero h1{font-family:var(--min);font-weight:700;font-size:clamp(2rem,1.2rem + 3vw,3.8rem);line-height:1.4;letter-spacing:.08em;margin:0}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);animation:bounce .8s var(--ease) forwards}
+@keyframes bounce{60%{opacity:1;transform:translateY(-.08em)}100%{opacity:1;transform:none}}
 @keyframes up{to{opacity:1;transform:none}}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;opacity:0;animation:up .9s .45s var(--ease) forwards}
-.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(245,239,228,.3);text-decoration:none;font-size:14px;font-weight:700;transition:background .3s,border-color .3s}
-.tabs a:hover{background:rgba(245,239,228,.1);border-color:var(--paper)}
-.tabs a b{font-family:var(--min);color:var(--gold)}
+.hero .lead{max-width:34em;color:#E3D7C4;margin:0;opacity:0;transform:translateY(16px);animation:up .9s 1s var(--ease) forwards}
+.hero .go{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;opacity:0;transform:translateY(16px);animation:up .9s 1.15s var(--ease) forwards}
+.hero .go i{display:inline-block;animation:nud 1.6s ease-in-out infinite}
+@keyframes nud{50%{transform:translateY(4px)}}
 
-/* section */
-section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:12px}
-.head{display:grid;gap:8px;max-width:44em;margin-bottom:28px}
-.head h2{font-family:var(--min);font-weight:700;font-size:clamp(1.7rem,1.1rem + 2vw,2.8rem);line-height:1.4;letter-spacing:.06em;margin:0}
-.head h2 small{display:block;font-family:var(--go);font-size:14px;font-weight:700;color:var(--wood);letter-spacing:.1em}
-.head p{margin:0;color:var(--sub)}
-.how{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--sub);margin:0;padding:0;list-style:none}
-.how li::before{content:"・";color:var(--wood)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
+/* 2. 見本の切り替え（参考：寿司＝色と巨大文字が丸ごと変わる） */
+.show{position:relative;background:var(--th2);transition:background .7s var(--ease);overflow:hidden;padding:clamp(48px,7vw,96px) 0}
+.show .big{position:absolute;left:50%;top:clamp(40px,6vw,80px);transform:translateX(-50%);font-family:var(--min);font-weight:900;font-size:clamp(16rem,48vw,40rem);line-height:.8;color:var(--th);opacity:.09;pointer-events:none;transition:color .7s var(--ease)}
+.show .big span{display:inline-block;transition:transform .7s var(--ease),opacity .5s}
+.show .big span.leave{transform:translateY(-30%) scale(.9);opacity:0}
+.wipe{position:absolute;width:200vmax;height:200vmax;border-radius:50%;background:var(--th);left:var(--wx,50%);top:var(--wy,0);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:1;opacity:0}
+.wipe.run{animation:wipe .8s var(--ease) forwards}
+@keyframes wipe{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}60%{transform:translate(-50%,-50%) scale(1);opacity:.95}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.show .wrap{position:relative;z-index:2;display:grid;gap:26px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:20px;padding:6px;position:relative}
+.sw .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 28px)/3);border-radius:15px;background:var(--th);transition:transform .55s var(--ease),background .7s var(--ease);z-index:0}
+.sw button{position:relative;z-index:1;border:0;background:none;min-height:64px;border-radius:15px;cursor:pointer;display:grid;place-items:center;align-content:center;line-height:1.35;padding:6px 4px;transition:color .4s}
+.sw button b{font-family:var(--min);font-size:22px}
+.sw button small{font-size:12px;font-weight:700}
+.sw button[aria-selected="true"]{color:#fff}
+.meta{display:grid;gap:8px;max-width:46em}
+.meta .who{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--th);transition:color .7s}
+.meta h2{font-family:var(--min);font-weight:700;font-size:clamp(1.7rem,1.1rem + 2vw,2.7rem);line-height:1.4;letter-spacing:.06em;margin:0}
+.meta p{margin:0;color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.swap{transition:opacity .35s,transform .35s var(--ease)}
+.swap.hide{opacity:0;transform:translateY(12px)}
+.real{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px dashed var(--th);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+.real b{color:var(--th)}
+.stage{display:grid;gap:22px;align-items:start}
+@media (min-width:920px){.stage{grid-template-columns:minmax(0,430px) minmax(0,1fr)}}
 
-/* phone frame */
-.stage{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
-@media (min-width:900px){.stage{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
-.phone{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -30px rgba(43,36,32,.45);overflow:hidden;position:relative}
-.phone .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
-.phone .bar b{font-family:var(--min);color:var(--ink);font-size:15px}
-.prog{height:3px;background:var(--paper2)}
-.prog i{display:block;height:100%;width:0;background:var(--wood);transition:width .6s var(--ease)}
-.screens{position:relative;min-height:470px}
-.scr{position:absolute;inset:0;padding:18px;display:grid;gap:14px;align-content:start;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.scr.on{opacity:1;transform:none;pointer-events:auto;position:relative}
-.scr.out{transform:translateX(-30px)}
-.scr h3{margin:0;font-family:var(--min);font-size:19px;letter-spacing:.05em}
-.lbl{font-size:13px;font-weight:700;color:var(--sub);margin:0}
+/* スマホ枠と段階ごとのカード（参考：クッキー） */
+.phone{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 60px -30px rgba(43,36,32,.45);overflow:hidden}
+.phone .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.phone .bar b{font-family:var(--min);font-size:15px}
+.steps{display:flex;gap:6px;padding:12px 18px 0}
+.steps i{flex:1;height:4px;border-radius:99px;background:var(--paper2);overflow:hidden;position:relative}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--th);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.steps i.on::after{transform:scaleX(1)}
+.deck{position:relative;padding:16px 18px 20px;min-height:500px}
+.card{position:absolute;inset:16px 18px 20px;display:grid;gap:12px;align-content:start;opacity:0;transform:translateY(28px) scale(.97);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.card.on{opacity:1;transform:none;pointer-events:auto;position:relative;inset:auto}
+.card.past{opacity:0;transform:translateY(-20px) scale(.96)}
+.card h3{margin:0;font-family:var(--min);font-size:20px;letter-spacing:.05em}
+.lbl{font-size:13px;font-weight:700;color:var(--sub);margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.day{min-height:62px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;align-content:center;gap:0;cursor:pointer;line-height:1.3;transition:transform .2s,background .25s,border-color .25s;padding:4px 0}
+.day{min-height:64px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;align-content:center;line-height:1.3;cursor:pointer;padding:4px 0;transition:transform .2s,background .3s,border-color .3s,color .3s}
 .day small{font-size:12px;color:var(--sub)}
 .day b{font-family:var(--min);font-size:18px}
-.day i{font-style:normal;font-size:12px;color:var(--moss);font-weight:700}
+.day i{font-style:normal;font-size:12px;font-weight:700;color:var(--moss)}
 .day:hover{transform:translateY(-2px)}
-.day[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.day[aria-pressed="true"] small,.day[aria-pressed="true"] i{color:var(--gold)}
-.day:disabled{opacity:.4;cursor:not-allowed;transform:none;text-decoration:line-through}
+.day[aria-pressed="true"]{background:var(--th);border-color:var(--th);color:#fff}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] i{color:#fff}
+.day:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.day:disabled i{color:var(--sub)}
+.slot{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;width:100%;text-align:left;transition:border-color .25s,background .25s,transform .2s}
+.slot:hover{transform:translateY(-1px)}
+.slot b{font-size:16px}
+.slot .r{margin-left:auto;font-size:13px;color:var(--sub)}
+.slot[aria-pressed="true"]{border-color:var(--th);background:var(--th2)}
+.slot:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .slots{display:grid;gap:8px}
-.slot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:700;transition:border-color .25s,background .25s,transform .2s}
-.slot:hover{border-color:var(--wood2)}
-.slot[aria-pressed="true"]{border-color:var(--wood);background:#FBF4EA}
-.slot:disabled{opacity:.45;cursor:not-allowed}
-.slot span{font-size:13px;font-weight:500;color:var(--sub)}
-.seats{display:flex;gap:3px;align-items:center}
-.seats i{width:10px;height:10px;border-radius:50%;background:var(--moss);transition:background .4s,transform .4s}
+.seats{display:flex;gap:3px}
+.seats i{width:9px;height:9px;border-radius:50%;background:var(--moss);transition:background .4s,transform .4s var(--ease)}
 .seats i.used{background:var(--paper2)}
-.seats i.mine{background:var(--wood);transform:scale(1.25)}
+.seats i.mine{background:var(--wood);transform:scale(1.3)}
 .fld{display:grid;gap:6px}
 .fld input,.fld select{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;width:100%;min-width:0}
-.fld input:focus,.fld select:focus{outline:none;border-color:var(--wood)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--th)}
 .stp{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px}
-.stp button{width:44px;height:44px;border-radius:10px;border:0;background:var(--paper2);font-size:20px;cursor:pointer}
-.stp output{font-family:var(--min);font-size:20px;min-width:3em;text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,opacity .2s}
+.stp button{width:44px;height:44px;min-height:44px;flex:none;border-radius:10px;border:0;background:var(--paper2);font-size:20px;cursor:pointer;transition:transform .15s}
+.stp button:active{transform:scale(.9)}
+.stp output{font-family:var(--min);font-size:20px;min-width:3em;text-align:center;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),opacity .2s}
 .btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
 .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.th{background:var(--th);color:#fff}
 .btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.gold{background:var(--wood);color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row .btn{flex:1}
-.sum{background:var(--paper);border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-size:15px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.sum{background:var(--paper);border-radius:14px;padding:12px 16px;display:grid;gap:2px;font-size:15px}
 .sum div{display:flex;justify-content:space-between;gap:12px}
 .sum span{color:var(--sub)}
-.ok{display:grid;justify-items:center;text-align:center;gap:10px;padding-top:18px}
+.ok{display:grid;justify-items:center;text-align:center;gap:10px;padding-top:12px}
 .check{width:84px;height:84px}
-.check circle{fill:none;stroke:var(--moss);stroke-width:4;stroke-dasharray:240;stroke-dashoffset:240}
-.check path{fill:none;stroke:var(--moss);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
-.scr.on .check circle{animation:draw .7s .1s var(--ease) forwards}
-.scr.on .check path{animation:draw .45s .7s var(--ease) forwards}
+.check circle{fill:none;stroke:var(--th);stroke-width:4;stroke-dasharray:240;stroke-dashoffset:240}
+.check path{fill:none;stroke:var(--th);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.card.on .check.go circle{animation:draw .7s .1s var(--ease) forwards}
+.card.on .check.go path{animation:draw .45s .7s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .ok h3{font-size:22px}
 .ok p{margin:0;font-size:14px;color:var(--sub)}
-.mail{width:100%;text-align:left;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;color:var(--sub);opacity:0;transform:translateY(10px);transition:opacity .6s .9s,transform .6s .9s}
-.scr.on .mail{opacity:1;transform:none}
-.mail b{color:var(--ink)}
-
-/* side panel */
-.side{display:grid;gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:8px}
-.card h3{margin:0;font-size:17px;font-family:var(--min);letter-spacing:.04em}
-.card ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:15px}
-.card .good li::marker{content:"○ ";color:var(--moss)}
-.card .care li::marker{content:"△ ";color:#9A5B00}
-.shop{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.shop h3{color:var(--gold)}
-.shop .feed{display:grid;gap:8px;max-height:220px;overflow:hidden}
-.feed .it{display:flex;gap:10px;align-items:flex-start;background:rgba(245,239,228,.08);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;animation:pop .6s var(--ease)}
-.feed .it b{color:var(--gold);font-weight:700}
-.feed .empty{font-size:14px;opacity:.7}
-@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
-
-/* osechi */
+.after{width:100%;text-align:left;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;color:var(--sub)}
+.after b{color:var(--ink)}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--paper2);border-top-color:var(--th);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 .prod{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
 .prod img{width:96px;height:96px;border-radius:14px;object-fit:cover}
 .prod b{font-family:var(--min);font-size:18px;display:block}
 .prod .yen{font-family:var(--min);font-size:22px;color:var(--wood)}
+.gate{border:1.5px dashed var(--th);border-radius:14px;padding:16px;display:grid;gap:8px;text-align:center;background:#FFFCF7}
 .payby{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.payby span{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;font-weight:700;background:#fff}
-.gate{border:1.5px dashed var(--wood2);border-radius:14px;padding:16px;display:grid;gap:8px;text-align:center;background:#FFFCF7}
-.gate .lock{font-size:28px;line-height:1}
-.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper2);border-top-color:var(--wood);animation:rot 1s linear infinite;justify-self:center}
-@keyframes rot{to{transform:rotate(360deg)}}
+.payby span{border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:13px;font-weight:700;background:#fff}
 
-/* compare */
-.cmp-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
-table.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
-.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.cmp thead th{font-family:var(--min);font-size:16px;background:var(--paper2)}
-.cmp tbody th{font-size:14px;color:var(--sub);white-space:nowrap;font-weight:700}
-.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
-.pick{margin-top:20px;background:var(--ink);color:var(--paper);border-radius:18px;padding:20px 22px;display:grid;gap:6px}
-.pick b{color:var(--gold);font-family:var(--min);font-size:18px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--sub)}
-.alt{background:var(--paper2)}
+/* お店側の画面（参考：クッキーの暗い横の欄） */
+.side{display:grid;gap:14px}
+.shop{background:var(--ink);color:var(--paper);border-radius:22px;padding:20px 22px;display:grid;gap:12px;box-shadow:0 30px 60px -30px rgba(43,36,32,.5)}
+.shop .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop h3{margin:0;font-family:var(--min);font-size:17px;color:var(--gold)}
+.shop .tot{font-family:var(--min);font-size:15px;color:#E9D9BF}
+.shop .tot b{font-size:24px;color:#fff;display:inline-block;margin-right:2px}
+.feed{display:grid;gap:8px;min-height:120px;align-content:start}
+.feed .it{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:rgba(245,239,228,.08);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;animation:pop .6s var(--ease)}
+.feed .it b{color:var(--gold)}
+.feed .it small{grid-column:2;font-size:12px;opacity:.8}
+.feed .empty{font-size:14px;opacity:.7;margin:0}
+@keyframes pop{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
+.pros{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+.pros h4{margin:0;font-family:var(--min);font-size:16px}
+.pros ul{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:15px}
+.pros .g li::marker{content:"○  ";color:var(--moss)}
+.pros .c li::marker{content:"△  ";color:#9A5B00}
+.arrows{display:flex;justify-content:space-between;gap:8px}
+.arrows .btn{flex:1}
+
+/* 3. くらべる */
+.cmp{padding:clamp(64px,9vw,120px) 0}
+.cmp h2{font-family:var(--min);font-weight:700;font-size:clamp(1.7rem,1.1rem + 2vw,2.7rem);line-height:1.4;letter-spacing:.06em;margin:.2em 0 .4em}
+.tw{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:15px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-family:var(--min);font-size:16px;background:var(--paper2);line-height:1.5}
+thead th small{display:block;font-family:var(--go);font-size:12px;color:var(--sub);font-weight:400}
+tbody th{font-size:14px;color:var(--sub);white-space:nowrap}
+.js tbody tr{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .tw.in tbody tr{opacity:1;transform:none}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* 4. 最後 */
+.end{background:var(--ink);color:var(--paper);padding:clamp(64px,9vw,110px) 0;text-align:center}
+.end h2{font-family:var(--min);font-size:clamp(1.6rem,1.1rem + 2vw,2.6rem);line-height:1.5;letter-spacing:.06em;margin:0 0 12px}
+.end p{color:#E3D7C4;max-width:32em;margin:0 auto 24px}
+footer{padding:24px 0 44px;font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
-<p class="sample"><b>制作サンプル</b>CAFE hachi hachi さまにお見せするための見本です。予約や支払いはすべてデモで、実際には送られません。</p>
+<script>document.documentElement.classList.add('js')</script>
+<p class="sample"><b>制作サンプル</b>CAFE hachi hachi さまにお見せするための見本です。予約や支払いはすべてデモで、どこにも送られません。</p>
 
 <header class="hero">
+  <div class="giant" aria-hidden="true">予約</div>
   <div class="wrap">
     <a class="back" href="../">← 試作のトップへ戻る</a>
-    <p class="en" style="color:var(--gold)">Reservation &amp; Payment</p>
-    <h1><span>ネット予約と</span><span>前払いの、</span><span>3つの見本。</span></h1>
-    <p class="lead">今の試作は「予約の文章をつくる」までです。もっと手間を減らしたい場合の形を3つ作りました。どれも、すでにあるサービスをお店の名前で使い、ホームページにつなぐやり方です。触って比べてみてください。</p>
-    <nav class="tabs" aria-label="見本の一覧">
-      <a href="#a"><b>A</b>空いている時間から予約</a>
-      <a href="#b"><b>B</b>席の数まで分かる予約</a>
-      <a href="#c"><b>C</b>お節の前払い</a>
-      <a href="#cmp">くらべる</a>
-    </nav>
+    <div class="count"><b id="cnt">3</b><span>つの見本</span></div>
+    <h1 id="ttl" aria-label="ネット予約と、前払い。">ネット予約と、前払い。</h1>
+    <p class="lead">今の試作は「予約の文章をつくる」までです。もっと手間を減らしたい場合の形を3つ作りました。どれも、すでにあるサービスをお店の名前で使い、ホームページからつなぐやり方です。</p>
+    <a class="go" href="#show">触ってみる <i aria-hidden="true">↓</i></a>
   </div>
 </header>
 
-<!-- A -->
-<section id="a">
+<section class="show" id="show" aria-label="3つの見本">
+  <div class="big" aria-hidden="true"><span id="bigL">A</span></div>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="head rv">
-      <p class="en">Sample A</p>
-      <h2><small>Googleカレンダーの「予約スケジュール」で作る場合</small><span class="nb">空いている時間から、</span><span class="nb">予約。</span></h2>
-      <p>お店が「予約を受ける時間」を決めておくと、お客さんが空いている時間を選んで予約できます。入った予約は、お店のGoogleカレンダーに自動で入ります。</p>
-      <ul class="how"><li>無料で使える</li><li>1つの時間に1組</li><li>人数はお客さんが書きこむ形</li></ul>
+    <div class="sw" role="tablist" aria-label="見本をえらぶ">
+      <i class="pill" id="pill" aria-hidden="true"></i>
+      <button type="button" role="tab" id="t0" aria-selected="true" aria-controls="panel"><b>A</b><small>空き時間から</small></button>
+      <button type="button" role="tab" id="t1" aria-selected="false" aria-controls="panel"><b>B</b><small>何組か受ける</small></button>
+      <button type="button" role="tab" id="t2" aria-selected="false" aria-controls="panel"><b>C</b><small>お節の前払い</small></button>
     </div>
-    <div class="stage">
-      <div class="phone rv" id="phA">
+    <div class="meta swap" id="meta"></div>
+    <div id="panel" role="tabpanel" aria-labelledby="t0" class="stage">
+      <div class="phone">
         <div class="bar"><b>CAFE hachi hachi</b><span class="demo">デモ</span></div>
-        <div class="prog"><i></i></div>
-        <div class="screens">
-          <div class="scr on" data-s="0">
-            <h3>日にちを選ぶ</h3>
-            <p class="lbl">1月の営業日 <span class="demo">※仮の日にち</span></p>
-            <div class="days" id="aDays"></div>
-            <p class="lbl" style="margin-top:4px">時間を選ぶ</p>
-            <div class="slots" id="aSlots"><p class="note">先に日にちを選んでください</p></div>
-            <button type="button" class="btn" id="aNext1" disabled>次へ</button>
-          </div>
-          <div class="scr" data-s="1">
-            <h3>お名前と連絡先</h3>
-            <div class="sum" id="aSum"></div>
-            <div class="fld"><label class="lbl" for="aName">お名前</label><input id="aName" autocomplete="off" placeholder="例：はちはち 花子"></div>
-            <div class="fld"><label class="lbl" for="aNum">人数</label><select id="aNum"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名以上（ご相談）</option></select></div>
-            <p class="note">本物では、ここにメールアドレスや電話番号を入れてもらいます。デモなので入力は送られません。</p>
-            <div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn" id="aDone">予約する</button></div>
-          </div>
-          <div class="scr" data-s="2">
-            <div class="ok">
-              <svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
-              <h3>ご予約を受けつけました</h3>
-              <p id="aOkTxt"></p>
-              <div class="mail"><b>お客さんに届くメール（本物の場合）</b><br>「CAFE hachi hachi」のご予約が確定しました。日時・場所の案内と、変更やキャンセルのリンクがつきます。</div>
-              <button type="button" class="btn line" data-reset>もう一度ためす</button>
-            </div>
-          </div>
-        </div>
+        <div class="steps" id="steps"><i></i><i></i><i></i></div>
+        <div class="deck" id="deck"></div>
       </div>
       <div class="side">
-        <div class="card shop rv"><h3>お店のカレンダーに入る予約</h3><div class="feed" id="aFeed"><p class="empty">左で予約すると、ここに入ります。</p></div></div>
-        <div class="card rv"><h3>いいところ</h3><ul class="good"><li>お金がかからない（Googleの無料のアカウントで1つ作れる）</li><li>同じ時間に予約が重ならない</li><li>DMでの日にちの聞き返しが減る</li></ul></div>
-        <div class="card rv"><h3>気をつけること</h3><ul class="care"><li>1つの時間に1組まで。「12時に3組」のような受け方は苦手</li><li>アレルギーなどの細かいことは、メモ欄で聞く形になる</li></ul></div>
+        <div class="shop"><div class="hd"><h3 id="shopH"></h3><span class="tot" id="shopTot"></span></div><div class="feed" id="feed"></div></div>
+        <div class="real swap" id="real"></div>
+        <div class="pros swap" id="pros"></div>
+        <div class="arrows"><button type="button" class="btn line" id="prev">← 前の見本</button><button type="button" class="btn line" id="next">次の見本 →</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- B -->
-<section id="b" class="alt">
+<section class="cmp" id="cmp">
   <div class="wrap">
-    <div class="head rv">
-      <p class="en">Sample B</p>
-      <h2><small>Square 予約（無料のプランあり）で作る場合</small><span class="nb">席の数まで分かる、</span><span class="nb">予約。</span></h2>
-      <p>時間ごとの残りの席が見えるので、「12時に何組か」まで受けられます。前日にお客さんへ自動でお知らせを送ることもできます。</p>
-      <ul class="how"><li>無料のプランあり</li><li>席の数で受けられる</li><li>Square のレジとつながる</li></ul>
-    </div>
-    <div class="stage">
-      <div class="phone rv" id="phB">
-        <div class="bar"><b>CAFE hachi hachi</b><span class="demo">デモ</span></div>
-        <div class="prog"><i></i></div>
-        <div class="screens">
-          <div class="scr on" data-s="0">
-            <h3>人数を選ぶ</h3>
-            <div class="stp"><span>人数</span><button type="button" id="bMinus" aria-label="人数を減らす">−</button><output id="bNum">2名</output><button type="button" id="bPlus" aria-label="人数を増やす">＋</button></div>
-            <p class="lbl">日にち <span class="demo">※仮の日にち</span></p>
-            <div class="days" id="bDays"></div>
-            <p class="lbl">時間と、残りの席 <span class="demo">※仮の席数（1回8席）</span></p>
-            <div class="slots" id="bSlots"><p class="note">先に日にちを選んでください</p></div>
-            <button type="button" class="btn" id="bNext1" disabled>次へ</button>
-          </div>
-          <div class="scr" data-s="1">
-            <h3>内容の確認</h3>
-            <div class="sum" id="bSum"></div>
-            <div class="fld"><label class="lbl" for="bName">お名前</label><input id="bName" autocomplete="off" placeholder="例：はちはち 花子"></div>
-            <label class="note" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="bRem" checked style="width:20px;height:20px"> 前日にお知らせを受け取る</label>
-            <div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn" id="bDone">予約する</button></div>
-          </div>
-          <div class="scr" data-s="2">
-            <div class="ok">
-              <svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
-              <h3>ご予約を受けつけました</h3>
-              <p id="bOkTxt"></p>
-              <div class="mail"><b>前日に届くお知らせ（本物の場合）</b><br>「明日12:00ごろ、CAFE hachi hachi でお待ちしています」と、自動で送られます。</div>
-              <button type="button" class="btn line" data-reset>もう一度ためす</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="side">
-        <div class="card shop rv"><h3>お店の予約一覧</h3><div class="feed" id="bFeed"><p class="empty">左で予約すると、ここに入ります。席の数も自動で減ります。</p></div></div>
-        <div class="card rv"><h3>いいところ</h3><ul class="good"><li>「12時に8席」のように、席の数で受けられる</li><li>前日のお知らせで、来られない人が減りやすい</li><li>Square のレジを使っていれば、予約とお会計がつながる</li></ul></div>
-        <div class="card rv"><h3>気をつけること</h3><ul class="care"><li>お店に Square のアカウントが必要（作るのは無料）</li><li>設定する項目が多いので、最初の設定は僕がお手伝いします</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- C -->
-<section id="c">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="en">Sample C</p>
-      <h2><small>Stripe の「決済用リンク」で作る場合</small><span class="nb">お節を、</span><span class="nb">前払いで予約。</span></h2>
-      <p>今は「現金のみ・お店で受け取り」ですが、予約のときにカードなどで先に払ってもらう形もできます。予約したのに取りに来ない、が起きにくくなります。</p>
-      <ul class="how"><li>月額なし</li><li>手数料は売れた分の3.6%</li><li>カード番号はお店も僕も持たない</li></ul>
-    </div>
-    <div class="stage">
-      <div class="phone rv" id="phC">
-        <div class="bar"><b>CAFE hachi hachi</b><span class="demo">デモ</span></div>
-        <div class="prog"><i></i></div>
-        <div class="screens">
-          <div class="scr on" data-s="0">
-            <h3>お節のご予約</h3>
-            <div class="prod"><img src="../img/osechi.webp" alt="ハチハチのお節" width="96" height="96"><div><b>和洋折衷の2段重</b><span class="note">2〜4名分・米粉のシフォンケーキつき</span><div class="yen" id="cUnit">26,000円</div></div></div>
-            <div class="stp"><span>個数</span><button type="button" id="cMinus" aria-label="個数を減らす">−</button><output id="cNum">1個</output><button type="button" id="cPlus" aria-label="個数を増やす">＋</button></div>
-            <div class="fld"><label class="lbl" for="cTake">受け取り</label><select id="cTake"><option>12月31日（木）13:00〜14:00</option><option>12月31日（木）14:00〜15:00</option></select></div>
-            <div class="sum"><div><span>お支払い</span><b id="cTotal">26,000円</b></div></div>
-            <button type="button" class="btn gold" id="cPay">お支払いへ進む</button>
-          </div>
-          <div class="scr" data-s="1">
-            <h3>お支払いのページ</h3>
-            <div class="gate">
-              <div class="lock" aria-hidden="true">🔒</div>
-              <b>ここで Stripe の安全なお支払いページが開きます</b>
-              <p class="note" style="margin:0">本物では、お客さんがカードなどで支払います。カードの番号を入れるのは Stripe のページなので、お店のホームページや僕のところには残りません。</p>
-              <div class="payby"><span>クレジットカード</span><span>Apple Pay</span><span>Google Pay</span></div>
-              <p class="note" style="margin:0"><span class="demo">デモ</span> 実際のお支払いはありません</p>
-            </div>
-            <div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn gold" id="cDone">支払う（デモ）</button></div>
-          </div>
-          <div class="scr" data-s="2">
-            <div class="ok" id="cOk">
-              <div class="spin" id="cSpin"></div>
-              <svg class="check" viewBox="0 0 84 84" aria-hidden="true" hidden id="cCheck"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
-              <h3 id="cOkH">確認しています…</h3>
-              <p id="cOkTxt"></p>
-              <div class="mail"><b>お店に届くお知らせ（本物の場合）</b><br>「<span id="cMailTxt">お節 1個・26,000円</span>のお支払いがありました」と、メールとアプリで届きます。売上は、決まった日にお店の銀行口座に振り込まれます。</div>
-              <button type="button" class="btn line" data-reset>もう一度ためす</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="side">
-        <div class="card shop rv"><h3>お店の売上の画面</h3><div class="feed" id="cFeed"><p class="empty">左で「支払う（デモ）」を押すと、ここに入ります。</p></div></div>
-        <div class="card rv"><h3>いいところ</h3><ul class="good"><li>月額のお金がかからず、売れた分だけ手数料</li><li>予約したのに取りに来ない、が起きにくい</li><li>カードの情報は Stripe が預かるので安心</li></ul></div>
-        <div class="card rv"><h3>気をつけること</h3><ul class="care"><li>売上の3.6%が手数料（26,000円なら約936円）</li><li>お店の名前で Stripe のアカウントを作り、審査がある</li><li>キャンセルの決まりを、ページにはっきり書いておく</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- compare -->
-<section id="cmp" class="alt">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="en">Compare</p>
-      <h2>くらべると、こうなります。</h2>
-      <p>どれも、アカウントはお店の名前で作ります。ホームページにつなぐ設定は僕がやります。サービスそのものの不具合は直せないので、そのときは一緒に問い合わせます。</p>
-    </div>
-    <div class="cmp-wrap rv">
-      <table class="cmp">
-        <thead><tr><th></th><th>いまの試作<br><small class="note">予約の文章をつくる</small></th><th>A 空き時間から予約<br><small class="note">Googleカレンダー</small></th><th>B 席の数まで分かる予約<br><small class="note">Square 予約</small></th><th>C お節の前払い<br><small class="note">Stripe</small></th></tr></thead>
+    <p class="en rv" style="color:var(--wood)">Compare</p>
+    <h2 class="rv">くらべると、こうなります。</h2>
+    <p class="note rv" style="margin:0 0 18px;max-width:44em">アカウントはどれもお店の名前で作り、ホームページにつなぐ設定は僕がやります。サービスそのものの不具合は直せないので、そのときは一緒に問い合わせます。</p>
+    <div class="tw" id="tw">
+      <table>
+        <thead><tr><th></th><th>いまの試作<small>予約の文章をつくる</small></th><th>A 空き時間から<small>Googleカレンダー</small></th><th>B 何組か受ける<small>STORES 予約</small></th><th>C お節の前払い<small>Stripe</small></th></tr></thead>
         <tbody>
-          <tr><th>お金</th><td>なし</td><td>なし</td><td>無料のプランあり</td><td>月額なし・売れた分の3.6%</td></tr>
-          <tr><th>予約が入る場所</th><td>いつものDM・電話</td><td>お店のGoogleカレンダー</td><td>Square の予約一覧</td><td>Stripe の売上の画面</td></tr>
-          <tr><th>減らせる手間</th><td>日にち・人数の聞き返し</td><td>日にちの調整のやり取り</td><td>席の管理・前日の連絡</td><td>取り置き・代金の受け取り</td></tr>
-          <tr><th>向いている使い方</th><td>今のまま、DMで受けたい</td><td>1時間に1組ずつ受けたい</td><td>12時・13時に何組か受けたい</td><td>お節など、先に代金をもらいたい</td></tr>
-          <tr><th>お店がやること</th><td>なし</td><td>Googleのアカウントがあればすぐ</td><td>Square のアカウントを作る</td><td>Stripe のアカウントを作る（審査あり）</td></tr>
+          <tr><th>お金</th><td>なし</td><td>なし</td><td>無料のプランは月50件まで</td><td>月額なし・売れた分の3.6%</td></tr>
+          <tr><th>予約が入る場所</th><td>いつものDM・電話</td><td>お店のGoogleカレンダー</td><td>STORES 予約の管理画面</td><td>Stripe の管理画面</td></tr>
+          <tr><th>減らせる手間</th><td>日にち・人数の聞き返し</td><td>日にちを決めるやり取り</td><td>予約の管理・前日の連絡</td><td>取り置き・代金の受け取り</td></tr>
+          <tr><th>お客さんへのお知らせ</th><td>お店から返信</td><td>無料のままでは送られない</td><td>前日のお知らせメールあり</td><td>支払いの完了メール</td></tr>
+          <tr><th>向いている使い方</th><td>今のまま、DMで受けたい</td><td>1つの時間に1組ずつ</td><td>12時・13時に何組か</td><td>お節など、先に代金をもらう</td></tr>
+          <tr><th>画面のデザイン</th><td>ハチハチのページのまま</td><td>Google の画面が開く</td><td>STORES の画面が開く</td><td>Stripe の画面が開く</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="pick rv"><b>組み合わせもできます</b><span>たとえば、ふだんのランチは「いまの予約メッセージ」か「B」、年末のお節だけ「C」。お店に合う形を、一緒に決めさせてください。</span></div>
   </div>
 </section>
 
-<footer><div class="wrap">制作サンプル（戸石川悠喜）／予約・支払いはすべてデモです。日にち・席の数は仮のものです。Google カレンダー、Square、Stripe は各社のサービスです。</div></footer>
+<section class="end">
+  <div class="wrap">
+    <h2>お店に合う形を、<br>一緒に決めさせてください。</h2>
+    <p>ふだんのランチは「予約の文章」か B、年末のお節だけ C、のような組み合わせもできます。</p>
+    <a class="btn" style="background:var(--gold);color:var(--ink)" href="../#rsv">試作の予約のところへ戻る</a>
+  </div>
+</section>
+
+<footer><div class="wrap">制作サンプル（戸石川悠喜）／予約・支払いはすべてデモです。日にち・席の数は仮です。Google カレンダー、STORES 予約、Stripe は各社のサービスで、本物の画面は各社のデザインになります。</div></footer>
 
 <script>
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // reveal
-  var io=('IntersectionObserver' in window)&&!rm?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-  document.querySelectorAll('.rv').forEach(function(el,i){if(io){el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)}else el.classList.add('in')});
-
+  var $=function(id){return document.getElementById(id)};
   var WD=['日','月','火','水','木','金','土'];
-  // 仮の営業日：2027/1/13〜 平日10日分
-  function days(){var out=[],d=new Date(2027,0,13);while(out.length<10){var w=d.getDay();if(w>0&&w<6)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
-  var DAYS=days();
-  function fmt(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+WD[d.getDay()]+'）'}
   function yen(n){return n.toLocaleString('ja-JP')+'円'}
+  function fmt(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+WD[d.getDay()]+'）'}
+  // 仮の営業日：2027/1/13〜の平日10日（曜日はコードで計算）
+  var DAYS=(function(){var o=[],d=new Date(2027,0,13);while(o.length<10){var w=d.getDay();if(w>0&&w<6)o.push(new Date(d));d.setDate(d.getDate()+1)}return o})();
 
-  // 画面の切り替え
-  function flow(ph){
-    var scr=[].slice.call(ph.querySelectorAll('.scr')),bar=ph.querySelector('.prog i'),cur=0;
-    function go(n){scr[cur].classList.remove('on');scr[cur].classList.add('out');var old=scr[cur];setTimeout(function(){old.classList.remove('out')},460);cur=n;scr[n].classList.add('on');bar.style.width=((n+1)/scr.length*100)+'%';var f=scr[n].querySelector('input,button:not([data-back])');if(f&&n>0)setTimeout(function(){f.focus({preventScroll:true})},300)}
-    bar.style.width=(1/scr.length*100)+'%';
-    ph.addEventListener('click',function(e){if(e.target.closest('[data-back]'))go(cur-1);if(e.target.closest('[data-reset]'))go(0)});
-    return go;
-  }
-  function feed(el,html){var e=el.querySelector('.empty');if(e)e.remove();var it=document.createElement('div');it.className='it';it.innerHTML=html;el.prepend(it);while(el.children.length>4)el.lastChild.remove()}
+  // 最初の画面：数字のカウントと、見出しが1文字ずつ跳ねる
+  (function(){var t=$('ttl'),k=0;t.innerHTML=['ネット予約と、','前払い。'].map(function(w){return '<span class="nb" aria-hidden="true">'+w.split('').map(function(c){return '<span class="ch" style="animation-delay:'+(0.25+(k++)*0.05)+'s">'+c+'</span>'}).join('')+'</span>'}).join('');
+    var c=$('cnt');if(rm)return;c.textContent='0';var n=0,iv=setInterval(function(){n++;c.textContent=n;if(n>=3)clearInterval(iv)},220)})();
 
-  // ---- A
-  (function(){
-    var ph=document.getElementById('phA'),go=flow(ph),dEl=document.getElementById('aDays'),sEl=document.getElementById('aSlots'),next=document.getElementById('aNext1');
-    var TAKEN={};DAYS.forEach(function(d,i){TAKEN[i]={'12:00':i%3===1,'13:00':i%4===2}});
+  // ふわっと出す
+  var io=('IntersectionObserver' in window)&&!rm?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'}):null;
+  document.querySelectorAll('.rv,#tw').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+  document.querySelectorAll('#tw tbody tr').forEach(function(tr,i){tr.style.transitionDelay=(i*0.08)+'s'});
+
+  var S=[
+   {L:'A',th:'#5E6B3F',th2:'#EEF0E4',who:'Googleカレンダーの「予約スケジュール」で作る場合',h:'<span class="nb">空いている時間から、</span><span class="nb">予約。</span>',
+    p:'お店が「予約を受ける時間」を決めておくと、お客さんが空いている時間を選んで予約できます。入った予約は、お店のGoogleカレンダーに入ります。',
+    facts:['無料（予約ページ1つ）','1つの時間に1組','人数はお客さんが書く'],
+    real:'<b>本物では：</b>ホームページの「予約する」ボタンから、Google の予約ページが開きます（画面は Google のデザイン）。無料のままだと、お客さんへの確認やお知らせのメールは送られません（有料のプランで送れます）。',
+    good:['お金がかからない','同じ時間に予約が重ならない','日にちを決めるDMのやり取りが減る'],care:['1つの時間に1組まで。「12時に3組」は苦手','アレルギーなどは、メモ欄で書いてもらう形'],
+    shop:'お店のGoogleカレンダー'},
+   {L:'B',th:'#8A4B2A',th2:'#F4E7DA',who:'STORES 予約（無料のプランあり）で作る場合',h:'<span class="nb">12時に何組か、</span><span class="nb">受けられる予約。</span>',
+    p:'時間ごとに、あと何席空いているかを見せながら予約を受けます。前日には、お客さんへお知らせのメールが自動で届きます。',
+    facts:['無料のプランは月50件まで','前日のお知らせメール','席の数は仮（1回10席）'],
+    real:'<b>本物では：</b>ホームページから STORES 予約の予約ページが開きます（画面は STORES のデザイン）。「1回10席」のように席の数で受ける設定は、お店のアカウントで試して確かめてからご案内します。',
+    good:['12時・13時に何組か受けられる','前日のお知らせで、うっかり忘れが減りやすい','予約の一覧を、スマホでいつでも見られる'],care:['月の予約が50件を超えると、お金がかかる','最初の設定は、僕が横についてお手伝いします'],
+    shop:'お店の予約一覧'},
+   {L:'C',th:'#9A6A1A',th2:'#F6EBD3',who:'Stripe の「決済用リンク」で作る場合',h:'<span class="nb">お節を、</span><span class="nb">前払いで予約。</span>',
+    p:'今は「現金のみ・お店で受け取り」ですが、予約のときに先に払ってもらう形もできます。予約したのに取りに来ない、が起きにくくなります。',
+    facts:['月額なし','手数料は売れた分の3.6%','カード番号はお店も僕も持たない'],
+    real:'<b>本物では：</b>「お支払いへ」を押すと、Stripe の支払いページが開きます（画面は Stripe のデザイン）。カードの番号を入れるのは Stripe のページなので、お店のホームページには残りません。',
+    good:['月額がかからず、売れた分だけ手数料','予約したのに取りに来ない、が起きにくい','売上は決まった日に、お店の口座へ'],care:['26,000円なら手数料は約936円','お店の名前でアカウントを作り、審査がある','キャンセルの決まりをはっきり書いておく'],
+    shop:'お店の売上'}
+  ];
+  var cur=0,stepIdx=0,FEED=[[],[],[]],TOT=[0,0,0],reset=null;
+  var A_TAKEN=DAYS.map(function(_,i){return {'12:00':i%3===1,'13:00':i%4===2}});
+  var CAP=10,B_USED=DAYS.map(function(_,i){return {'12:00':[4,7,10,3,8,6,9,2,5,4][i],'13:00':[2,4,6,9,3,10,5,7,1,6][i]}});
+
+  function setSteps(n){var ii=$('steps').children;for(var k=0;k<ii.length;k++)ii[k].classList.toggle('on',k<=n)}
+  function showCard(n){var cs=$('deck').children;for(var k=0;k<cs.length;k++){cs[k].classList.toggle('on',k===n);cs[k].classList.toggle('past',k<n)}stepIdx=n;setSteps(n);var f=cs[n]&&cs[n].querySelector('input');if(f&&n===1&&!rm)setTimeout(function(){f.focus({preventScroll:true})},350)}
+  function drawFeed(){var f=$('feed'),it=FEED[cur];f.innerHTML=it.length?it.map(function(x,i){return '<div class="it"'+(i?' style="animation:none"':'')+'><b>'+x[0]+'</b><span>'+x[1]+'</span>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div>'}).join(''):'<p class="empty">左のスマホで予約すると、ここに入ります。</p>';
+    $('shopTot').innerHTML=cur===2?'<b>'+TOT[2].toLocaleString('ja-JP')+'</b>円':'<b>'+it.length+'</b>件'}
+  function countTo(el,from,to){if(rm){el.textContent=to.toLocaleString('ja-JP');return}var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)})(t0)}
+  function addFeed(row,add){FEED[cur].unshift(row);if(FEED[cur].length>4)FEED[cur].pop();var before=TOT[2];if(add)TOT[2]+=add;drawFeed();if(cur===2)countTo($('shopTot').querySelector('b'),before,TOT[2])}
+  function drawCheck(){var ck=$('deck').querySelector('.check');ck.classList.remove('go');void ck.getBoundingClientRect();ck.classList.add('go')}
+  function anim(el,k){if(!rm&&el.animate)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,delay:k*90,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'})}
+  function dayBtn(d,i,ok,pressed,cb){var b=document.createElement('button');b.type='button';b.className='day';b.disabled=!ok;b.setAttribute('aria-pressed',String(pressed));b.setAttribute('aria-label',fmt(d)+(ok?' 空きあり':' 満席'));b.innerHTML='<small>'+WD[d.getDay()]+'</small><b>'+d.getDate()+'</b><i>'+(ok?'空きあり':'満席')+'</i>';b.onclick=cb;return b}
+
+  function buildA(){
     var sel={d:null,t:null};
-    DAYS.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('aria-pressed','false');var free=!TAKEN[i]['12:00']||!TAKEN[i]['13:00'];b.disabled=!free;b.innerHTML='<small>'+WD[d.getDay()]+'</small><b>'+d.getDate()+'</b><i>'+(free?'空きあり':'満席')+'</i>';b.setAttribute('aria-label',fmt(d)+(free?' 空きあり':' 満席'));b.onclick=function(){sel.d=i;sel.t=null;[].forEach.call(dEl.children,function(x){x.setAttribute('aria-pressed',String(x===b))});slots()};dEl.appendChild(b)});
-    function slots(){sEl.innerHTML='';['12:00','13:00'].forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='slot';var tk=TAKEN[sel.d][t];b.disabled=tk;b.setAttribute('aria-pressed','false');b.innerHTML=t+'ごろ<span>'+(tk?'予約が入っています':'空いています')+'</span>';b.style.opacity=0;b.style.transform='translateY(8px)';setTimeout(function(){b.style.transition='opacity .4s,transform .4s,border-color .25s,background .25s';b.style.opacity='';b.style.transform=''},60+k*90);b.onclick=function(){sel.t=t;[].forEach.call(sEl.children,function(x){x.setAttribute('aria-pressed',String(x===b))});next.disabled=false};sEl.appendChild(b)});next.disabled=true}
-    next.onclick=function(){document.getElementById('aSum').innerHTML='<div><span>日にち</span><b>'+fmt(DAYS[sel.d])+'</b></div><div><span>時間</span><b>'+sel.t+'ごろ</b></div>';go(1)};
-    document.getElementById('aDone').onclick=function(){var n=document.getElementById('aName').value.trim(),num=document.getElementById('aNum').value;TAKEN[sel.d][sel.t]=true;document.getElementById('aOkTxt').textContent=fmt(DAYS[sel.d])+' '+sel.t+'ごろ・'+num;feed(document.getElementById('aFeed'),'<b>'+fmt(DAYS[sel.d])+' '+sel.t+'</b><span>'+(n?n+' さま':'お客さま')+'・'+num+'</span>');go(2);rebuild()};
-    function rebuild(){[].forEach.call(dEl.children,function(b,i){var free=!TAKEN[i]['12:00']||!TAKEN[i]['13:00'];b.disabled=!free;b.querySelector('i').textContent=free?'空きあり':'満席';b.setAttribute('aria-pressed','false')});sel={d:null,t:null};sEl.innerHTML='<p class="note">先に日にちを選んでください</p>';next.disabled=true;document.getElementById('aName').value=''}
-  })();
-
-  // ---- B
-  (function(){
-    var ph=document.getElementById('phB'),go=flow(ph),dEl=document.getElementById('bDays'),sEl=document.getElementById('bSlots'),next=document.getElementById('bNext1'),numEl=document.getElementById('bNum');
-    var CAP=8,USED={};DAYS.forEach(function(d,i){USED[i]={'12:00':[2,5,8,3,6,4,7,1,5,2][i],'13:00':[1,3,4,6,2,8,3,5,0,4][i]}});
-    var sel={d:null,t:null,n:2};
-    function setN(v){sel.n=Math.max(1,Math.min(8,v));numEl.textContent=sel.n+'名';numEl.animate&&!rm&&numEl.animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:250});drawDays();if(sel.d!==null)slots()}
-    document.getElementById('bMinus').onclick=function(){setN(sel.n-1)};document.getElementById('bPlus').onclick=function(){setN(sel.n+1)};
-    function left(i,t){return CAP-USED[i][t]}
-    function drawDays(){dEl.innerHTML='';DAYS.forEach(function(d,i){var ok=left(i,'12:00')>=sel.n||left(i,'13:00')>=sel.n;var b=document.createElement('button');b.type='button';b.className='day';b.disabled=!ok;b.setAttribute('aria-pressed',String(sel.d===i&&ok));b.innerHTML='<small>'+WD[d.getDay()]+'</small><b>'+d.getDate()+'</b><i>'+(ok?'空きあり':'満席')+'</i>';b.setAttribute('aria-label',fmt(d)+(ok?' 空きあり':' 満席'));b.onclick=function(){sel.d=i;sel.t=null;drawDays();slots()};dEl.appendChild(b)});if(sel.d!==null&&dEl.children[sel.d].disabled){sel.d=null;sEl.innerHTML='<p class="note">先に日にちを選んでください</p>';next.disabled=true}}
-    function dots(u,mine){var h='';for(var k=0;k<CAP;k++)h+='<i class="'+(k<u?'used':(k<u+mine?'mine':''))+'"></i>';return h}
-    function slots(){sEl.innerHTML='';next.disabled=true;['12:00','13:00'].forEach(function(t,k){var l=left(sel.d,t),ok=l>=sel.n;var b=document.createElement('button');b.type='button';b.className='slot';b.disabled=!ok;b.setAttribute('aria-pressed','false');b.innerHTML='<span style="color:var(--ink);font-weight:700;font-size:16px">'+t+'ごろ</span><span class="seats" aria-hidden="true">'+dots(USED[sel.d][t],0)+'</span><span>残り'+l+'席</span>';b.setAttribute('aria-label',t+'ごろ 残り'+l+'席');b.dataset.t=t;b.onclick=function(){sel.t=t;[].forEach.call(sEl.children,function(x){x.setAttribute('aria-pressed',String(x===b));x.querySelector('.seats').innerHTML=dots(USED[sel.d][x.dataset.t],x===b?sel.n:0)});next.disabled=false};sEl.appendChild(b)})}
+    $('deck').innerHTML=
+     '<div class="card on"><h3>日にちと時間</h3><p class="lbl">1月の営業日 <span class="demo">※仮の日にち</span></p><div class="days" id="dd"></div><p class="lbl">時間</p><div class="slots" id="ss"><p class="note">先に日にちを選んでください</p></div><button type="button" class="btn th" id="n1" disabled>次へ</button></div>'+
+     '<div class="card"><h3>お名前と人数</h3><div class="sum" id="sm"></div><div class="fld"><label class="lbl" for="nm">お名前</label><input id="nm" autocomplete="off" placeholder="例：はちはち 花子"></div><div class="fld"><label class="lbl" for="pp">人数</label><select id="pp"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名以上（ご相談）</option></select></div><p class="note">本物では、メールアドレスも入れてもらいます。デモなので入力は送られません。</p><div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn th" id="dn">予約する</button></div></div>'+
+     '<div class="card"><div class="ok"><svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>予約が入りました</h3><p id="ot"></p><div class="after"><b>本物の場合</b><br>お店のGoogleカレンダーに予約が入ります。無料のままでは、お客さんへのメールは送られません。</div><button type="button" class="btn line" data-reset>もう一度ためす</button></div></div>';
+    var dd=$('dd'),ss=$('ss'),n1=$('n1');
+    function drawDays(){dd.innerHTML='';DAYS.forEach(function(d,i){var ok=!A_TAKEN[i]['12:00']||!A_TAKEN[i]['13:00'];dd.appendChild(dayBtn(d,i,ok,sel.d===i,function(){sel.d=i;sel.t=null;drawDays();drawSlots()}))})}
+    function drawSlots(){ss.innerHTML='';n1.disabled=true;['12:00','13:00'].forEach(function(t,k){var tk=A_TAKEN[sel.d][t];var b=document.createElement('button');b.type='button';b.className='slot';b.disabled=tk;b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+t+'ごろ</b><span class="r">'+(tk?'予約が入っています':'空いています')+'</span>';anim(b,k);b.onclick=function(){sel.t=t;[].forEach.call(ss.children,function(x){x.setAttribute('aria-pressed',String(x===b))});n1.disabled=false};ss.appendChild(b)})}
     drawDays();
-    next.onclick=function(){document.getElementById('bSum').innerHTML='<div><span>日にち</span><b>'+fmt(DAYS[sel.d])+'</b></div><div><span>時間</span><b>'+sel.t+'ごろ</b></div><div><span>人数</span><b>'+sel.n+'名</b></div>';go(1)};
-    document.getElementById('bDone').onclick=function(){var n=document.getElementById('bName').value.trim();USED[sel.d][sel.t]+=sel.n;var l=left(sel.d,sel.t);document.getElementById('bOkTxt').textContent=fmt(DAYS[sel.d])+' '+sel.t+'ごろ・'+sel.n+'名（この回の残り '+l+'席）';feed(document.getElementById('bFeed'),'<b>'+fmt(DAYS[sel.d])+' '+sel.t+'</b><span>'+(n?n+' さま':'お客さま')+'・'+sel.n+'名'+(document.getElementById('bRem').checked?'・前日お知らせ':'')+'<br><small style="opacity:.75">この回の残り '+l+'/'+CAP+'席</small></span>');go(2);sel.d=null;sel.t=null;document.getElementById('bName').value='';drawDays();sEl.innerHTML='<p class="note">先に日にちを選んでください</p>';next.disabled=true};
-  })();
+    n1.onclick=function(){$('sm').innerHTML='<div><span>日にち</span><b>'+fmt(DAYS[sel.d])+'</b></div><div><span>時間</span><b>'+sel.t+'ごろ</b></div>';showCard(1)};
+    $('dn').onclick=function(){var n=$('nm').value.trim(),p=$('pp').value;A_TAKEN[sel.d][sel.t]=true;$('ot').textContent=fmt(DAYS[sel.d])+' '+sel.t+'ごろ・'+p;addFeed([fmt(DAYS[sel.d])+' '+sel.t,(n?n+' さま':'お客さま')+'・'+p]);showCard(2);drawCheck()};
+    return function(){sel={d:null,t:null};drawDays();ss.innerHTML='<p class="note">先に日にちを選んでください</p>';n1.disabled=true;$('nm').value=''};
+  }
+  function buildB(){
+    var sel={d:null,t:null,n:2};
+    $('deck').innerHTML=
+     '<div class="card on"><h3>人数・日にち・時間</h3><div class="stp"><span>人数</span><button type="button" id="mi" aria-label="人数を減らす">−</button><output id="nu">2名</output><button type="button" id="pl" aria-label="人数を増やす">＋</button></div><p class="lbl">日にち <span class="demo">※仮の日にち</span></p><div class="days" id="dd"></div><p class="lbl">時間と残りの席 <span class="demo">※仮（1回10席）</span></p><div class="slots" id="ss"><p class="note">先に日にちを選んでください</p></div><button type="button" class="btn th" id="n1" disabled>次へ</button></div>'+
+     '<div class="card"><h3>内容の確認</h3><div class="sum" id="sm"></div><div class="fld"><label class="lbl" for="nm">お名前</label><input id="nm" autocomplete="off" placeholder="例：はちはち 花子"></div><p class="note">本物では、メールアドレスも入れてもらいます。デモなので入力は送られません。</p><div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn th" id="dn">予約する</button></div></div>'+
+     '<div class="card"><div class="ok"><svg class="check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>予約が入りました</h3><p id="ot"></p><div class="after"><b>前日に届くメール（本物の場合）</b><br>「明日のご予約のお知らせ」が、お客さんに自動で届きます。</div><button type="button" class="btn line" data-reset>もう一度ためす</button></div></div>';
+    var dd=$('dd'),ss=$('ss'),n1=$('n1'),nu=$('nu');
+    function left(i,t){return CAP-B_USED[i][t]}
+    function dots(u,m){var h='';for(var k=0;k<CAP;k++)h+='<i class="'+(k<u?'used':(k<u+m?'mine':''))+'"></i>';return h}
+    function setN(v){sel.n=Math.max(1,Math.min(6,v));nu.textContent=sel.n+'名';if(!rm&&nu.animate)nu.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:260});drawDays();if(sel.d!==null)drawSlots()}
+    $('mi').onclick=function(){setN(sel.n-1)};$('pl').onclick=function(){setN(sel.n+1)};
+    function drawDays(){dd.innerHTML='';DAYS.forEach(function(d,i){var ok=left(i,'12:00')>=sel.n||left(i,'13:00')>=sel.n;if(!ok&&sel.d===i)sel.d=null;dd.appendChild(dayBtn(d,i,ok,sel.d===i,function(){sel.d=i;sel.t=null;drawDays();drawSlots()}))});if(sel.d===null){ss.innerHTML='<p class="note">先に日にちを選んでください</p>';n1.disabled=true}}
+    function drawSlots(){ss.innerHTML='';n1.disabled=true;['12:00','13:00'].forEach(function(t,k){var l=left(sel.d,t),ok=l>=sel.n;var b=document.createElement('button');b.type='button';b.className='slot';b.dataset.t=t;b.disabled=!ok;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',t+'ごろ 残り'+l+'席');b.innerHTML='<b>'+t+'ごろ</b><span class="seats" aria-hidden="true">'+dots(B_USED[sel.d][t],0)+'</span><span class="r">残り'+l+'席</span>';anim(b,k);b.onclick=function(){sel.t=t;[].forEach.call(ss.children,function(x){x.setAttribute('aria-pressed',String(x===b));x.querySelector('.seats').innerHTML=dots(B_USED[sel.d][x.dataset.t],x===b?sel.n:0)});n1.disabled=false};ss.appendChild(b)})}
+    drawDays();
+    n1.onclick=function(){$('sm').innerHTML='<div><span>日にち</span><b>'+fmt(DAYS[sel.d])+'</b></div><div><span>時間</span><b>'+sel.t+'ごろ</b></div><div><span>人数</span><b>'+sel.n+'名</b></div>';showCard(1)};
+    $('dn').onclick=function(){var n=$('nm').value.trim();B_USED[sel.d][sel.t]+=sel.n;var l=left(sel.d,sel.t);$('ot').textContent=fmt(DAYS[sel.d])+' '+sel.t+'ごろ・'+sel.n+'名（この回の残り'+l+'席）';addFeed([fmt(DAYS[sel.d])+' '+sel.t,(n?n+' さま':'お客さま')+'・'+sel.n+'名','この回の残り '+l+'/'+CAP+'席・前日にメール']);showCard(2);drawCheck()};
+    return function(){sel.d=null;sel.t=null;$('nm').value='';drawDays()};
+  }
+  function buildC(){
+    var n=1,U=26000;
+    $('deck').innerHTML=
+     '<div class="card on"><h3>お節のご予約</h3><div class="prod"><img src="../img/osechi.webp" alt="ハチハチのお節" width="96" height="96"><div><b>和洋折衷の2段重</b><span class="note">2〜4名分・米粉のシフォンケーキつき</span><div class="yen">26,000円</div></div></div><div class="stp"><span>個数</span><button type="button" id="mi" aria-label="個数を減らす">−</button><output id="nu">1個</output><button type="button" id="pl" aria-label="個数を増やす">＋</button></div><div class="fld"><label class="lbl" for="tk">受け取り <span class="demo">※仮</span></label><select id="tk"><option>12月31日 13:00〜14:00</option><option>12月31日 14:00〜15:00</option></select></div><div class="sum"><div><span>お支払い</span><b id="to">26,000円</b></div></div><button type="button" class="btn th" id="n1">お支払いへ</button></div>'+
+     '<div class="card"><h3>お支払い</h3><div class="gate"><div style="font-size:28px;line-height:1" aria-hidden="true">🔒</div><b>ここで Stripe の支払いページが開きます</b><p class="note" style="margin:0">本物では、お客さんがカードなどで支払います。カードの番号は Stripe のページで入れるので、お店のホームページには残りません。</p><div class="payby"><span>カード</span><span>Apple Pay</span><span>Google Pay</span></div><p class="note" style="margin:0"><span class="demo">デモ</span> 実際のお支払いはありません</p></div><div class="row"><button type="button" class="btn line" data-back>戻る</button><button type="button" class="btn th" id="dn">支払う（デモ）</button></div></div>'+
+     '<div class="card"><div class="ok"><div class="spin" id="sp"></div><svg class="check" viewBox="0 0 84 84" aria-hidden="true" hidden><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3 id="oh">確認しています…</h3><p id="ot"></p><div class="after"><b>お店に届くお知らせ（本物の場合）</b><br>「<span id="om">お節 1個・26,000円</span>のお支払いがありました」と、メールで届きます。売上は決まった日に、お店の銀行口座へ振り込まれます。</div><button type="button" class="btn line" data-reset>もう一度ためす</button></div></div>';
+    var nu=$('nu'),to=$('to');
+    function setN(v){n=Math.max(1,Math.min(5,v));nu.textContent=n+'個';to.textContent=yen(U*n);if(!rm&&to.animate)to.animate([{transform:'scale(1.15)'},{transform:'none'}],{duration:260})}
+    $('mi').onclick=function(){setN(n-1)};$('pl').onclick=function(){setN(n+1)};
+    $('n1').onclick=function(){showCard(1)};
+    $('dn').onclick=function(){var sp=$('sp'),ck=$('deck').querySelector('.check');sp.hidden=false;ck.hidden=true;ck.classList.remove('go');$('oh').textContent='確認しています…';$('ot').textContent='';showCard(2);
+      setTimeout(function(){sp.hidden=true;ck.hidden=false;drawCheck();$('oh').textContent='お支払い完了（デモ）';var tk=$('tk').value;$('ot').textContent='お節 '+n+'個・'+yen(U*n)+'／'+tk+' に受け取り';$('om').textContent='お節 '+n+'個・'+yen(U*n);var fee=Math.round(U*n*0.036);addFeed([yen(U*n),'お節 '+n+'個・'+tk,'手数料 '+yen(fee)+'／お店に入る '+yen(U*n-fee)],U*n)},rm?0:900)};
+    return function(){setN(1)};
+  }
+  var BUILD=[buildA,buildB,buildC];
+  $('deck').addEventListener('click',function(e){if(e.target.closest('[data-back]'))showCard(stepIdx-1);if(e.target.closest('[data-reset]')){reset&&reset();showCard(0)}});
 
-  // ---- C
-  (function(){
-    var ph=document.getElementById('phC'),go=flow(ph),n=1,U=26000,numEl=document.getElementById('cNum'),tot=document.getElementById('cTotal');
-    function setN(v){n=Math.max(1,Math.min(5,v));numEl.textContent=n+'個';tot.textContent=yen(U*n);tot.animate&&!rm&&tot.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:250})}
-    document.getElementById('cMinus').onclick=function(){setN(n-1)};document.getElementById('cPlus').onclick=function(){setN(n+1)};
-    document.getElementById('cPay').onclick=function(){go(1)};
-    document.getElementById('cDone').onclick=function(){var spin=document.getElementById('cSpin'),ck=document.getElementById('cCheck'),h=document.getElementById('cOkH'),t=document.getElementById('cOkTxt');spin.hidden=false;ck.hidden=true;h.textContent='確認しています…';t.textContent='';go(2);
-      setTimeout(function(){spin.hidden=true;ck.hidden=false;ck.querySelectorAll('circle,path').forEach(function(p){p.style.animation='none';p.getBoundingClientRect();p.style.animation=''});h.textContent='お支払い完了（デモ）';document.getElementById('cMailTxt').textContent='お節 '+n+'個・'+yen(U*n);t.textContent='お節 '+n+'個・'+yen(U*n)+'／'+document.getElementById('cTake').value+' に受け取り';
-        var fee=Math.round(U*n*0.036);feed(document.getElementById('cFeed'),'<b>'+yen(U*n)+'</b><span>お節 '+n+'個・'+document.getElementById('cTake').value.replace(/（.）/,'')+'<br><small style="opacity:.75">手数料 '+yen(fee)+'／お店に入る '+yen(U*n-fee)+'</small></span>')},rm?0:900)};
-  })();
+  function fillSide(s){$('meta').innerHTML='<span class="who">'+s.who+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p><ul class="facts">'+s.facts.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>';
+    $('real').innerHTML='<span aria-hidden="true">ⓘ</span><span>'+s.real+'</span>';
+    $('pros').innerHTML='<h4>いいところ</h4><ul class="g">'+s.good.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><h4>気をつけること</h4><ul class="c">'+s.care.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    $('shopH').textContent=s.shop}
+
+  function go(i,init){
+    if(i===cur&&!init)return;
+    var s=S[i],root=document.documentElement;
+    if(!init&&!rm){var w=$('wipe'),bt=$('t'+i).getBoundingClientRect(),sec=$('show').getBoundingClientRect();w.style.setProperty('--wx',(bt.left+bt.width/2-sec.left)+'px');w.style.setProperty('--wy',(bt.top+bt.height/2-sec.top)+'px');w.style.background=s.th;w.classList.remove('run');void w.getBoundingClientRect();w.classList.add('run')}
+    root.style.setProperty('--th',s.th);root.style.setProperty('--th2',s.th2);
+    var bl=$('bigL');if(!init&&!rm){bl.classList.add('leave');setTimeout(function(){bl.textContent=s.L;bl.classList.remove('leave')},280)}else bl.textContent=s.L;
+    $('pill').style.transform='translateX(calc('+i+' * (100% + 8px)))';
+    for(var k=0;k<3;k++){var t=$('t'+k);t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1}
+    $('panel').setAttribute('aria-labelledby','t'+i);
+    cur=i;$('prev').disabled=i===0;$('next').disabled=i===2;
+    var sw=document.querySelectorAll('.swap');
+    function fill(){fillSide(s);reset=BUILD[i]();showCard(0);drawFeed()}
+    if(init||rm)fill();else{sw.forEach(function(x){x.classList.add('hide')});setTimeout(function(){fill();sw.forEach(function(x){x.classList.remove('hide')})},300)}
+  }
+  [0,1,2].forEach(function(i){var t=$('t'+i);t.addEventListener('click',function(){go(i)});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(n!==null){e.preventDefault();go(n);$('t'+n).focus()}})});
+  $('prev').onclick=function(){if(cur>0){go(cur-1);$('show').scrollIntoView({behavior:rm?'auto':'smooth'})}};
+  $('next').onclick=function(){if(cur<2){go(cur+1);$('show').scrollIntoView({behavior:rm?'auto':'smooth'})}};
+  var sx=null;$('meta').addEventListener('pointerdown',function(e){sx=e.clientX});$('meta').addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>=40){if(dx<0&&cur<2)go(cur+1);if(dx>0&&cur>0)go(cur-1)}});
+  go(0,true);
 })();
 </script>
 </body>
