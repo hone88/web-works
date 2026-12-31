@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1月の進行チェック｜Web制作とVOICEUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141614);--ink:light-dark(#1e2b23,#eef2ee);--sub:light-dark(#56625b,#aab5ad);--g:light-dark(#2f6b3e,#7cc48c);--on-g:#fff;--soft:light-dark(#e1efe3,#1f3324);--line:light-dark(#dfe6df,#2f3a32);--card:light-dark(#f6f8f5,#1b201c);--warm:light-dark(#fbf1dc,#33290f);--warmink:light-dark(#7a5200,#f0c674);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.3;margin:0}
+.w{width:min(980px,100% - 32px);margin-inline:auto}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.1rem);margin-bottom:18px}
+a{color:inherit;text-underline-offset:4px}
+.note{font-size:14px;color:var(--sub)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.prog{position:fixed;inset:0 0 auto;height:4px;z-index:9;background:var(--g);transform-origin:0 50%;transform:scaleX(0)}
+.top{background:var(--g);color:var(--on-g);padding:44px 0 40px}
+.top small{font-weight:700;opacity:.9}
+.top h1{font-size:clamp(1.5rem,1.1rem + 2.6vw,3rem);margin:8px 0 14px}
+.top p{margin:0}
+.top h1 .ln{display:block;white-space:nowrap}
+.now{margin-top:22px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.now a{display:block;background:rgba(255,255,255,.15);border-radius:16px;padding:14px 16px;text-decoration:none;transition:transform .25s var(--spring),background .25s}
+.now a:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
+.now b{display:block;font-size:26px;font-family:"Zen Maru Gothic";line-height:1.2}
+.now span{font-size:15px;opacity:.95}
+.meter{margin-top:26px;display:flex;align-items:center;gap:14px;font-weight:700}
+.meter .bar{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:#fff;transition:width .6s var(--ease)}
+
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.when{font-family:"Zen Maru Gothic";font-weight:900;color:var(--g);font-size:20px;line-height:1.3}
+.when small{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.phase h3{font-size:20px;margin-bottom:8px}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;transition:background .2s}
+.todo input{appearance:none;flex:none;width:24px;height:24px;margin:3px 0 0;border:2px solid var(--g);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.todo input:checked{background:var(--g)}
+.todo input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.todo .t{display:block;font-weight:700}
+.todo .d{display:block;font-size:15px;color:var(--sub)}
+.todo label:has(input:checked) .t{text-decoration:line-through;color:var(--sub)}
+.key{background:var(--warm);color:var(--warmink);border-radius:14px;padding:12px 16px;font-weight:700;margin-top:10px}
+
+.talk{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.talk li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px}
+.talk li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-family:"Zen Maru Gothic"}
+.talk b{display:block}
+.talk span{font-size:15px;color:var(--sub)}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--g);color:#fff;font-weight:700}
+td.n{text-align:right;font-weight:900;white-space:nowrap}
+tr.hl td{background:var(--soft)}
+
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border-radius:16px;padding:16px 18px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card ul{margin:0;padding-left:1.1em;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.tag.ok{background:var(--soft);color:var(--g)}
+.tag.no{background:var(--warm);color:var(--warmink)}
+
+.judge{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.judge div{border-radius:16px;padding:16px 18px;border:2px solid var(--line)}
+.judge div:first-child{border-color:var(--g)}
+.judge b{display:block;font-family:"Zen Maru Gothic";font-size:20px}
+.rules{margin:0;padding-left:1.2em}
+footer{padding:36px 0 60px;border-top:1px solid var(--line)}
+@media (max-width:640px){.phase{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<header class="top">
+  <div class="w">
+    <small>ゆうき用｜Web制作とVOICEUP</small>
+    <h1><span class="ln">1月12日の打ち合わせから、</span><span class="ln">2月末の判断まで</span></h1>
+    <p>1店目（1/12に打ち合わせするお店）で、Webの相談とVOICEUPのお試しを進める流れ。チェックはこの端末に保存されます。</p>
+    <div class="now">
+      <a href="#prep"><b>〜1/11</b><span>持っていく資料をそろえる</span></a>
+      <a href="#meet"><b>1/12</b><span>打ち合わせ（Web→VOICEUP）</span></a>
+      <a href="#trial"><b>1月</b><span>QRを置いて、声を集める（無料）</span></a>
+      <a href="#judge"><b>2月末</b><span>続けるかを決める</span></a>
+    </div>
+    <div class="meter"><span id="pct">0%</span><div class="bar"><i id="bar"></i></div><span id="cnt">0 / 0</span></div>
+  </div>
+</header>
+
+<section id="flow">
+  <div class="w">
+    <h2 class="rv">流れとチェックリスト</h2>
+
+    <div class="phase rv" id="prep">
+      <div class="when">〜1/11<small>準備</small></div>
+      <div>
+        <h3>持っていく資料をそろえる</h3>
+        <ul class="todo">
+          <li><label><input type="checkbox" data-k="p1"><span><span class="t">Webの相談スライドに、試作のQRコードを貼る</span><span class="d">最後のスライドの [QRコード] の枠2つ</span></span></label></li>
+          <li><label><input type="checkbox" data-k="p2"><span><span class="t">相談スライドを通しで練習する（8枚）</span><span class="d">作れるもの → 更新 → できないこと → 安心 → 教えてほしいこと → 料金 → 触ってみて</span></span></label></li>
+          <li><label><input type="checkbox" data-k="p3"><span><span class="t">VOICEUPの提案スライド（7枚）と、1枚の提案書を用意</span><span class="d">提案書は印刷して置いて帰る用</span></span></label></li>
+          <li><label><input type="checkbox" data-k="p4"><span><span class="t">店名の入らない見本のQRポスターを用意</span><span class="d">お題「このお店に、あったらうれしいことは？」</span></span></label></li>
+          <li><label><input type="checkbox" data-k="p5"><span><span class="t">残りの資料を作る（料金表・声のレポート見本・同意書・卓上POP・声の使い方メモ）</span><span class="d">Claudeと1つずつ相談しながら作る</span></span></label></li>
+          <li><label><input type="checkbox" data-k="p6"><span><span class="t">タブレットかスマホで、スライドがすぐ開けるか確かめる</span></span></label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase rv" id="meet">
+      <div class="when">1/12<small>打ち合わせ</small></div>
+      <div>
+        <h3>Webの話が先、VOICEUPはあと</h3>
+        <ul class="todo">
+          <li><label><input type="checkbox" data-k="m1"><span><span class="t">相談スライドで、できること・できないことを伝える</span></span></label></li>
+          <li><label><input type="checkbox" data-k="m2"><span><span class="t">教えてほしいこと4つを聞いてメモする</span><span class="d">予約でいちばん手間なこと／見てほしいメニュー／使ってよい写真／予約の決まり</span></span></label></li>
+          <li><label><input type="checkbox" data-k="m3"><span><span class="t">最後に、VOICEUPを提案する</span><span class="d">「お客さんの声を1か月、無料で集めませんか」。押し売りに見せない</span></span></label></li>
+          <li><label><input type="checkbox" data-k="m4"><span><span class="t">OKなら、QRの置き場所を一緒に決める</span></span></label></li>
+          <li><label><input type="checkbox" data-k="m5"><span><span class="t">店名を出していいか、写真を使っていいかを聞く</span></span></label></li>
+        </ul>
+        <p class="key">お店の名前は、OKをもらうまでどこにも出さない。</p>
+      </div>
+    </div>
+
+    <div class="phase rv" id="trial">
+      <div class="when">1月<small>お試し（0円）</small></div>
+      <div>
+        <h3>QRを置いて、1か月だけ声を集める</h3>
+        <ul class="todo">
+          <li><label><input type="checkbox" data-k="t1"><span><span class="t">お店専用のお題とQRポスターを作って置く</span><span class="d">odai.js に1行足す → poster/?o=お題のID</span></span></label></li>
+          <li><label><input type="checkbox" data-k="t2"><span><span class="t">1週目：声の数を確かめて、短くお知らせ</span></span></label></li>
+          <li><label><input type="checkbox" data-k="t3"><span><span class="t">2週目：声の数を確かめて、短くお知らせ</span></span></label></li>
+          <li><label><input type="checkbox" data-k="t4"><span><span class="t">3週目：声の数を確かめて、短くお知らせ</span></span></label></li>
+          <li><label><input type="checkbox" data-k="t5"><span><span class="t">4週目：声の数を確かめて、短くお知らせ</span><span class="d">目標は20件</span></span></label></li>
+        </ul>
+        <p class="key">本番のデータにテスト投稿を増やさない。試すときはテスト用のデータで。</p>
+      </div>
+    </div>
+
+    <div class="phase rv" id="report">
+      <div class="when">1月末<small>レポート</small></div>
+      <div>
+        <h3>声のレポートを渡して、続けるかを聞く</h3>
+        <ul class="todo">
+          <li><label><input type="checkbox" data-k="r1"><span><span class="t">声のレポートを作って渡す</span><span class="d">集まった数／いちばん多い声／叶えたらどうなりそうか</span></span></label></li>
+          <li><label><input type="checkbox" data-k="r2"><span><span class="t">どの声に応えるかを、お店に選んでもらう</span></span></label></li>
+          <li><label><input type="checkbox" data-k="r3"><span><span class="t">「2月から、月々＋2,000円で続けますか？」と金額を出して聞く</span><span class="d">「いくらなら払う？」とは聞かない</span></span></label></li>
+          <li><label><input type="checkbox" data-k="r4"><span><span class="t">払う・払わないの理由も聞く</span><span class="d">付き合いで払ってくれただけか、見分けるため</span></span></label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase rv">
+      <div class="when">2月末<small>判断</small></div>
+      <div>
+        <h3>続けるかを決める（下の「2月末の判断」を見る）</h3>
+        <ul class="todo">
+          <li><label><input type="checkbox" data-k="j1"><span><span class="t">自分以外の声の数を数える</span></span></label></li>
+          <li><label><input type="checkbox" data-k="j2"><span><span class="t">お店が金額に「はい」と言ったかを記録する</span></span></label></li>
+          <li><label><input type="checkbox" data-k="j3"><span><span class="t">続ける／変える／止めるを決めて、引き継ぎメモに書く</span></span></label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">1/12の話す順番</h2>
+    <ol class="talk rv">
+      <li><span><b>お礼と自己紹介</b><span>広島工業大学 環境学部 食健康科学科2年。食を学んでいて、Webは独学</span></span></li>
+      <li><span><b>作れるもの</b><span>スマホで見やすいホームページ・予約メッセージ・営業日の表示</span></span></li>
+      <li><span><b>公開したあと</b><span>お店はInstagramに投稿するだけ。3日以内に反映、まちがいはその日のうちに直す</span></span></li>
+      <li><span><b>できないこと</b><span>本物のネット予約・ネットでの支払い・お客さんが増える約束</span></span></li>
+      <li><span><b>教えてほしいこと4つ</b><span>聞いてメモする</span></span></li>
+      <li><span><b>料金</b><span>試作は無料。続けたいと思ってもらえた場合だけ料金</span></span></li>
+      <li><span><b>試作を触ってもらう</b><span>QRコードで開いてもらう</span></span></li>
+      <li><span><b>VOICEUPの提案（最後）</b><span>お客さんの声を1か月無料で集める。お願いはQRを1枚置くことだけ</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">料金（お店に伝える言い方）</h2>
+    <div class="rv">
+      <table>
+        <tr><th>項目</th><th>内容</th><th style="text-align:right">金額</th></tr>
+        <tr><td>試作</td><td>トップ＋目玉の機能1つ</td><td class="n">無料</td></tr>
+        <tr><td>制作費</td><td>公開の前に銀行振り込み（請求書を送る）</td><td class="n">30,000円</td></tr>
+        <tr><td>月々のサポート</td><td>更新と直しはすべてこちら。いつでもやめられる（前の月の末日までに連絡）</td><td class="n">5,000円／月</td></tr>
+        <tr><td>アドレス代</td><td>お店の名義で取る</td><td class="n">年に数千円</td></tr>
+        <tr class="hl"><td>声のレポート（VOICEUP）</td><td>月々のサポートとは別の料金。1月はお試しで0円、2月から続けるかを決めてもらう</td><td class="n">＋2,000円／月</td></tr>
+      </table>
+      <p class="note">声のレポートを月々のサポートに含めないのは、声だけにお金を払う価値があるかを確かめるため。</p>
+    </div>
+  </div>
+</section>
+
+<section id="judge">
+  <div class="w">
+    <h2 class="rv">2月末の判断</h2>
+    <p class="rv">見るのは2つだけ：<b>自分以外の声の数</b>と、<b>お店が月2,000円に「はい」と言ったか</b>。</p>
+    <div class="judge rv">
+      <div><b>続ける</b>声が集まり、お店も払う → 2店目を探す。地域・大学へ広げる準備</div>
+      <div><b>変える</b>どちらか片方だけ → お題・置き場所・見せ方・金額を変えて、もう1か月</div>
+      <div><b>止める</b>声も来ず、払う気もない → お店向けはやめて、次の形を考える</div>
+    </div>
+    <p class="note rv">分からないこと：1店舗だけだと、たまたまかもしれない。付き合いで払ってくれたかもしれない。</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">資料と作るもの</h2>
+    <div class="cards rv">
+      <div class="card"><h3>Webの相談</h3><ul><li>相談スライド（8枚）<span class="tag ok">できた</span></li><li>相談資料（ドキュメント）<span class="tag ok">できた</span></li><li>Web制作 まとめ<span class="tag ok">更新済み</span></li><li>お店への説明ガイド<span class="tag ok">できた</span></li></ul></div>
+      <div class="card"><h3>VOICEUP（お店向け）</h3><ul><li>提案スライド（7枚）<span class="tag ok">できた</span></li><li>提案書（1枚）<span class="tag ok">できた</span></li><li>料金表<span class="tag no">これから</span></li><li>声のレポート見本<span class="tag no">これから</span></li><li>お試しの同意書<span class="tag no">これから</span></li></ul></div>
+      <div class="card"><h3>お店に置くもの</h3><ul><li>QRポスター（店名なしの見本）<span class="tag no">これから</span></li><li>卓上POP・小さいカード<span class="tag no">これから</span></li><li>声の使い方メモ<span class="tag no">これから</span></li></ul></div>
+    </div>
+    <p class="note rv">資料はぜんぶ、新しいアカウントのGoogleドライブ「Web制作」フォルダにある。</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="rv">守ること</h2>
+    <ul class="rules rv">
+      <li>お店の名前は、OKをもらう前に公開しない</li>
+      <li>本番のデータにテスト投稿を増やさない</li>
+      <li>架空の数字には「※イメージ」をつける</li>
+      <li>関わっている団体の名前やイベントを、VOICEUPの営業や声集めに使わない</li>
+      <li>お客さんの名前や連絡先は集めない。顔が写った写真は使わない</li>
+      <li>パスワードや鍵はチャットに貼らない</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="w note">最終更新：2026年12月31日｜検索には出ないページです</div></footer>
+
+<script>
+(() => {
+  const KEY = 'flow-fecc900b';
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const boxes = [...document.querySelectorAll('.todo input')];
+  const meter = () => {
+    const done = boxes.filter(b => b.checked).length;
+    const p = Math.round(done / boxes.length * 100);
+    document.getElementById('pct').textContent = p + '%';
+    document.getElementById('cnt').textContent = done + ' / ' + boxes.length;
+    document.getElementById('bar').style.width = p + '%';
+  };
+  boxes.forEach(b => {
+    b.checked = !!S[b.dataset.k];
+    b.addEventListener('change', () => { S[b.dataset.k] = b.checked; save(); meter(); });
+  });
+  meter();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  const prog = document.getElementById('prog');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    prog.style.transform = 'scaleX(' + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
