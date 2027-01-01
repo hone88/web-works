@@ -64,7 +64,7 @@ const canvasTex = (w, h, draw, srgb = true) => {
 
 // ---------- 材質 ----------
 const SEG = FX >= 1 ? 2 : 1; // ①サブディビジョン：分割を増やして角をなめらかに
-const paint = new THREE.MeshPhysicalMaterial({ color: 0x676c75, metalness: 0.55, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+const paint = new THREE.MeshPhysicalMaterial({ color: 0x636b74, metalness: 0.5, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.45 }); // 実車：青みのあるスレートグレー（クリアが弱って少しつや消し）
 const stripe = new THREE.MeshPhysicalMaterial({ color: 0xecebe6, roughness: 0.45, clearcoat: 0.4 });
 const chrome = new THREE.MeshStandardMaterial({ color: 0xf4f4f4, metalness: 1, roughness: 0.1 });
 const glass = new THREE.MeshPhysicalMaterial({ color: 0x10161c, metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.6, clearcoat: 1 });
@@ -195,13 +195,20 @@ const roofY = 1.4;
 // ---------- ストライプ（屋根→バックドア）・屋根のクリアはがれ ----------
 let peelMat = null;
 if (FX >= 3) {
-  const t = canvasTex(512, 256, (x, w, h) => {
-    for (let i = 0; i < 46; i++) {
-      const cx = rnd() * w, cy = rnd() * h, r = 10 + rnd() * 42;
-      const gr = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-      gr.addColorStop(0, 'rgba(196,200,206,.7)'); gr.addColorStop(.7, 'rgba(180,185,192,.38)'); gr.addColorStop(1, 'rgba(200,204,210,0)');
-      x.fillStyle = gr; x.beginPath(); x.ellipse(cx, cy, r * 1.4, r * (0.5 + rnd() * 0.6), rnd() * 3, 0, Math.PI * 2); x.fill();
+  // 実車写真のクリアはがれ：霜のようなギザギザのふちの白い島（屋根のふち寄りに多い）
+  const t = canvasTex(1024, 512, (x, w, h) => {
+    const N = 64, grid = new Float32Array((N + 1) * (N + 1)); for (let i = 0; i < grid.length; i++) grid[i] = rnd();
+    const vn = (u, v) => { u *= N; v *= N; const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, a = grid[j * (N + 1) + i], b = grid[j * (N + 1) + i + 1], c = grid[(j + 1) * (N + 1) + i], d = grid[(j + 1) * (N + 1) + i + 1], su = fu * fu * (3 - 2 * fu), sv = fv * fv * (3 - 2 * fv); return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv; };
+    const img = x.createImageData(w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let X = 0; X < w; X++) {
+      const u = X / w, v = y / h;
+      let n = 0, amp = 0.5, fr = 0.06; for (let o = 0; o < 6; o++) { n += vn((u * fr * 2) % 1, (v * fr) % 1) * amp; amp *= 0.5; fr *= 2.1; }
+      const edge = Math.max(Math.abs(u - 0.5) * 2, Math.abs(v - 0.5) * 2); // ふちほど出やすい
+      const k = n + edge * 0.3 - 0.7;
+      const a = k > 0 ? Math.min(1, k * 9) : 0;
+      const i = (y * w + X) * 4; d[i] = 214; d[i + 1] = 218; d[i + 2] = 224; d[i + 3] = a * 185;
     }
+    x.putImageData(img, 0, 0);
   });
   peelMat = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9, depthWrite: false });
 }
@@ -223,48 +230,61 @@ const engine = new THREE.Group(); car.add(engine);
   for (const zc of [-0.11, 0.11]) { const st = add(new THREE.BoxGeometry(L - 0.02, 0.006, 0.13), stripe, cx, cy + 0.012, zc, bonnet); st.rotation.z = ang; }
   if (peelMat) { const pm = peelMat.clone(); pm.opacity = 0.55; const p = add(new THREE.PlaneGeometry(0.56, 1.1), pm, cx, cy + 0.016, 0, bonnet); p.rotation.x = -Math.PI / 2; p.rotation.y = -ang; }
   // エンジンルームの中身（開いたときだけ見える）
-  add(new THREE.BoxGeometry(0.58, 0.012, 1.18), new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: 0.9 }), 1.17, 0.915, 0, engine);
-  add(new THREE.BoxGeometry(0.32, 0.12, 0.5), engineMat, 1.18, 0.9, 0.05, engine);
-  add(new THREE.BoxGeometry(0.34, 0.06, 0.2), new THREE.MeshStandardMaterial({ color: 0x1d1f22, roughness: 0.6 }), 1.2, 0.98, 0.05, engine);
-  add(new THREE.BoxGeometry(0.04, 0.08, 0.9), new THREE.MeshStandardMaterial({ color: 0x2a3036, metalness: 0.5, roughness: 0.5 }), 1.42, 0.95, 0, engine);
-  add(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 20), chrome, 1.42, 1.0, 0.32, engine);
-  add(new THREE.BoxGeometry(0.16, 0.12, 0.22), new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6 }), 1.1, 0.92, -0.42, engine);
-  add(new THREE.BoxGeometry(0.1, 0.18, 0.04), new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.8 }), 1.18, 0.92, 0.33, engine);
+  // 実車のエンジンルームの写真を、上から見た面に貼る（写真の上＝フロントガラス側）
+  const bayTex = new THREE.TextureLoader().load('./tex/engine.jpg', () => { dirty = true; });
+  bayTex.colorSpace = THREE.SRGBColorSpace; bayTex.anisotropy = 4;
+  const bay = add(new THREE.PlaneGeometry(1.18, 0.62), new THREE.MeshStandardMaterial({ map: bayTex, roughness: 0.75, metalness: 0.15 }), 1.17, 0.94, 0, engine);
+  bay.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  // ボンネットの裏（銀色）
+  const under = add(new THREE.BoxGeometry(0.58, 0.004, 1.2), new THREE.MeshStandardMaterial({ color: 0xa7a9ab, roughness: 0.7, metalness: 0.3 }), 0.3, -0.045, 0, bonnet); under.rotation.z = -0.116;
   engine.visible = false;
 }
 const enginePos = new THREE.Vector3(1.2, 1.0, 0.05);
 
-// ---------- 前：丸目ヘッドライト・小さな丸ランプ・メッキグリル・バンパー ----------
-const headlightPos = new THREE.Vector3(1.75, 0.66, 0.5);
+// ---------- 前：丸目ヘッドライト・グリル内の丸いフォグ・四角いウインカー・メッキバンパー（実車写真に合わせて） ----------
+const headlightPos = new THREE.Vector3(1.75, 0.68, 0.52);
 const glints = [];
 {
   for (const sgn of [1, -1]) {
-    const bucket = add(new THREE.CylinderGeometry(0.115, 0.125, 0.12, 24 * SEG), paint, 1.68, 0.66, sgn * 0.5); bucket.rotation.z = Math.PI / 2;
-    const ring = add(new THREE.TorusGeometry(0.102, 0.015, 8 * SEG, 24 * SEG), chrome, 1.745, 0.66, sgn * 0.5); ring.rotation.y = Math.PI / 2;
-    const l = add(new THREE.SphereGeometry(0.1, 16 * SEG, 8 * SEG, 0, Math.PI * 2, 0, Math.PI / 2), lens, 1.738, 0.66, sgn * 0.5); l.rotation.z = -Math.PI / 2; l.scale.y = 0.35;
-    const w = add(new THREE.CylinderGeometry(0.042, 0.042, 0.03, 12 * SEG), amber, 1.705, 0.5, sgn * 0.4); w.rotation.z = Math.PI / 2;
-    const wr = add(new THREE.TorusGeometry(0.042, 0.007, 6, 12 * SEG), chrome, 1.722, 0.5, sgn * 0.4); wr.rotation.y = Math.PI / 2;
-    glints.push(new THREE.Vector3(1.775, 0.7, sgn * 0.5 + 0.035));
+    const bucket = add(new THREE.CylinderGeometry(0.12, 0.13, 0.14, 24 * SEG), paint, 1.67, 0.68, sgn * 0.52); bucket.rotation.z = Math.PI / 2;
+    const ring = add(new THREE.TorusGeometry(0.11, 0.02, 8 * SEG, 24 * SEG), chrome, 1.742, 0.68, sgn * 0.52); ring.rotation.y = Math.PI / 2;
+    const l = add(new THREE.SphereGeometry(0.105, 16 * SEG, 8 * SEG, 0, Math.PI * 2, 0, Math.PI / 2), lens, 1.735, 0.68, sgn * 0.52); l.rotation.z = -Math.PI / 2; l.scale.y = 0.35;
+    // ライトの下の四角いウインカー（クリアレンズ）
+    const ts = add(new THREE.BoxGeometry(0.035, 0.055, 0.13), amber, 1.705, 0.47, sgn * 0.5); ts.material = amber;
+    add(new THREE.BoxGeometry(0.03, 0.065, 0.14), chrome, 1.697, 0.47, sgn * 0.5);
+    // グリルの両端の丸いフォグランプ
+    const fgl = add(new THREE.CylinderGeometry(0.048, 0.048, 0.03, 16 * SEG), lens, 1.735, 0.55, sgn * 0.27); fgl.rotation.z = Math.PI / 2;
+    const fr = add(new THREE.TorusGeometry(0.05, 0.01, 6, 16 * SEG), chrome, 1.752, 0.55, sgn * 0.27); fr.rotation.y = Math.PI / 2;
+    // バンパーの縦のメッキ（オーバーライダー）
+    const ov = add(new THREE.CapsuleGeometry(0.03, 0.1, 4, 8 * SEG), chrome, 1.775, 0.34, sgn * 0.36);
+    glints.push(new THREE.Vector3(1.775, 0.72, sgn * 0.52 + 0.035));
   }
+  // 横に広いメッキグリル（横桟）
   const frame = new THREE.Shape();
-  const gw = 0.24, gh = 0.12, rr = 0.08;
+  const gw = 0.36, gh = 0.125, rr = 0.1;
   frame.moveTo(-gw + rr, -gh); frame.lineTo(gw - rr, -gh); frame.quadraticCurveTo(gw, -gh, gw, -gh + rr); frame.lineTo(gw, gh - rr); frame.quadraticCurveTo(gw, gh, gw - rr, gh);
   frame.lineTo(-gw + rr, gh); frame.quadraticCurveTo(-gw, gh, -gw, gh - rr); frame.lineTo(-gw, -gh + rr); frame.quadraticCurveTo(-gw, -gh, -gw + rr, -gh);
-  const hole = new THREE.Path(); hole.absellipse(0, 0, gw - 0.025, gh - 0.025, 0, Math.PI * 2); frame.holes.push(hole);
-  const fg = new THREE.ExtrudeGeometry(frame, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2 * SEG, curveSegments: 12 * SEG });
-  const f = add(fg, chrome, 1.705, 0.6, 0); f.rotation.y = Math.PI / 2;
-  add(new THREE.BoxGeometry(0.02, gh * 2 - 0.05, gw * 2 - 0.05), blackTrim, 1.712, 0.6, 0);
-  for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(0.02, 0.014, gw * 2 - 0.08 - Math.abs(i) * 0.03), chrome, 1.73, 0.6 + i * 0.037, 0);
-  for (const xx of [1.74, -1.74]) { const b = add(new THREE.CapsuleGeometry(0.05, 1.3, 4 * SEG, 10 * SEG), chrome, xx, 0.3, 0); b.rotation.x = Math.PI / 2; }
-  add(new THREE.BoxGeometry(0.012, 0.165, 0.33), plate, 1.72, 0.42, 0); // 番号は入れない
+  const hole = new THREE.Path(); hole.absellipse(0, 0, gw - 0.028, gh - 0.028, 0, Math.PI * 2); frame.holes.push(hole);
+  const fg = new THREE.ExtrudeGeometry(frame, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 * SEG, curveSegments: 14 * SEG });
+  const f = add(fg, chrome, 1.705, 0.56, 0); f.rotation.y = Math.PI / 2;
+  add(new THREE.BoxGeometry(0.02, gh * 2 - 0.05, gw * 2 - 0.05), blackTrim, 1.712, 0.56, 0);
+  for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(0.016, 0.012, gw * 2 - 0.1 - Math.abs(i) * 0.04), chrome, 1.73, 0.56 + i * 0.04, 0);
+  const emb = add(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 20), new THREE.MeshStandardMaterial({ color: 0x24303c, metalness: 0.6, roughness: 0.3 }), 1.742, 0.6, 0); emb.rotation.z = Math.PI / 2; emb.scale.set(1, 1, 1.5);
+  // メッキバンパー（前後）
+  for (const xx of [1.745, -1.745]) { const b = add(new THREE.CapsuleGeometry(0.045, 1.28, 4 * SEG, 10 * SEG), chrome, xx, 0.32, 0); b.rotation.x = Math.PI / 2; }
+  add(new THREE.BoxGeometry(0.012, 0.15, 0.3), plate, 1.79, 0.34, 0); // バンパー中央のナンバー（番号は入れない）
 }
 
 // ---------- 後ろ：縦長テールランプ・メッキの飾り・高い位置のナンバー ----------
 const tailPos = new THREE.Vector3(-1.72, 0.66, 0.6);
 {
   for (const sgn of [1, -1]) {
-    add(new THREE.BoxGeometry(0.05, 0.14, 0.11), amber, -1.705, 0.74, sgn * 0.6);
-    add(new THREE.BoxGeometry(0.05, 0.16, 0.11), redLamp, -1.705, 0.59, sgn * 0.6);
+    // テールランプ：上からオレンジ・透明・赤の3段（実車写真）
+    add(new THREE.BoxGeometry(0.05, 0.1, 0.11), amber, -1.705, 0.79, sgn * 0.6);
+    add(new THREE.BoxGeometry(0.05, 0.05, 0.11), lens, -1.705, 0.715, sgn * 0.6);
+    add(new THREE.BoxGeometry(0.05, 0.15, 0.11), redLamp, -1.705, 0.6, sgn * 0.6);
+    add(new THREE.BoxGeometry(0.04, 0.32, 0.125), chrome, -1.697, 0.7, sgn * 0.6);
+    add(new THREE.CapsuleGeometry(0.028, 0.08, 4, 8 * SEG), chrome, -1.775, 0.34, sgn * 0.3);
   }
   add(new THREE.BoxGeometry(0.03, 0.03, 0.46), chrome, -1.714, 0.715, 0);
   add(new THREE.BoxGeometry(0.01, 0.2, 0.4), blackTrim, -1.702, 0.58, 0);
@@ -274,13 +294,19 @@ const tailPos = new THREE.Vector3(-1.72, 0.66, 0.6);
 // ---------- ミラー・ドアノブ・下回り ----------
 {
   for (const sgn of [1, -1]) {
-    add(new THREE.BoxGeometry(0.03, 0.05, 0.1), paint, 0.72, 0.96, sgn * 0.72);
-    const m = add(new THREE.BoxGeometry(0.1, 0.09, 0.05), paint, 0.69, 1.0, sgn * 0.79); m.rotation.y = sgn * 0.15;
+    add(new THREE.BoxGeometry(0.04, 0.05, 0.08), blackTrim, 0.72, 0.96, sgn * 0.72);
+    // メッキのドアミラー（丸みのある卵形）
+    const m = add(new THREE.SphereGeometry(0.06, 14 * SEG, 10 * SEG), chrome, 0.69, 1.0, sgn * 0.8); m.scale.set(0.9, 0.8, 1.5); m.rotation.y = sgn * 0.15;
+    // ドアバイザー（窓の上のスモーク）
+    const vz = add(new THREE.BoxGeometry(1.1, 0.05, 0.012), new THREE.MeshPhysicalMaterial({ color: 0x1a1c20, transparent: true, opacity: 0.55, roughness: 0.1 }), 0.02, 1.33, sgn * 0.69); vz.rotation.x = sgn * 0.5;
     add(new THREE.BoxGeometry(0.12, 0.022, 0.02), chrome, 0.05, 0.8, sgn * 0.742);
     add(new THREE.BoxGeometry(0.12, 0.022, 0.02), chrome, -0.78, 0.8, sgn * 0.742);
-    add(new THREE.BoxGeometry(3.0, 0.02, 0.015), blackTrim, 0, 0.5, sgn * 0.74);
+    add(new THREE.BoxGeometry(1.62, 0.018, 0.015), chrome, 0, 0.43, sgn * 0.742); // ドア下のメッキモール（タイヤの間だけ）
   }
-  add(new THREE.BoxGeometry(3.1, 0.08, 1.3), blackTrim, 0, 0.19, 0);
+  add(new THREE.BoxGeometry(1.5, 0.08, 1.1), blackTrim, 0, 0.19, 0);
+  // 屋根の右前のアンテナ
+  add(new THREE.BoxGeometry(0.06, 0.03, 0.04), blackTrim, 0.05, roofY + 0.055, 0.42);
+  const ant = add(new THREE.CylinderGeometry(0.003, 0.004, 0.42, 6), blackTrim, -0.12, roofY + 0.12, 0.42); ant.rotation.z = 1.2;
 }
 
 // ---------- 室内：ダッシュボード・ナビ・革シート ----------
@@ -304,23 +330,30 @@ const spinners = [], steerers = [];
   for (let i = 0; i <= 16; i++) { const a = -Math.PI / 2 + (i / 16) * Math.PI; tireProfile.push(new THREE.Vector2(0.205 + Math.cos(a) * 0.065, Math.sin(a) * 0.078)); }
   const tireGeo = new THREE.LatheGeometry([new THREE.Vector2(0.17, -0.075), ...tireProfile, new THREE.Vector2(0.17, 0.075)], 32 * SEG);
   const rimGeo = new THREE.CylinderGeometry(0.168, 0.168, 0.1, 24 * SEG, 1, true);
-  const faceGeo = new THREE.CircleGeometry(0.165, 24 * SEG);
-  const spokeGeo = new THREE.BoxGeometry(0.13, 0.03, 0.02);
+  // ミニライト風：銀の円盤に8つのしずく形の窓（窓の奥は暗い）
+  const fs = new THREE.Shape(); fs.absarc(0, 0, 0.165, 0, Math.PI * 2, false);
+  for (let k = 0; k < 8; k++) {
+    const a = (k + 0.5) / 8 * Math.PI * 2, hp = new THREE.Path(), pts = [];
+    for (let i = 0; i <= 20; i++) { const t = i / 20 * Math.PI * 2, rr = 0.108 + Math.cos(t) * 0.042, ww = (0.012 + 0.016 * (1 + Math.cos(t)) / 2) * Math.sin(t); pts.push(new THREE.Vector2(Math.cos(a) * rr - Math.sin(a) * ww, Math.sin(a) * rr + Math.cos(a) * ww)); }
+    hp.setFromPoints(pts); fs.holes.push(hp);
+  }
+  const faceGeo = new THREE.ShapeGeometry(fs, 8 * SEG);
+  const backGeo = new THREE.CircleGeometry(0.16, 24 * SEG);
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.3 });
+  const capRing = new THREE.MeshStandardMaterial({ color: 0x2f6fd0, roughness: 0.3, metalness: 0.2 });
   const hubGeo = new THREE.CylinderGeometry(0.04, 0.045, 0.03, 16 * SEG);
   const lipGeo = new THREE.TorusGeometry(0.166, 0.012, 6 * SEG, 24 * SEG);
-  const faceMat = new THREE.MeshStandardMaterial({ color: 0x3b3e42, metalness: 0.6, roughness: 0.5 });
+  const faceMat = new THREE.MeshStandardMaterial({ color: 0x1c1d1f, metalness: 0.4, roughness: 0.7 });
   for (const x of [FX0, RX]) for (const sgn of [1, -1]) {
     const steer = new THREE.Group(); steer.position.set(x, WR, sgn * 0.645); car.add(steer);
     const w = new THREE.Group(); steer.add(w);
     const t = new THREE.Mesh(tireGeo, rubber); t.rotation.x = Math.PI / 2; w.add(t);
     const rim = new THREE.Mesh(rimGeo, alloy); rim.rotation.x = Math.PI / 2; w.add(rim);
-    const face = new THREE.Mesh(faceGeo, faceMat); face.position.z = sgn * 0.03; if (sgn < 0) face.rotation.y = Math.PI; w.add(face);
+    const back = new THREE.Mesh(backGeo, faceMat); back.position.z = sgn * 0.01; if (sgn < 0) back.rotation.y = Math.PI; w.add(back);
+    const face = new THREE.Mesh(faceGeo, alloy); face.position.z = sgn * 0.045; if (sgn < 0) face.rotation.y = Math.PI; w.add(face);
     const lip = new THREE.Mesh(lipGeo, alloy); lip.position.z = sgn * 0.05; w.add(lip);
-    for (let k = 0; k < 8; k++) {
-      const s = new THREE.Mesh(spokeGeo, alloy); const a = (k / 8) * Math.PI * 2;
-      s.position.set(Math.cos(a) * 0.09, Math.sin(a) * 0.09, sgn * 0.045); s.rotation.z = a; w.add(s);
-    }
-    const hub = new THREE.Mesh(hubGeo, alloy); hub.rotation.x = Math.PI / 2; hub.position.z = sgn * 0.05; w.add(hub);
+    const hub = new THREE.Mesh(hubGeo, capMat); hub.rotation.x = Math.PI / 2; hub.position.z = sgn * 0.055; w.add(hub);
+    const cr = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 6, 16), capRing); cr.position.z = sgn * 0.07; w.add(cr);
     spinners.push(w); if (x > 0) steerers.push(steer);
   }
 }
@@ -478,7 +511,7 @@ function frame(t) {
     drive = car.position.x + p * 1.2;
     const open = bump(p, 2, 0.75);
     bonnet.rotation.z = open * 0.95;
-    engine.visible = open > 0.02; engine.scale.setScalar(Math.max(0.001, Math.min(1, open * 1.4)));
+    engine.visible = open > 0.04;
     const st = bump(p, 4, 0.8) * 0.42;
     for (const s of steerers) s.rotation.y = st;
   }
