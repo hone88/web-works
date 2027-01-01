@@ -176,6 +176,15 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .todo input:checked::after{content:"";width:5px;height:10px;border:solid #07090b;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .todo input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .todo .t{font-weight:700}
+.chip{display:inline-block;font:700 10px/1 "Space Grotesk";letter-spacing:.08em;padding:4px 7px;border-radius:6px;margin-right:8px;vertical-align:2px;font-style:normal}
+.chip.cw{background:#1f2622;color:#cfd8d2;box-shadow:0 0 0 1px #34403a inset}
+.chip.cv{background:rgba(61,220,132,.14);color:var(--g)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 22px}
+.tabs button{all:unset;cursor:pointer;display:inline-flex;white-space:nowrap;align-items:center;padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;color:var(--sub);box-shadow:0 0 0 1px var(--line) inset;transition:all .25s}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:0 0 0 1px var(--g) inset;background:rgba(61,220,132,.08)}
+.tabs button:focus-visible{outline:2px solid var(--g)}
+.todo li.hide,.step.hide,.warn.hide{display:none}
+.legend{display:flex;gap:10px;margin:-14px 0 22px;font-size:13px;color:var(--sub);align-items:center}
 .todo small{display:block;color:var(--sub);font-size:14px}
 .todo label:has(input:checked) .t{color:var(--sub);text-decoration:line-through}
 .warn{margin:0 22px 22px 102px;padding:10px 14px;border-radius:12px;background:rgba(255,194,74,.1);color:var(--amber);font-weight:700;font-size:14px}
@@ -289,6 +298,7 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
 <section id="steps">
   <div class="w">
     <h2 class="sec-h"><small class="en">STEPS</small>やること</h2>
+    <div class="tabs" role="tablist"><button role="tab" data-f="all" aria-selected="true">すべて</button><button role="tab" data-f="w" aria-selected="false"><i class="chip cw">WEB</i>ホームページ制作</button><button role="tab" data-f="v" aria-selected="false"><i class="chip cv">VOICEUP</i>声のサービス</button></div>
     <div class="steps" id="steplist"></div>
   </div>
 </section>
@@ -337,39 +347,39 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   </div>
 </section>
 
-<footer><div class="w en">LAST UPDATE 2027.01.01 · NOINDEX</div></footer>
+<footer><div class="w en">LAST UPDATE 2027.01.01 (2) · NOINDEX</div></footer>
 
 <script>
 (() => {
   const STEPS = [
     {id:'s1', when:'〜1/11', title:'資料をそろえる', part:'GLASS → SCREEN', lead:'持っていくものを、全部そろえる。', tasks:[
-      ['p1','相談スライドに試作のQRを貼る'],
-      ['p2','相談スライドを通しで練習'],
-      ['p3','VOICEUPのスライドと提案書を用意','提案書は印刷'],
-      ['p4','店名なしの見本QRポスター'],
-      ['p5','料金表・レポート見本・同意書・POP・使い方メモ'],
-      ['p6','タブレットでスライドが開くか確認']]},
+      ['p1','相談スライドに試作のQRを貼る','','w'],
+      ['p2','相談スライドを通しで練習','','w'],
+      ['p3','VOICEUPのスライドと提案書を用意','提案書は印刷','v'],
+      ['p4','店名なしの見本QRポスター','','v'],
+      ['p5','料金表・レポート見本・同意書・POP・使い方メモ','','v'],
+      ['p6','タブレットでスライドが開くか確認','','w']]},
     {id:'s2', when:'1/12', title:'打ち合わせ', part:'KEYBOARD', lead:'Webの話が先。VOICEUPは最後。', tasks:[
-      ['m1','できること・できないことを伝える'],
-      ['m2','教えてほしいこと4つを聞く','予約の手間／見てほしいメニュー／写真／予約の決まり'],
-      ['m3','VOICEUPを提案','声を1か月、無料で'],
-      ['m4','QRの置き場所を決める'],
-      ['m5','店名・写真を出していいか聞く']], warn:'店名はOKまでどこにも出さない'},
+      ['m1','できること・できないことを伝える','','w'],
+      ['m2','教えてほしいこと4つを聞く','予約の手間／見てほしいメニュー／写真／予約の決まり','w'],
+      ['m3','VOICEUPを提案','声を1か月、無料で','v'],
+      ['m4','QRの置き場所を決める','','v'],
+      ['m5','店名・写真を出していいか聞く','','w']], warn:'店名はOKまでどこにも出さない', wg:'v'},
     {id:'s3', when:'1月', title:'声を集める', part:'BOARD', lead:'QRを1枚。1か月だけ。', tasks:[
-      ['t1','お店専用のお題とQRを置く'],
-      ['t2','1週目の数をお知らせ'],
-      ['t3','2週目の数をお知らせ'],
-      ['t4','3週目の数をお知らせ'],
-      ['t5','4週目の数をお知らせ','目標20件']], warn:'本番にテスト投稿しない'},
+      ['t1','お店専用のお題とQRを置く','','v'],
+      ['t2','1週目の数をお知らせ','','v'],
+      ['t3','2週目の数をお知らせ','','v'],
+      ['t4','3週目の数をお知らせ','','v'],
+      ['t5','4週目の数をお知らせ','目標20件','v']], warn:'本番にテスト投稿しない'},
     {id:'s4', when:'1月末', title:'レポートと金額', part:'BATTERY', lead:'声を渡して、続けるかを聞く。', tasks:[
-      ['r1','声のレポートを渡す'],
-      ['r2','応える声をお店が選ぶ'],
-      ['r3','「2月から月＋2,000円で続けますか？」','金額を出して聞く'],
-      ['r4','払う・払わない理由を聞く']]},
+      ['r1','声のレポートを渡す','','v'],
+      ['r2','応える声をお店が選ぶ','','v'],
+      ['r3','「2月から月＋2,000円で続けますか？」','金額を出して聞く','v'],
+      ['r4','払う・払わない理由を聞く','','v']]},
     {id:'s5', when:'2月末', title:'判断', part:'BASE', lead:'続ける・変える・止める。', tasks:[
-      ['j1','自分以外の声の数を数える'],
-      ['j2','お店の「はい／いいえ」を記録'],
-      ['j3','決めたことを引き継ぎメモに書く']]}
+      ['j1','自分以外の声の数を数える','','v'],
+      ['j2','お店の「はい／いいえ」を記録','','v'],
+      ['j3','決めたことを引き継ぎメモに書く','','v']]}
   ];
   const KEY = 'flow-fecc900b';
   let S = {};
@@ -385,8 +395,8 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
         <span><span class="st-when">${st.when}</span><span class="st-title">${st.title}</span></span>
         <span class="ring" data-t="0/${st.tasks.length}"></span></button>
       <div class="body"><div>
-        <ul class="todo">${st.tasks.map(t => `<li><label><input type="checkbox" data-k="${t[0]}"><span><span class="t">${esc(t[1])}</span>${t[2] ? `<small>${esc(t[2])}</small>` : ''}</span></label></li>`).join('')}</ul>
-        ${st.warn ? `<p class="warn">${esc(st.warn)}</p>` : ''}
+        <ul class="todo">${st.tasks.map(t => `<li data-g="${t[3]}"><label><input type="checkbox" data-k="${t[0]}"><span><span class="t"><i class="chip c${t[3]}">${t[3]==='w'?'WEB':'VOICEUP'}</i>${esc(t[1])}</span>${t[2] ? `<small>${esc(t[2])}</small>` : ''}</span></label></li>`).join('')}</ul>
+        ${st.warn ? `<p class="warn" data-g="${st.wg||"v"}">${esc(st.warn)}</p>` : ''}
       </div></div>
     </div>`).join('');
   list.querySelectorAll('.step>button').forEach(b => b.addEventListener('click', () => {
@@ -397,17 +407,27 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   }));
   const boxes = [...document.querySelectorAll('.todo input')];
   const meter = () => {
-    const done = boxes.filter(b => b.checked).length, p = Math.round(done / boxes.length * 100);
+    const vis = boxes.filter(b => !b.closest('li').classList.contains('hide')); const done = vis.filter(b => b.checked).length, p = vis.length ? Math.round(done / vis.length * 100) : 0;
     document.getElementById('pct').textContent = p;
-    document.getElementById('cnt').textContent = done + '/' + boxes.length;
+    document.getElementById('cnt').textContent = done + '/' + vis.length;
     document.getElementById('bar').style.width = p + '%';
     document.querySelectorAll('.step').forEach(s => {
-      const bs = [...s.querySelectorAll('input')], d = bs.filter(b => b.checked).length, r = s.querySelector('.ring');
-      r.style.setProperty('--p', Math.round(d / bs.length * 100)); r.dataset.t = d + '/' + bs.length;
+      const bs = [...s.querySelectorAll('li:not(.hide) input')], d = bs.filter(b => b.checked).length, r = s.querySelector('.ring');
+      r.style.setProperty('--p', bs.length ? Math.round(d / bs.length * 100) : 0); r.dataset.t = d + '/' + bs.length;
     });
   };
   boxes.forEach(b => { b.checked = !!S[b.dataset.k]; b.addEventListener('change', () => { S[b.dataset.k] = b.checked; save(); meter(); }); });
   meter();
+  const applyTab = f => {
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.f === f));
+    document.querySelectorAll('.todo li, .warn').forEach(el => el.classList.toggle('hide', f !== 'all' && el.dataset.g !== f));
+    document.querySelectorAll('.step').forEach(st => st.classList.toggle('hide', !st.querySelector('li:not(.hide)')));
+    try { localStorage.setItem(KEY + '-tab', f); } catch (e) {}
+    meter();
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => applyTab(b.dataset.f)));
+  let savedTab = 'all'; try { savedTab = localStorage.getItem(KEY + '-tab') || 'all'; } catch (e) {}
+  applyTab(savedTab);
   const firstOpen = STEPS.find(st => st.tasks.some(t => !S[t[0]]));
   if (firstOpen) document.querySelector('#' + firstOpen.id + '>button').click();
 
