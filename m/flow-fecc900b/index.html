@@ -25,12 +25,27 @@ button{font:inherit;color:inherit}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 60% 45%,#000 30%,transparent 80%);opacity:.55;pointer-events:none}
 .hero .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;position:relative}
 .kicker{font-weight:700;color:var(--g);font-size:14px;letter-spacing:.2em}
-.hero h1{font-size:clamp(2.4rem,1.6rem + 4vw,4.6rem);line-height:1.08;margin:14px 0 18px;font-weight:900}
+.hero h1{font-size:clamp(2.2rem,1.5rem + 3.4vw,4rem);line-height:1.08;margin:12px 0 18px;font-weight:900}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--g)}
 .dates{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .dates a{font-size:14px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:rgba(255,255,255,.02);transition:border-color .2s,transform .25s var(--spring)}
 .dates a:hover{border-color:var(--g);transform:translateY(-2px)}
+.next{margin-top:6px;border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,rgba(61,220,132,.14),rgba(61,220,132,.03));box-shadow:0 0 0 1px rgba(61,220,132,.35) inset}
+.next-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--g);letter-spacing:.12em}
+.next-top #nx-due{letter-spacing:0;color:var(--ink)}
+.next-task{font-size:22px;font-weight:900;line-height:1.35;margin-top:6px}
+.next-sub{font-size:14px;color:var(--sub);margin-top:4px}
+.next-sub b{color:var(--amber)}
+.lanes{display:grid;gap:10px;margin-top:18px}
+.lane{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--sub)}
+.lane .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.lane .bar i{display:block;height:100%;width:0;transition:width .8s var(--ease)}
+#bar-w{background:#cfd8d2}
+#bar-v{background:var(--g);box-shadow:0 0 12px var(--g)}
+.rehearse-btn{all:unset;cursor:pointer;margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:var(--g);color:#07090b;font-weight:900;transition:transform .25s var(--spring),box-shadow .25s}
+.rehearse-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(61,220,132,.7)}
+.rehearse-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .meter{margin-top:28px;display:flex;align-items:center;gap:14px}
 .meter .num{font-size:44px;font-weight:700;line-height:1}
 .meter .num small{font-size:18px;color:var(--sub)}
@@ -45,6 +60,9 @@ button{font:inherit;color:inherit}
 .cam{position:absolute;top:1.3%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#0a0c0b;box-shadow:0 0 0 1px #2b312e}
 .lid-back{position:absolute;inset:0;border-radius:18px 18px 6px 6px;background:linear-gradient(160deg,#3a423e,#1a1f1c);transform:translateZ(-2px) rotateY(180deg);backface-visibility:hidden}
 .screen{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 50px rgba(61,220,132,.18)}
+.flash{position:absolute;inset:0;z-index:10;pointer-events:none;box-shadow:0 0 0 3px var(--g) inset;opacity:0}
+.flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:1;background:rgba(61,220,132,.25)}100%{opacity:0;background:transparent}}
 .glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,transparent 35%);pointer-events:none;z-index:9}
 .base{position:absolute;left:-3%;width:106%;height:var(--D);top:100%;transform-origin:50% 0;transform:rotateX(90deg);border-radius:4px 4px 22px 22px;background:linear-gradient(180deg,#2b322e,#171b19);box-shadow:0 0 0 1px #343b37 inset;transform-style:preserve-3d}
 .base::before{content:"";position:absolute;left:7%;right:7%;top:9%;height:52%;border-radius:8px;background:repeating-linear-gradient(90deg,#0f1211 0 7.4%,transparent 7.4% 8.3%),repeating-linear-gradient(0deg,#0f1211 0 21%,transparent 21% 25%);opacity:.9}
@@ -129,7 +147,8 @@ button{font:inherit;color:inherit}
 .sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;overflow:hidden}
 .stack-wrap{perspective:1600px;display:grid;place-items:center;height:100%}
 .stack{--S:min(380px,64vw);position:relative;width:var(--S);height:calc(var(--S)*.66);transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
-.layer{position:absolute;inset:0;border-radius:16px;transform-style:preserve-3d;transform:translateZ(var(--z,0px));transition:filter .4s,box-shadow .4s;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+.layer{position:absolute;inset:0;border-radius:16px;transform-style:preserve-3d;transform:translateZ(var(--z,0px)) translateX(var(--px,0px));transition:filter .5s,box-shadow .4s,transform .6s var(--ease);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+.stack.focus .layer:not(.on){filter:brightness(.6) saturate(.5) blur(.8px)}
 .layer.on{box-shadow:0 0 0 2px var(--g) inset,0 0 40px rgba(61,220,132,.45)}
 .layer .lbl{display:none;position:absolute;left:104%;top:30%;white-space:nowrap;font:700 13px/1 "Space Grotesk";color:var(--sub);transform:rotateZ(38deg) rotateX(-58deg);transform-origin:0 50%;opacity:var(--lo,0);transition:color .3s}
 .layer.on .lbl{color:var(--g)}
@@ -189,6 +208,37 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .todo label:has(input:checked) .t{color:var(--sub);text-decoration:line-through}
 .warn{margin:0 22px 22px 102px;padding:10px 14px;border-radius:12px;background:rgba(255,194,74,.1);color:var(--amber);font-weight:700;font-size:14px}
 
+/* ---------- TOOLS ---------- */
+.tools{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tool{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;border-radius:20px;padding:22px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.tool>.en{font-size:12px;letter-spacing:.18em;color:var(--g);font-weight:700}
+.tool>b{font-size:22px;font-weight:900;line-height:1.3}
+.tool.big{cursor:pointer;background:linear-gradient(135deg,#123a22,#0b0f0d);box-shadow:0 0 0 1px var(--g2) inset;transition:transform .3s var(--spring),box-shadow .3s}
+.tool.big:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--g) inset,0 20px 50px -20px rgba(61,220,132,.5)}
+.tool.big>span:last-child{color:var(--sub);font-size:14px}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.tg{all:unset;cursor:pointer;text-align:center;padding:12px 8px;border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;font-weight:700;line-height:1.35;transition:all .25s}
+.tg small{color:var(--sub);font-size:12px}
+.tg[aria-pressed=true]{background:rgba(61,220,132,.14);box-shadow:0 0 0 1px var(--g) inset;color:var(--g)}
+.tg:focus-visible{outline:2px solid var(--g)}
+.verdict{margin-top:6px;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:baseline;background:rgba(255,194,74,.1)}
+.verdict b{font-size:22px;color:var(--amber);white-space:nowrap}
+.verdict span{color:var(--sub);font-size:14px}
+.verdict.go{background:rgba(61,220,132,.14)}.verdict.go b{color:var(--g)}
+.verdict.mid{background:rgba(207,216,210,.08)}.verdict.mid b{color:#cfd8d2}
+.reh{position:fixed;inset:0;z-index:50;background:#030404;display:grid;grid-template-rows:auto 1fr auto auto;padding:28px;gap:18px}
+.reh[hidden]{display:none}
+.reh-x{all:unset;cursor:pointer;position:absolute;right:22px;top:16px;font-size:34px;color:var(--sub)}
+.reh-count{color:var(--g);font-weight:700;letter-spacing:.2em}
+.reh-main{align-self:center;max-width:900px}
+.reh-main b{display:block;font-size:clamp(2rem,1.2rem + 4vw,4.4rem);line-height:1.15;font-weight:900;animation:up .5s var(--ease)}
+.reh-main span{display:block;margin-top:16px;font-size:clamp(1.1rem,.9rem + 1vw,1.6rem);color:var(--sub)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.reh-nav{display:flex;gap:10px}
+.reh-nav button{all:unset;cursor:pointer;padding:14px 22px;border-radius:99px;box-shadow:0 0 0 1px var(--line) inset;font-weight:700}
+.reh-nav #reh-next{background:var(--g);color:#07090b}
+.reh-ng{border-radius:14px;padding:12px 16px;box-shadow:0 0 0 1px #ff5b5b inset;color:#ffb3b3;font-size:14px}
+.reh-ng .en{color:#ff5b5b;font-weight:700;margin-right:10px}
 /* ---------- MORE ---------- */
 .more{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 details{border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:0 20px}
@@ -236,10 +286,16 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
     <div>
       <div class="kicker en">BUILD LOG · 2027</div>
       <h1><span class="ln">1/12から、</span><span class="ln"><em>2月末</em>まで。</span></h1>
-      <div class="dates">
-        <a href="#s1">〜1/11 準備</a><a href="#s2">1/12 打ち合わせ</a><a href="#s3">1月 お試し</a><a href="#s4">1月末 レポート</a><a href="#s5">2月末 判断</a>
+      <div class="next" id="next">
+        <div class="next-top"><span class="en">NEXT</span><span id="nx-due"></span></div>
+        <div class="next-task" id="nx-task">—</div>
+        <div class="next-sub" id="nx-sub"></div>
       </div>
-      <div class="meter"><div class="num en"><span id="pct">0</span><small>%</small></div><div class="bar"><i id="bar"></i></div><div class="en" id="cnt" style="color:var(--sub);font-weight:700">0/0</div></div>
+      <div class="lanes">
+        <div class="lane"><i class="chip cw">WEB</i><div class="bar"><i id="bar-w"></i></div><span class="en" id="cnt-w">0/0</span></div>
+        <div class="lane"><i class="chip cv">VOICEUP</i><div class="bar"><i id="bar-v"></i></div><span class="en" id="cnt-v">0/0</span></div>
+      </div>
+      <button class="rehearse-btn" id="open-reh"><span class="en">▶</span> 1/12 リハーサル</button>
     </div>
     <div>
       <div class="scene" id="scene">
@@ -256,12 +312,12 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
                   <div class="s-nav"><span class="s-logo"></span><span class="s-links"><i></i><i></i><i></i></span><span class="s-btn"></span></div>
                   <div class="s-hero">
                     <span class="blob a"></span><span class="blob b"></span>
-                    <div class="s-txt"><div class="s-h">声から、<br>まちが変わる。</div><div class="s-p"></div><div class="s-p b"></div><div class="s-cta"></div></div>
+                    <div class="s-txt"><div class="s-h">つくって、<br>とどける。</div><div class="s-p"></div><div class="s-p b"></div><div class="s-cta"></div></div>
                     <div class="s-img"><div class="s-chart"><b style="--h:40%"></b><b style="--h:70%;animation-delay:.2s"></b><b style="--h:55%;animation-delay:.4s"></b><b style="--h:90%;animation-delay:.6s"></b></div></div>
                   </div>
                   <div class="s-cards"><div class="s-card"></div><div class="s-card"></div><div class="s-card"></div></div>
                 </div>
-                <div class="glare"></div>
+                <div class="glare"></div><div class="flash" id="flash"></div>
               </div>
             </div>
           </div>
@@ -282,7 +338,6 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
         <div class="layer L4"><span class="lbl">03 · 1月</span></div>
         <div class="layer L3"><span class="lbl">02 · 1/12</span></div>
         <div class="layer L2"><span class="lbl">01 · 〜1/11</span></div>
-        <div class="layer L1"><span class="lbl">GOAL</span></div>
       </div>
     </div>
     <div class="steptext fade" id="steptext">
@@ -302,51 +357,44 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   </div>
 </section>
 
-<!-- MORE -->
+<!-- TOOLS -->
 <section>
   <div class="w">
-    <h2 class="sec-h"><small class="en">NOTES</small>手元に置いておくこと</h2>
-    <div class="more">
-      <details><summary>1/12の話す順番</summary><div>
-        <ol class="talk">
-          <li>お礼と自己紹介（食健康科学科2年・Webは独学）</li>
-          <li>作れるもの</li><li>公開したあとの更新</li><li>できないこと</li>
-          <li>教えてほしいこと4つ</li><li>料金（試作は無料）</li><li>試作を触ってもらう</li>
-          <li><b>最後にVOICEUP</b>（QRを1枚置くだけ・1か月無料）</li>
-        </ol></div></details>
-      <details><summary>料金</summary><div>
+    <h2 class="sec-h"><small class="en">TOOLS</small>使うもの</h2>
+    <div class="tools">
+      <button class="tool big" id="open-reh2"><span class="en">REHEARSAL</span><b>1/12 リハーサル</b><span>話す順番を1枚ずつ。料金とNGワードつき</span></button>
+      <div class="tool">
+        <span class="en">JUDGE · 2月末</span><b>続ける？変える？止める？</b>
+        <div class="toggles">
+          <button class="tg" data-q="a" aria-pressed="false">自分以外の声<br><small>20件以上</small></button>
+          <button class="tg" data-q="b" aria-pressed="false">月2,000円に<br><small>「はい」</small></button>
+        </div>
+        <div class="verdict" id="verdict"><b>止める</b><span>次の形を考える</span></div>
+      </div>
+      <div class="tool">
+        <span class="en">PRICE</span><b>料金</b>
         <table>
           <tr><td>試作</td><td class="n">無料</td></tr>
           <tr><td>制作費</td><td class="n">30,000円</td></tr>
           <tr><td>月々のサポート</td><td class="n">5,000円／月</td></tr>
           <tr><td>アドレス代</td><td class="n">年に数千円</td></tr>
           <tr class="hl"><td>声のレポート（1月は0円）</td><td class="n">＋2,000円／月</td></tr>
-        </table></div></details>
-      <details><summary>2月末の判断</summary><div class="judge">
-        <div>見るのは<b>自分以外の声の数</b>と、<b>月2,000円に「はい」</b>の2つ</div>
-        <div><b>続ける</b>：両方OK → 2店目へ</div>
-        <div><b>変える</b>：片方だけ → お題・置き場所・金額を変えてもう1か月</div>
-        <div><b>止める</b>：両方ダメ → 次の形を考える</div>
-      </div></details>
-      <details><summary>守ること</summary><div>
-        <ul class="plain">
-          <li>店名はOKまで出さない</li><li>本番にテスト投稿しない</li><li>架空の数字には※イメージ</li>
-          <li>団体の名前を営業に使わない</li><li>お客さんの名前・連絡先は集めない</li>
-        </ul></div></details>
-      <details><summary>資料</summary><div class="files">
-        <span>Webの相談スライド・相談資料<em>OK</em></span>
-        <span>VOICEUP提案スライド・提案書<em>OK</em></span>
-        <span>料金表<em class="todo-tag">TODO</em></span>
-        <span>声のレポート見本<em class="todo-tag">TODO</em></span>
-        <span>お試しの同意書<em class="todo-tag">TODO</em></span>
-        <span>QRポスター・卓上POP<em class="todo-tag">TODO</em></span>
-        <span>声の使い方メモ<em class="todo-tag">TODO</em></span>
-      </div></details>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<footer><div class="w en">LAST UPDATE 2027.01.01 (2) · NOINDEX</div></footer>
+<!-- REHEARSAL OVERLAY -->
+<div class="reh" id="reh" hidden>
+  <button class="reh-x" id="reh-x" aria-label="閉じる">×</button>
+  <div class="reh-count en" id="reh-count">1 / 8</div>
+  <div class="reh-main" id="reh-main"><b></b><span></span></div>
+  <div class="reh-nav"><button id="reh-prev" class="en">← 前</button><button id="reh-next" class="en">次 →</button></div>
+  <div class="reh-ng"><span class="en">NG</span>「AIは使っていません」「必ずお客さんが増えます」「何でもできます」「24時間すぐ直します」・OK前に店名を出す</div>
+</div>
+
+<footer><div class="w en">LAST UPDATE 2027.01.01 · 店名はOKまで出さない・本番にテスト投稿しない</div></footer>
 
 <script>
 (() => {
@@ -405,15 +453,28 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
     const s = document.querySelector(a.getAttribute('href')); if (s && s.classList.contains('hide')) applyTab('all'); if (s && !s.classList.contains('open')) s.querySelector('button').click();
   }));
   const boxes = [...document.querySelectorAll('.todo input')];
+  const DUE = {s1:'2027-01-11', s2:'2027-01-12', s3:'2027-01-31', s4:'2027-01-31', s5:'2027-02-28'};
+  const daysTo = d => Math.ceil((new Date(d + 'T23:59:59+09:00') - new Date()) / 864e5);
   const meter = () => {
-    const vis = boxes.filter(b => !b.closest('li').classList.contains('hide')); const done = vis.filter(b => b.checked).length, p = vis.length ? Math.round(done / vis.length * 100) : 0;
-    document.getElementById('pct').textContent = p;
-    document.getElementById('cnt').textContent = done + '/' + vis.length;
-    document.getElementById('bar').style.width = p + '%';
+    ['w','v'].forEach(g => {
+      const bs = boxes.filter(b => b.closest('li').dataset.g === g), d = bs.filter(b => b.checked).length;
+      document.getElementById('bar-' + g).style.width = (bs.length ? d / bs.length * 100 : 0) + '%';
+      document.getElementById('cnt-' + g).textContent = d + '/' + bs.length;
+    });
     document.querySelectorAll('.step').forEach(s => {
       const bs = [...s.querySelectorAll('li:not(.hide) input')], d = bs.filter(b => b.checked).length, r = s.querySelector('.ring');
       r.style.setProperty('--p', bs.length ? Math.round(d / bs.length * 100) : 0); r.dataset.t = d + '/' + bs.length;
     });
+    // NEXT
+    let nx = null;
+    for (const st of STEPS) { const t = st.tasks.find(t => !S[t[0]]); if (t) { nx = {st, t}; break; } }
+    const task = document.getElementById('nx-task'), due = document.getElementById('nx-due'), sub = document.getElementById('nx-sub');
+    if (!nx) { task.textContent = 'ぜんぶ完了。次のお店へ。'; due.textContent = ''; sub.textContent = ''; return; }
+    task.textContent = nx.t[1];
+    const dd = daysTo(DUE[nx.st.id]);
+    due.textContent = nx.st.when + '　' + (dd > 0 ? 'あと' + dd + '日' : dd === 0 ? '今日まで' : '期限すぎ');
+    const left = nx.st.tasks.filter(t => !S[t[0]]).length;
+    sub.innerHTML = '「' + esc(nx.st.title) + '」の残り <b>' + left + '件</b>';
   };
   boxes.forEach(b => { b.checked = !!S[b.dataset.k]; b.addEventListener('change', () => { S[b.dataset.k] = b.checked; save(); meter(); }); });
   meter();
@@ -430,6 +491,40 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   const firstOpen = STEPS.find(st => st.tasks.some(t => !S[t[0]]));
   if (firstOpen) document.querySelector('#' + firstOpen.id + '>button').click();
 
+  // judge
+  const J = {a:false, b:false};
+  const judge = () => {
+    const v = document.getElementById('verdict');
+    const [h, t, c] = J.a && J.b ? ['続ける','2店目を探す','go'] : (J.a || J.b) ? ['変える','お題・置き場所・金額を変えてもう1か月','mid'] : ['止める','次の形を考える',''];
+    v.className = 'verdict ' + c; v.innerHTML = '<b>' + h + '</b><span>' + t + '</span>';
+  };
+  document.querySelectorAll('.tg').forEach(b => b.addEventListener('click', () => { J[b.dataset.q] = !J[b.dataset.q]; b.setAttribute('aria-pressed', J[b.dataset.q]); judge(); }));
+  // rehearsal
+  const TALK = [
+    ['お礼と自己紹介','広島工業大学 食健康科学科2年。Webは独学'],
+    ['作れるもの','スマホで見やすいHP・予約メッセージ・営業日の表示'],
+    ['公開したあと','お店はInstagramに投稿するだけ。3日以内に反映'],
+    ['できないこと','本物のネット予約・ネットでの支払い・客数の約束'],
+    ['教えてほしいこと4つ','予約の手間／見てほしいメニュー／写真／予約の決まり'],
+    ['料金','試作は無料。続けたい場合だけ：制作費3万円・月々5,000円'],
+    ['試作を触ってもらう','QRで開いてもらう'],
+    ['最後にVOICEUP','お客さんの声を1か月、無料で。お願いはQRを1枚置くだけ']];
+  const reh = document.getElementById('reh'); let ri = 0;
+  const showR = () => {
+    const m = document.getElementById('reh-main');
+    m.innerHTML = '<b>' + TALK[ri][0] + '</b><span>' + TALK[ri][1] + '</span>';
+    document.getElementById('reh-count').textContent = (ri + 1) + ' / ' + TALK.length;
+    document.getElementById('reh-next').textContent = ri === TALK.length - 1 ? 'おわり ✓' : '次 →';
+  };
+  const openR = () => { ri = 0; showR(); reh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('reh-next').focus(); };
+  const closeR = () => { reh.hidden = true; document.body.style.overflow = ''; };
+  document.getElementById('open-reh').addEventListener('click', openR);
+  document.getElementById('open-reh2').addEventListener('click', openR);
+  document.getElementById('reh-x').addEventListener('click', closeR);
+  document.getElementById('reh-prev').addEventListener('click', () => { if (ri > 0) { ri--; showR(); } });
+  document.getElementById('reh-next').addEventListener('click', () => { if (ri < TALK.length - 1) { ri++; showR(); } else closeR(); });
+  addEventListener('keydown', e => { if (reh.hidden) return; if (e.key === 'Escape') closeR(); if (e.key === 'ArrowRight') document.getElementById('reh-next').click(); if (e.key === 'ArrowLeft') document.getElementById('reh-prev').click(); });
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // screen evolves v1 → v5
@@ -437,6 +532,7 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   let v = 1;
   const setV = n => {
     site.className = 'site ' + Array.from({length:n}, (_, i) => 'v' + (i + 1)).join(' ');
+    const fl = document.getElementById('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
     tag.textContent = 'v' + n; dots.forEach((d, i) => d.classList.toggle('on', i === n - 1));
   };
   setV(reduce ? 5 : 1);
@@ -454,22 +550,22 @@ footer{padding:40px 0 70px;color:var(--sub);font-size:13px;border-top:1px solid 
   const txt = document.getElementById('steptext'), nowEl = document.getElementById('st-now'), hEl = document.getElementById('st-h'), pEl = document.getElementById('st-p'), partEl = null;
   const SCENES = [{now:'SCROLL', h:'分解すると、|5つ。', p:'1枚ずつ重ねて、完成させる。', part:'6 PARTS', on:-1},
     ...STEPS.map((st, i) => ({now:'0' + (i + 1) + ' · ' + st.when, h:st.title, p:st.lead, part:st.part, on:4 - i})),
-    {now:'GOAL', h:'組み上がったら、|次のお店へ。', p:'2店目、地域、そして誰でも叶う場所へ。', part:'ASSEMBLED', on:5}];
+    {now:'GOAL', h:'組み上がったら、|次のお店へ。', p:'2店目、地域、そして誰でも叶う場所へ。', part:'', on:-1}];
   let cur = -1;
   const onScroll = () => {
     const h = document.documentElement;
     document.getElementById('prog').style.transform = 'scaleX(' + h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) + ')';
     const r = ex.getBoundingClientRect(), total = ex.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
-    const openP = Math.min(1, p / .22), gap = Math.min(innerWidth, 900) * .075;
+    const openP = p > .93 ? Math.max(0, 1 - (p - .93) / .07) : Math.min(1, p / .22), gap = Math.min(innerWidth, 900) * .075;
     layers.forEach((l, i) => {
-      const z = (i - 2.5) * (6 + gap * openP);
-      l.style.setProperty('--z', z + 'px'); l.style.setProperty('--lo', openP);
+      const z = (i - 2) * (6 + gap * openP);
+      l.style.setProperty('--z', z + 'px'); l.style.setProperty('--lo', openP); l.style.setProperty('--px', (l.classList.contains('on') ? -Math.min(innerWidth, 900) * .12 : 0) + 'px');
     });
     let idx = p < .2 ? 0 : Math.min(SCENES.length - 1, 1 + Math.floor((p - .2) / .8 * (SCENES.length - 1)));
     if (idx !== cur) {
       cur = idx; const sc = SCENES[idx];
-      layers.forEach((l, i) => l.classList.toggle('on', i === sc.on));
+      layers.forEach((l, i) => l.classList.toggle('on', i === sc.on)); document.getElementById('stack').classList.toggle('focus', sc.on >= 0); requestAnimationFrame(onScroll);
       txt.classList.add('out');
       setTimeout(() => { nowEl.textContent = sc.now; hEl.innerHTML = sc.h.split('|').map(x => '<span style="display:inline-block">' + x + '</span>').join(''); pEl.textContent = sc.p; txt.classList.remove('out'); }, 180);
     }
