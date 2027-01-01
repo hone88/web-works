@@ -64,10 +64,10 @@ const canvasTex = (w, h, draw, srgb = true) => {
 
 // ---------- 材質 ----------
 const SEG = FX >= 1 ? 2 : 1; // ①サブディビジョン：分割を増やして角をなめらかに
-const paint = new THREE.MeshPhysicalMaterial({ color: 0x636b74, metalness: 0.5, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.45 }); // 実車：青みのあるスレートグレー（クリアが弱って少しつや消し）
+const paint = new THREE.MeshPhysicalMaterial({ color: 0x6a7078, metalness: 0.5, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.45 }); // 実車：青みのあるスレートグレー（クリアが弱って少しつや消し）
 const stripe = new THREE.MeshPhysicalMaterial({ color: 0xecebe6, roughness: 0.45, clearcoat: 0.4 });
 const chrome = new THREE.MeshStandardMaterial({ color: 0xf4f4f4, metalness: 1, roughness: 0.1 });
-const glass = new THREE.MeshPhysicalMaterial({ color: 0x10161c, metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.6, clearcoat: 1 });
+const glass = new THREE.MeshPhysicalMaterial({ color: 0x17221f, metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.88, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
 const rubber = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.88 });
 const blackTrim = new THREE.MeshStandardMaterial({ color: 0x2b2c2e, roughness: 0.7 });
 const alloy = new THREE.MeshStandardMaterial({ color: 0xcfd2d6, metalness: 0.92, roughness: 0.25 });
@@ -131,13 +131,16 @@ scene.add(car);
 const add = (geo, mat, x = 0, y = 0, z = 0, parent = car) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
 
 // 横から見た形を左右方向に押し出す（角は丸める）
-function extrudeSide(shape, width, size, thick, mat) {
+// 窓から上は内側にすぼめる（タンブルホーム）：ベルトライン0.87mで1、屋根で約0.84
+const tumble = y => 1 - 0.16 * Math.min(1, Math.max(0, (y - 0.87) / 0.55));
+function extrudeSide(shape, width, size, thick, mat, narrowTop = false) {
   const depth = width - thick * 2;
   const g = new THREE.ExtrudeGeometry(shape, {
     depth, bevelEnabled: true, bevelThickness: thick, bevelSize: size,
     bevelSegments: 5 * SEG + (FX >= 1 ? 4 : 0), curveSegments: 20 * SEG
   });
   g.translate(0, 0, -depth / 2);
+  if (narrowTop) { const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, a.getZ(i) * tumble(a.getY(i))); }
   g.computeVertexNormals();
   return add(g, mat);
 }
@@ -167,28 +170,29 @@ const roofY = 1.4;
 {
   const g = new THREE.Shape();
   g.moveTo(0.84, 0.87);
-  g.quadraticCurveTo(0.55, 1.16, 0.3, 1.34);
-  g.lineTo(-1.3, 1.35);
-  g.quadraticCurveTo(-1.46, 1.33, -1.5, 1.2);
-  g.lineTo(-1.56, 0.87);
+  g.quadraticCurveTo(0.55, 1.16, 0.32, 1.34);
+  g.lineTo(-1.08, 1.35);
+  g.quadraticCurveTo(-1.2, 1.345, -1.24, 1.3);
+  g.lineTo(-1.5, 0.87); // 横の画像に合わせて、バックドアのガラスは斜めに寝かせる
   g.lineTo(0.84, 0.87);
-  extrudeSide(g, 1.3, 0.05, 0.05, glass);
+  extrudeSide(g, 1.3, 0.05, 0.05, glass, true);
 
   const r = new THREE.Shape();
   r.moveTo(0.36, 1.33);
   r.quadraticCurveTo(0.3, 1.39, 0.18, roofY);
-  r.lineTo(-1.32, roofY);
-  r.quadraticCurveTo(-1.5, roofY - 0.01, -1.53, 1.31);
+  r.lineTo(-1.1, roofY);
+  r.quadraticCurveTo(-1.24, roofY - 0.01, -1.27, 1.31);
   r.lineTo(0.36, 1.33);
-  extrudeSide(r, 1.34, 0.04, FX >= 1 ? 0.08 : 0.04, paint);
+  extrudeSide(r, 1.34, 0.04, FX >= 1 ? 0.08 : 0.04, paint, true);
 
   const pillar = (x1, y1, x2, y2, w) => {
     const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
-    for (const sgn of [1, -1]) { const m = add(new THREE.BoxGeometry(len, w, 0.05), paint, (x1 + x2) / 2, (y1 + y2) / 2, sgn * 0.665); m.rotation.z = ang; }
+    const z1 = 0.665 * tumble(y1), z2 = 0.665 * tumble(y2), lean = Math.atan2(z1 - z2, Math.abs(y2 - y1));
+    for (const sgn of [1, -1]) { const m = add(new THREE.BoxGeometry(len, w, 0.05), paint, (x1 + x2) / 2, (y1 + y2) / 2, sgn * (z1 + z2) / 2); m.rotation.order = 'YXZ'; m.rotation.z = ang; m.rotation.x = -sgn * lean; }
   };
   pillar(0.84, 0.88, 0.3, 1.35, 0.07);
-  pillar(-0.42, 0.88, -0.42, 1.36, 0.09);
-  pillar(-1.18, 0.88, -1.32, 1.36, 0.2);
+  pillar(-0.3, 0.88, -0.3, 1.36, 0.08);
+  pillar(-1.24, 0.88, -1.14, 1.35, 0.16);
   for (const sgn of [1, -1]) add(new THREE.BoxGeometry(2.3, 0.025, 0.02), chrome, -0.36, 0.885, sgn * 0.69);
 }
 
@@ -215,10 +219,10 @@ if (FX >= 3) {
 {
   const rTop = roofY + 0.042;
   for (const zc of [-0.11, 0.11]) {
-    add(new THREE.BoxGeometry(1.5, 0.008, 0.13), stripe, -0.57, rTop, zc);
-    add(new THREE.BoxGeometry(0.008, 0.16, 0.13), stripe, -1.703, 0.8, zc); // バックドア上（ナンバーの飾りの上まで）
+    add(new THREE.BoxGeometry(1.26, 0.008, 0.13), stripe, -0.45, rTop, zc);
+    add(new THREE.BoxGeometry(0.008, 0.1, 0.13), stripe, -1.686, 0.78, zc); // バックドア（ナンバーの飾りの上まで）
   }
-  if (peelMat) { const p = add(new THREE.PlaneGeometry(1.5, 1.2), peelMat, -0.56, rTop + 0.001, 0); p.rotation.x = -Math.PI / 2; }
+  if (peelMat) { const p = add(new THREE.PlaneGeometry(1.26, 1.04), peelMat, -0.45, rTop + 0.001, 0); p.rotation.x = -Math.PI / 2; }
 }
 
 // ---------- ②リギング：ボンネット（ヒンジで開く）とエンジンルーム ----------
@@ -298,10 +302,11 @@ const tailPos = new THREE.Vector3(-1.72, 0.66, 0.6);
     // メッキのドアミラー（丸みのある卵形）
     const m = add(new THREE.SphereGeometry(0.06, 14 * SEG, 10 * SEG), chrome, 0.69, 1.0, sgn * 0.8); m.scale.set(0.9, 0.8, 1.5); m.rotation.y = sgn * 0.15;
     // ドアバイザー（窓の上のスモーク）
-    const vz = add(new THREE.BoxGeometry(1.1, 0.05, 0.012), new THREE.MeshPhysicalMaterial({ color: 0x1a1c20, transparent: true, opacity: 0.55, roughness: 0.1 }), 0.02, 1.33, sgn * 0.69); vz.rotation.x = sgn * 0.5;
+    const vz = add(new THREE.BoxGeometry(1.1, 0.05, 0.012), new THREE.MeshPhysicalMaterial({ color: 0x1a1c20, transparent: true, opacity: 0.55, roughness: 0.1 }), 0.02, 1.33, sgn * 0.6); vz.rotation.x = sgn * 0.75;
     add(new THREE.BoxGeometry(0.12, 0.022, 0.02), chrome, 0.05, 0.8, sgn * 0.742);
     add(new THREE.BoxGeometry(0.12, 0.022, 0.02), chrome, -0.78, 0.8, sgn * 0.742);
-    add(new THREE.BoxGeometry(1.62, 0.018, 0.015), chrome, 0, 0.43, sgn * 0.742); // ドア下のメッキモール（タイヤの間だけ）
+    add(new THREE.BoxGeometry(1.62, 0.018, 0.015), chrome, 0, 0.43, sgn * 0.742);
+    add(new THREE.BoxGeometry(0.07, 0.03, 0.01), amber, 1.08, 0.7, sgn * 0.742); // 前フェンダーの小さなウインカー // ドア下のメッキモール（タイヤの間だけ）
   }
   add(new THREE.BoxGeometry(1.5, 0.08, 1.1), blackTrim, 0, 0.19, 0);
   // 屋根の右前のアンテナ
@@ -434,6 +439,7 @@ if (FX >= 9) {
   const pts = [[-2.5, -1.25], [2.5, -1.25], [2.5, 1.25], [-2.5, 1.25], [-2.5, -1.25]].map(([x, z]) => new THREE.Vector3(x, 0.012, z));
   scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.12, gapSize: 0.08 })).computeLineDistances());
   scene.fog = new THREE.Fog(fogColor, 7, 16);
+  if (Q.get('view')) scene.fog = null;
 }
 
 // ---------- ⑪被写界深度・⑫カラーグレーディング ----------
@@ -501,6 +507,9 @@ function frame(t) {
   pos.lerpVectors(SHOTS[i].pos, SHOTS[i + 1].pos, f);
   tgt.lerpVectors(SHOTS[i].tgt, SHOTS[i + 1].tgt, f);
   pos.sub(tgt).multiplyScalar(distK).add(tgt);
+  // 確認用：?view=side|front|rear で真横・真正面・真後ろから見る
+  const VIEW = Q.get('view');
+  if (VIEW) { const D = 11; pos.set(VIEW === 'front' ? D : VIEW === 'rear' ? -D : 0, 0.75, VIEW === 'side' ? -D : 0); tgt.set(0, 0.68, 0); camera.clearViewOffset(); camera.fov = 18; camera.updateProjectionMatrix(); }
   camera.position.copy(pos); camera.lookAt(tgt);
 
   let drive = 0;
