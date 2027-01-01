@@ -113,6 +113,54 @@ a{color:inherit}.note{font-size:14px;color:var(--sub)}
 </header>
 
 <style>
+#car3d{position:relative;padding:0;border-top:0;background:linear-gradient(180deg,var(--bg),var(--card) 40%,var(--bg))}
+.c3-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.c3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c3-head{position:absolute;top:18px;left:0;right:0;z-index:2;pointer-events:none}
+.c3-head small{font-weight:700;color:var(--red);font-size:14px}
+.c3-head h2{margin:2px 0 0;font-size:clamp(1.3rem,1rem + 1.2vw,1.9rem)}
+.c3-call{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.c3-call polyline{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .6s var(--ease)}
+.c3-call circle{fill:var(--red);stroke:#fff;stroke-width:2.5;r:0;transition:r .35s var(--spring)}
+.c3-call.on polyline{stroke-dashoffset:0}.c3-call.on circle{r:6px}
+.c3-label{position:absolute;left:0;top:0;z-index:3;background:var(--red);color:var(--on-red);font:700 15px/1.3 "Zen Maru Gothic",sans-serif;padding:7px 12px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .3s .25s;pointer-events:none}
+.c3-label.on{opacity:1}
+.c3-steps{position:relative;z-index:4;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.c3-step{height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:6vh}
+.c3-card{pointer-events:auto;width:min(420px,100%);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.45);opacity:.35;transform:translateY(16px);transition:opacity .5s,transform .6s var(--ease)}
+.c3-step.act .c3-card{opacity:1;transform:none}
+.c3-card b.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--on-red);font-size:13px;margin-right:8px;vertical-align:2px}
+.c3-card h3{display:inline;font-size:1.15rem}
+.c3-card p{margin:8px 0 0;font-size:15px;line-height:1.7}
+.c3-card ul{margin:8px 0 0;padding-left:1.1em;font-size:15px;line-height:1.7}
+.c3-card .c3-tag{display:inline-block;font-size:12px;background:var(--soft);border-radius:99px;padding:1px 9px;margin-top:8px}
+.c3-fallback{display:none}
+#car3d.c3-nogl .c3-fallback{display:block;position:absolute;inset:40% 16px auto;text-align:center;color:var(--sub)}
+@media (min-width:821px){.c3-step{align-items:center;padding-bottom:0}}
+</style>
+<section id="car3d" aria-label="3Dで見るミラジーノ">
+  <div class="c3-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="c3-head w"><small>スクロールで各部にズーム</small><h2>3Dで見るミラジーノ</h2></div>
+    <svg class="c3-call" aria-hidden="true"><polyline points="0,0"/><circle cx="0" cy="0"/></svg>
+    <div class="c3-label" aria-hidden="true"></div>
+    <p class="c3-fallback">この端末では3D表示ができません。下の説明はそのまま読めます。</p>
+  </div>
+  <div class="c3-steps w">
+    <div class="c3-step" data-label=""><div class="c3-card"><h3>2003年 ミラジーノ ミニライトスペシャル</h3><p>寸法（長さ3,395 × 幅1,475 × 高さ1,425mm）と実車の動画をもとに作った3Dモデルです。スクロールすると、気になるところに近づいて説明します。</p><span class="c3-tag">支払総額28万円・12/23契約・1/10ごろ納車</span></div></div>
+    <div class="c3-step" data-label="丸目ライト・メッキグリル"><div class="c3-card"><b class="n">1</b><h3>顔まわり</h3><p>丸いヘッドライトとメッキのグリルが、ミニライトスペシャルの顔。ライトは全部正常に点いて、メッキ（グリル・ライトのふち・バンパー）はまだツヤがあります。</p></div></div>
+    <div class="c3-step" data-label="ボンネットの中"><div class="c3-card"><b class="n">2</b><h3>エンジンまわり</h3><ul><li>ラジエーター交換済み</li><li>タイミングベルト2回目交換済み（18万kmごろ）、ウォーターポンプも同時に交換済み</li><li>オイル漏れなし・バッテリー新品</li><li>オルタネーターは異常音なし（交換歴はお店が確認中）</li></ul></div></div>
+    <div class="c3-step" data-label="屋根のクリアはがれ"><div class="c3-card"><b class="n">3</b><h3>屋根・ボンネットの塗装</h3><p>表面のクリア塗装がはがれて、白っぽいまだらになっています（モデルでも再現）。走りには関係なく、塗り直すなら約10万円。見た目を直したくなったときに考えます。</p></div></div>
+    <div class="c3-step" data-label="純正アルミ 8本スポーク"><div class="c3-card"><b class="n">4</b><h3>ホイールとタイヤ</h3><p>ミニライトスペシャル専用の8本スポークのアルミホイール。タイヤは12/22の実車確認で問題なし。タイヤサイズが分かったら、スタッドレスの相談もします。</p></div></div>
+    <div class="c3-step" data-label="ナビ・革シート"><div class="c3-card"><b class="n">5</b><h3>室内</h3><p>社外ナビの取り付け（4万円）でBluetoothとバックモニターが使えます。エアコンは効いて、ATの変速もスムーズ。純正の革シートは破れやすいので、カバー（全部で3万円前後）も考え中。</p></div></div>
+    <div class="c3-step" data-label="走行194,748km"><div class="c3-card"><b class="n">6</b><h3>後ろ・書類のこと</h3><p>メーターは194,748km（注文書は190,000km表示で確認中）。修復歴なし、4AT・FF・5ドア。車検は2028年3月29日まで残っています。</p></div></div>
+    <div class="c3-step" data-label=""><div class="c3-card"><h3>あとは納車を待つだけ</h3><p>1/4から名義変更と納車整備、1/10ごろにお店が家まで運んできてくれます。ここから先の段取りは下にまとめています。</p></div></div>
+  </div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="./car3d.js"></script>
+
+<style>
 .now{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .now div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform .35s var(--spring),box-shadow .35s,opacity .7s var(--ease)}
 .now div:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35)}
