@@ -1,5 +1,5 @@
 // オフラインでも開けるように：まずネット、だめなら保存したもの
-const C = 'build-v1';
+const C = 'build-v2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
